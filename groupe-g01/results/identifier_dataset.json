@@ -1,0 +1,164 @@
+{
+    "format": "identifier",
+    "total": 26,
+    "valid_count": 10,
+    "invalid_count": 16,
+    "cases": [
+        {
+            "format": "identifier",
+            "input": "A00000",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "kksKPK",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "kksKPc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "kksKHc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "oksKHc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "oksKXc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "mksKXc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "YksKXc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "QksKXc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "SksKXc",
+            "expected": true,
+            "violated_constraint": null
+        },
+        {
+            "format": "identifier",
+            "input": "1BC123",
+            "expected": false,
+            "violated_constraint": "invalid_first_character"
+        },
+        {
+            "format": "identifier",
+            "input": "AB@123",
+            "expected": false,
+            "violated_constraint": "invalid_character"
+        },
+        {
+            "format": "identifier",
+            "input": "ABC12",
+            "expected": false,
+            "violated_constraint": "too_short"
+        },
+        {
+            "format": "identifier",
+            "input": "ABC123ABCDE",
+            "expected": false,
+            "violated_constraint": "too_long"
+        },
+        {
+            "format": "identifier",
+            "input": "1ello1",
+            "expected": false,
+            "violated_constraint": "invalid_first_character"
+        },
+        {
+            "format": "identifier",
+            "input": "he@lo1",
+            "expected": false,
+            "violated_constraint": "invalid_character"
+        },
+        {
+            "format": "identifier",
+            "input": "hello",
+            "expected": false,
+            "violated_constraint": "too_short"
+        },
+        {
+            "format": "identifier",
+            "input": "hello1ABCDE",
+            "expected": false,
+            "violated_constraint": "too_long"
+        },
+        {
+            "format": "identifier",
+            "input": "1est2026",
+            "expected": false,
+            "violated_constraint": "invalid_first_character"
+        },
+        {
+            "format": "identifier",
+            "input": "Te@t2026",
+            "expected": false,
+            "violated_constraint": "invalid_character"
+        },
+        {
+            "format": "identifier",
+            "input": "Test2",
+            "expected": false,
+            "violated_constraint": "too_short"
+        },
+        {
+            "format": "identifier",
+            "input": "Test2026ABCDE",
+            "expected": false,
+            "violated_constraint": "too_long"
+        },
+        {
+            "format": "identifier",
+            "input": "1ython99",
+            "expected": false,
+            "violated_constraint": "invalid_first_character"
+        },
+        {
+            "format": "identifier",
+            "input": "Py@hon99",
+            "expected": false,
+            "violated_constraint": "invalid_character"
+        },
+        {
+            "format": "identifier",
+            "input": "Pytho",
+            "expected": false,
+            "violated_constraint": "too_short"
+        },
+        {
+            "format": "identifier",
+            "input": "Python99ABCDE",
+            "expected": false,
+            "violated_constraint": "too_long"
+        }
+    ]
+}
