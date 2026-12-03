@@ -41,7 +41,12 @@ def _records(source: Mapping | Iterable | str | Path) -> Iterator:
             except json.JSONDecodeError as error:
                 yield error
                 return
-            yield from source if isinstance(source, list) else (source,)
+            if isinstance(source, list):
+                yield from source
+            elif isinstance(source, Mapping) and isinstance(source.get("cases"), list):
+                yield from source["cases"]
+            else:
+                yield source
             return
         source = document
     if isinstance(source, str):
@@ -54,10 +59,15 @@ def _records(source: Mapping | Iterable | str | Path) -> Iterator:
         else:
             if isinstance(document, list):
                 yield from document
+            elif isinstance(document, Mapping) and isinstance(document.get("cases"), list):
+                yield from document["cases"]
             else:
                 yield document
     elif isinstance(source, Mapping):
-        yield source
+        if isinstance(source.get("cases"), list):
+            yield from source["cases"]
+        else:
+            yield source
     elif isinstance(source, Iterable) and not isinstance(source, (bytes, bytearray)):
         yield from source
     else:

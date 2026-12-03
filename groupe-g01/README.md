@@ -265,6 +265,36 @@ Il permettra d'exécuter l'ensemble du processus :
 
 Les instructions définitives d'exécution seront mises à jour au fur et à mesure de l'implémentation.
 
+### Génération SMT et tests différentiels disponibles
+
+Les spécifications SMT couvrent l'identifiant ASCII (6 à 10 caractères, première lettre),
+le sous-ensemble e-mail ASCII du validateur, la plaque `AA-000-AA` et une chaîne
+synthétique de 15 chiffres. Le format e-mail n'implémente pas toute la RFC 5322 ;
+le numéro synthétique ne comporte pas de vérification de clé et ne représente pas
+un numéro personnel réel.
+
+Générer le jeu JSON des quatre formats (10 cas valides SMT par format et des
+mutations invalides ciblées) :
+
+```bash
+python -m src.generators.export_all_formats
+```
+
+Le fichier est écrit dans `results/all_formats_dataset.json`. Pour comparer ce
+jeu avec les validateurs Python depuis un script :
+
+```python
+from pathlib import Path
+from src.differential_test import run_differential_tests
+
+report = run_differential_tests(Path("results/all_formats_dataset.json"))
+print(report["summary"])
+```
+
+Les cas `unknown`, mal formés et les formats sans validateur sont exclus du taux
+de divergence et comptés séparément. Les tests unitaires s'exécutent avec
+`python -m pytest`.
+
 ## 7. Tests
 
 Les tests automatisés seront développés avec `pytest`.
