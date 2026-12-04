@@ -31,7 +31,7 @@ claims_*.json ──> queries.py / dates.py ──> client.py (cache, débit) �
 | `evaluation/` | vérificateur indépendant, baseline, jeux de phrases, résultats |
 | `data/` | affirmations, résultats et caches (voir `data/README.md`) |
 
-Les vérifications sont des requêtes **multi-étapes** (recherche d'entité, puis déclarations avec rang, date `P585` et partie `P518`) ; aucune n'est fédérée.
+Pour A1 à A9 et les cas de test, les identifiants Wikidata (QID) sont **saisis à la main** dans `data/claims_*.json` (ou l'entité est désignée par son libellé exact) ; des requêtes SPARQL ramènent les déclarations avec rang, date `P585` et partie `P518`, puis le filtrage et le verdict sont faits en Python. L'enchaînement en plusieurs étapes (recherche d'entité puis requête) ne concerne que la saisie libre. Aucune requête n'est fédérée.
 
 ### Verdicts
 
@@ -45,7 +45,9 @@ Les vérifications sont des requêtes **multi-étapes** (recherche d'entité, pu
 
 ### Phrases acceptées par la saisie libre
 
-Une seule affirmation positive à la fois : population, visiteurs, effectif, superficie (km², m², hectares), hauteur, altitude, longueur (km, m, cm), ou une année (événement, début, fin, construction, inauguration, naissance, mort). Négations, comparaisons, variations, durées, dates relatives ou avant J.-C., valeurs multiples ou négatives, unités non gérées et grandeurs non reconnues sont **refusées avec une raison**, côté serveur. La carte de résultat indique l'entité, la propriété, la valeur et l'année réellement vérifiées.
+Une phrase n'est lue que si elle correspond **en entier** à un gabarit : sujet, verbe, valeur, unité et date facultative. Grandeurs : population, visiteurs (année obligatoire), effectif, superficie (km², m², hectares), hauteur, altitude, longueur (km, m, cm), ou une année (événement, début, fin, construction, inauguration, naissance, mort). Exemples : « La tour Eiffel mesure 330 m. », « En 2020, Lyon comptait 522 228 habitants. », « La tour Eiffel a été inaugurée en 1889. ».
+
+**Les formulations hors gabarit sont refusées**, côté serveur, avec des exemples acceptés. Beaucoup de phrases correctes le sont donc aussi. **Ce n'est pas une garantie** contre les fausses lectures : le sujet reste un texte libre (mots à majuscule et une courte liste de noms communs), qui peut absorber un mot qualifiant écrit avec une majuscule. La carte de résultat indique l'entité, la propriété, la valeur et l'année réellement vérifiées.
 
 ## Installation
 
@@ -83,7 +85,7 @@ En ligne, le client envoie une requête à la fois, espacée d'au moins 5 s, et 
 PYTHONPATH=src .venv/bin/python -m factcheck.parser_eval   # nécessite l'historique Git
 ```
 
-Aucun test n'appelle le réseau. Au 2026-12-04 : 126 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
+Aucun test n'appelle le réseau. Au 2026-12-04 : 137 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
 
 ## Résultats et évaluation
 
@@ -111,18 +113,18 @@ Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'
 - Sur 8 cas de test notés : pipeline 8/8, baseline (première valeur de meilleur rang) 6/8.
 - 8 verdicts sur 19 diffèrent entre pipeline et baseline.
 
-La règle « série ancienne » n'a changé aucun de ces 19 verdicts publiés. En saisie libre, elle change des cas comme une affirmation sans année sur la fréquentation du Louvre, dont la valeur retenue date de 2021.
+La règle « série ancienne » n'a changé aucun de ces 19 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur de la série est ancienne.
 
 ### Analyseur de phrases (`evaluation/parser_results.md`)
 
 Fausse lecture : phrase proposée à la vérification alors qu'un refus ou une autre lecture était attendu.
 
-| Jeu | Avant les règles de refus | Règles figées |
-|---|---|---|
-| Mise au point (34 phrases) | 22/34 | 0/34 |
-| Contrôle (30 phrases) | 14/30 | 5/30 |
+| Jeu | Avant (`b0e21d3`) | Liste de mots interdits (`1d7eb1f`) | Gabarits (actuel) |
+|---|---|---|---|
+| Mise au point (61 phrases) | 44/61 | 20/61 | 0/61 |
+| Contrôle (30 phrases) | 14/30 | 5/30 | 0/30 |
 
-Les phrases et les attentes ont été **rédigées par un agent (Claude Code), qui a aussi écrit les règles**. Le 0/34 n'est pas une preuve de qualité : ce jeu a guidé les règles. Le 5/30 est la mesure la plus informative, sans être indépendante. Ces cinq trous ont ensuite été corrigés ; d'autres existent certainement.
+Les phrases et les attentes ont été **rédigées par un agent (Claude Code), qui a aussi écrit les règles** ; le jeu de mise au point contient aussi les phrases relevées par un audit. Les 0 actuels ne sont **pas une preuve de qualité** : les règles ont été ajustées sur ces phrases. Le jeu de contrôle a été écrit, selon l'agent, après les règles de `1d7eb1f`, mais l'historique Git ne le prouve pas : son 5/30 n'est pas établi comme une mesure sur des phrases non vues. Aucune mesure indépendante n'existe pour l'analyseur actuel. La version « liste de mots interdits » refusait aussi à tort 4 phrases de mise au point.
 
 ## Limites et plan B
 
@@ -130,7 +132,7 @@ Les phrases et les attentes ont été **rédigées par un agent (Claude Code), q
 
 **Limites.**
 
-- La saisie libre repose sur des règles : elle peut accepter à tort une tournure non prévue ou refuser une phrase correcte. Relire la ligne « Vérifié » de la carte. Les réserves comme « hors antennes » ne sont pas comprises.
+- La saisie libre repose sur des gabarits : elle refuse beaucoup de phrases correctes et peut encore accepter à tort un sujet qualifié. Relire la ligne « Vérifié » de la carte.
 - L'entité est choisie par l'utilisateur ; une recherche peut proposer des homonymes.
 - Seule la date `P585` est lue pour les quantités ; une valeur datée par une période est manquée.
 - La date de référence de la règle d'ancienneté est celle de la réponse en cache, pas celle du jour.
