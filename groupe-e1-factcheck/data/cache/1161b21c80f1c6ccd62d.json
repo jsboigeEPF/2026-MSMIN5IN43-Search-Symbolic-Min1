@@ -1,0 +1,141 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT DISTINCT ?key ?item ?insee WHERE {\n  hint:Query hint:optimizer \"None\" .\n  {\n    BIND(\"A1/principal\" AS ?key)\n    VALUES ?label { \"mont Blanc\"@fr \"mont Blanc\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q8502 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A2/principal\" AS ?key)\n    VALUES ?label { \"France\"@fr \"France\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q6256 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A3/principal\" AS ?key)\n    VALUES ?label { \"musée du Louvre\"@fr \"musée du Louvre\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q33506 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A4/principal\" AS ?key)\n    VALUES ?label { \"Inde\"@fr \"Inde\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q6256 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A5/principal\" AS ?key)\n    VALUES ?label { \"Jabodetabek\"@fr \"Jabodetabek\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q1907114 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A7/principal\" AS ?key)\n    VALUES ?label { \"Burj Khalifa\"@fr \"Burj Khalifa\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A8/principal\" AS ?key)\n    VALUES ?label { \"Lyon\"@fr \"Lyon\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q484170 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  }\n}",
+ "fetched_at": "2026-12-04T12:58:35+00:00",
+ "rows": [
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q499158"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3321697"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q31605638"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q108870571"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114798851"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114798852"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114798853"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A1/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q583"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A2/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A4/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A5/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1015978"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A7/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12495"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A8/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "insee": {
+    "type": "literal",
+    "value": "69123"
+   }
+  }
+ ]
+}

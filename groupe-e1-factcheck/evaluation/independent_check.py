@@ -38,7 +38,7 @@ def load_cache(folder=DATA / "cache"):
             elif "item" in r and "statement" in r:
                 rivers.setdefault(tail(r["item"]), {})[r["statement"]["value"]] = (
                     float(r["value"]["value"]), tail(r["rank"]) == "PreferredRank")
-            elif "item" in r:
+            elif "item" in r and "value" in r:  # les lignes de résolution n'ont pas de valeur
                 communes[tail(r["item"])] = float(r["value"]["value"])
     return {k: list(v.values()) for k, v in facts.items()}, communes, rivers
 

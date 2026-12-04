@@ -1,0 +1,183 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT ?class ?label WHERE {\n  VALUES ?class { wd:Q12280 wd:Q1907114 wd:Q33506 wd:Q484170 wd:Q6256 wd:Q6465 wd:Q811979 wd:Q8502 }\n  ?class rdfs:label ?label .\n  FILTER(LANG(?label) IN (\"fr\", \"en\", \"mul\"))\n}",
+ "fetched_at": "2026-12-04T12:58:27+00:00",
+ "rows": [
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6465"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "département français"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6256"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "country"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6256"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "pays"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12280"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "bridge"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12280"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "pont"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q8502"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "montagne"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q484170"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "commune of France"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q811979"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "structure architecturale"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q811979"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "built structure"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1907114"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "metropolitan area"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6465"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "department of France"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q8502"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "mountain"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q33506"
+   },
+   "label": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "museum"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q33506"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "musée"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1907114"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "aire urbaine"
+   }
+  },
+  {
+   "class": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q484170"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "commune française"
+   }
+  }
+ ]
+}

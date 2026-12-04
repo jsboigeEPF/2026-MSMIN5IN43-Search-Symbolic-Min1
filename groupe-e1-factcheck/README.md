@@ -129,6 +129,32 @@ Fausse lecture : phrase proposée à la vérification alors qu'un refus ou une a
 
 Les phrases et les attentes ont été **rédigées par un agent (Claude Code), qui a aussi écrit les règles**. Les 0 actuels ne sont **pas une preuve de qualité** : les règles ont été ajustées sur ces phrases. Le jeu de contrôle a été écrit, selon l'agent, après les règles de `1d7eb1f`, mais l'historique Git ne le prouve pas : son 5/30 n'est pas établi comme une mesure sur des phrases non vues. Aucune mesure indépendante n'existe pour l'analyseur actuel. La version « liste de mots interdits » refusait aussi à tort 4 phrases de mise au point.
 
+### Chaîne en plusieurs étapes (`data/chain_results.json`)
+
+Exécutée une fois le 2026-12-04 (6 envois), après écriture du protocole (`data/protocole.md`) : contrôle des classes, résolution de l'entité par libellé et classe, puis déclarations de l'élément trouvé, puis croisement avec l'Insee.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m factcheck.chain_run   # rejeu hors ligne depuis le cache
+```
+
+| Id | Chaîne | Remarque |
+|---|---|---|
+| A2, A4, A5 | invérifiable | pas de valeur pour l'année citée |
+| A7, A8 | confirmé | comme le verdict publié |
+| A9 | infirmé | comme le verdict publié |
+| A1, A10 | invérifiable | « mont Blanc » désigne 8 montagnes : résolution non unique. **Divergence** pour A10, confirmé avec l'identifiant saisi à la main |
+| A3 | invérifiable | aucun élément trouvé avec ce libellé et cette classe |
+| A13 (Seine-et-Marne, 1 452 399 habitants en 2022) | confirmé | nouvelle |
+| A14 (tour Pictet) | invérifiable | aucun élément trouvé |
+| A16 (musées du Vatican, 2024), A18 (flèche de Notre-Dame, 2023) | invérifiable | pas de valeur pour l'année citée |
+
+- **Pas de fédération** : le point d'accès `rdf.insee.fr` n'a rien renvoyé. La chaîne est multi-étapes, pas fédérée, et aucun croisement officiel calculé n'a abouti.
+- Les résolutions ratées n'ont pas été retouchées après lecture des résultats.
+- Nouvelles affirmations : 4 retenues (A13, A14, A16, A18), **sous le minimum de 6** fixé par le protocole. Sources : `data/candidates_lot_c.md`.
+- Aucune annotation humaine : aucune mesure d'accord n'est publiée.
+- Écart observé hors chaîne : pour la France au 1er janvier 2025, Wikidata donne 68 605 616 et [l'Insee](https://www.insee.fr/fr/statistiques/5225246) 68 852 000 (provisoire, relevé lors d'un audit par l'agent).
+- Le cas de test T9 a son verdict écrit d'avance : sans lui, les scores sont de 7/7 (pipeline) et 5/7 (baseline). La baseline n'a pas été recalculée à tolérances égales.
+
 ## Limites et plan B
 
 **Plan B sans réseau.** La page affiche les affirmations étudiées même ouverte directement (`web/index.html`). Le serveur hors ligne sait rejouer en saisie libre les phrases listées dans `data/README.md`, grâce à `data/demo_cache/`. Une autre phrase échoue avec un message explicite, sauf si elle est déjà dans le cache local.

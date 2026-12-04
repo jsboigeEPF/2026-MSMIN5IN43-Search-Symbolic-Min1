@@ -1,0 +1,6 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "PREFIX idemo: <http://rdf.insee.fr/def/demo#>\nPREFIX igeo: <http://rdf.insee.fr/def/geo#>\nSELECT ?year WHERE {\n  SERVICE <http://rdf.insee.fr/sparql> {\n    ?commune igeo:codeCommune \"69123\"^^xsd:token ; idemo:population ?population .\n    ?population idemo:date ?date .\n    BIND(YEAR(?date) AS ?year)\n  }\n}",
+ "fetched_at": "2026-12-04T12:59:22+00:00",
+ "rows": []
+}
