@@ -56,8 +56,9 @@ def status(url, data=None, headers=None):
 
 def test_api(url):
     body = json.dumps({"phrase": "La tour Eiffel mesure 330 m."}).encode()
-    assert status(url + "/api/affirmations") == 200
+    assert status(url + "/api/etat") == 200
+    assert status(url + "/") == status(url + "/results.js") == 200
     assert status(url + "/api/comprendre", body, {"Content-Type": "application/json"}) == 503  # hors ligne
     assert status(url + "/api/comprendre", body, {"Content-Type": "text/plain"}) == 403
-    assert status(url + "/api/affirmations", headers={"Host": "exemple.org"}) == 403
+    assert status(url + "/api/etat", headers={"Host": "exemple.org"}) == 403
     assert status(url + "/../../data/results.json") == 404

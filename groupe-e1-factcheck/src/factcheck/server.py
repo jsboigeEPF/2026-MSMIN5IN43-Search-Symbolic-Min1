@@ -1,4 +1,4 @@
-"""Serveur local de la plateforme : API JSON et fichiers Angular.
+"""Serveur local de la plateforme : API JSON et page web/index.html.
 
 Usage :
     PYTHONPATH=src python -m factcheck.server            # hors ligne (cache seul)
@@ -8,20 +8,20 @@ Usage :
 import argparse
 import json
 import math
-import mimetypes
 import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from factcheck import queries
 from factcheck.client import DATA_DIR, SparqlClient, SparqlError
-from factcheck.contradiction import summary
-from factcheck.export_web import ROOT, build
+from factcheck.export_web import ROOT
 from factcheck.history import API
 from factcheck.parse import PROPERTIES, parse
 from factcheck.verify import judge_value
 
-DIST = ROOT / "web-app" / "dist" / "web-app" / "browser"
+# Seuls ces fichiers sont servis.
+PAGES = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
+         "/results.js": ("results.js", "text/javascript")}
 MAX_BODY = 4096
 APPROX_TOLERANCE = 0.03
 
@@ -77,14 +77,6 @@ def verify(client, body):
     return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10]}
 
 
-def stored():
-    results = json.loads((DATA_DIR / "results.json").read_text(encoding="utf-8"))
-    claims = []
-    for name in ("claims_real.json", "claims_test.json"):
-        claims += json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
-    return {"affirmations": build(claims, results), "etude": summary()}
-
-
 class Handler(BaseHTTPRequestHandler):
     client = None
     lock = threading.Lock()  # une seule requête vers Wikidata à la fois
@@ -108,15 +100,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local():
             return self._json(403, {"erreur": "Hôte refusé."})
         path = self.path.split("?")[0]
-        if path == "/api/affirmations":
-            return self._json(200, {**stored(), "enLigne": self.client.online,
+        if path == "/api/etat":
+            return self._json(200, {"enLigne": self.client.online,
                                     "proprietes": {k: v[2] for k, v in PROPERTIES.items()}})
-        file = (DIST / path.lstrip("/")).resolve()
-        if path == "/":
-            file = DIST / "index.html"
-        if not file.is_relative_to(DIST.resolve()) or not file.is_file():
-            return self._json(404, {"erreur": "Introuvable. Avez-vous construit l'application ?"})
-        self._send(200, file.read_bytes(), mimetypes.guess_type(file.name)[0] or "text/plain")
+        if path not in PAGES:
+            return self._json(404, {"erreur": "Introuvable."})
+        name, kind = PAGES[path]
+        self._send(200, (ROOT / "web" / name).read_bytes(), f"{kind}; charset=utf-8")
 
     def do_POST(self):
         route = {"/api/comprendre": understand, "/api/verifier": verify}.get(self.path)

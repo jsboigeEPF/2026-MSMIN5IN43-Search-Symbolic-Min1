@@ -15,6 +15,13 @@
     .badge { color: var(--tone); font-weight: 600; font-size: .9rem; }
     blockquote { margin: .4rem 0; padding-left: .8rem; border-left: 2px solid var(--line); }
     a { color: inherit; }
+    input, select, #verify button { font: inherit; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: .4rem; }
+    #ask { display: flex; gap: .5rem; }
+    #ask input { flex: 1; }
+    #confirm:not([hidden]) { display: grid; gap: .6rem; margin-top: 1rem; }
+    #confirm label { display: grid; min-width: 0; }
+    #confirm label.inline { display: flex; gap: .5rem; }
+    #confirm select { width: 100%; }
     table { border-collapse: collapse; }
     th, td { border: 1px solid var(--line); padding: .2rem .7rem; text-align: left; }
     pre { overflow-x: auto; border: 1px solid var(--line); padding: .6rem; }
@@ -28,6 +35,26 @@
 <body>
   <h1>Vérification d'affirmations avec Wikidata</h1>
   <p class="muted">Projet E1 — Data journalism sémantique. Les entrées « cas de test » sont rédigées pour éprouver le pipeline : ce ne sont pas des citations de médias.</p>
+  <section id="verify" hidden>
+    <h2>Vérifier une affirmation</h2>
+    <p class="muted" id="offline" hidden>Mode hors ligne : seules les recherches déjà en cache fonctionnent.</p>
+    <form id="ask">
+      <input id="sentence" required minlength="5" maxlength="300" aria-label="Affirmation" placeholder="La tour Eiffel mesure 330 m.">
+      <button>Analyser</button>
+    </form>
+    <form id="confirm" hidden>
+      <p>Vérifiez ce qui a été compris, et corrigez si nécessaire.</p>
+      <label>Entité <select id="entity" required></select></label>
+      <label>Propriété <select id="property" required></select></label>
+      <label>Valeur annoncée <input id="value" type="number" step="any" min="0" required></label>
+      <label>Année (facultative) <input id="year" type="number"></label>
+      <label class="inline"><input id="approx" type="checkbox"> Valeur approximative (tolérance de 3 %)</label>
+      <button>Vérifier</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="answer"></div>
+  </section>
+  <h2>Affirmations étudiées</h2>
   <p id="summary"></p>
   <nav id="filters"></nav>
   <main id="claims"></main>
@@ -55,8 +82,10 @@
     function card(row) {
       const verdict = LABELS[row.verdict] ? row.verdict : "non_verifie";
       const node = el("article", "", verdict);
-      node.append(el("span", `${row.id} · ${LABELS[verdict]}`, "badge"), el("p", row.texte));
-      if (row.origine === "test") {
+      node.append(el("span", row.id ? `${row.id} · ${LABELS[verdict]}` : LABELS[verdict], "badge"), el("p", row.texte));
+      if (!row.origine) {
+        // Vérification saisie à l'instant : pas de source à afficher.
+      } else if (row.origine === "test") {
         node.append(el("p", `Cas de test (sans source) · ${row.teste}`, "muted"));
       } else {
         if (row.citation) node.append(el("blockquote", `« ${row.citation} »`));
@@ -134,6 +163,70 @@
       fill("timeline", ["Date", "Fleuve", "Longueur (km)", "Révision"],
            study.historique.map(e => [e.date, e.fleuve, String(e.km), revision(e.revid)]));
       document.getElementById("study").hidden = false;
+    }
+
+    // Formulaire : disponible seulement quand la page est servie par factcheck.server.
+    const $ = id => document.getElementById(id);
+    async function api(path, body) {
+      const response = await fetch(path, body && { method: "POST",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data) throw new Error(data?.erreur || `Erreur ${response.status}`);
+      return data;
+    }
+    async function run(task) {
+      const buttons = document.querySelectorAll("#verify button");
+      buttons.forEach(b => b.disabled = true);
+      $("status").textContent = "Recherche en cours…";
+      try { await task(); $("status").textContent = ""; }
+      catch (error) { $("status").textContent = error.message; }
+      finally { buttons.forEach(b => b.disabled = false); }
+    }
+    function reset() {
+      $("confirm").hidden = true;
+      $("answer").replaceChildren();
+      $("status").textContent = "";
+    }
+    $("sentence").oninput = reset;
+    $("confirm").oninput = () => $("answer").replaceChildren();
+    $("ask").onsubmit = event => {
+      event.preventDefault();
+      reset();
+      run(async () => {
+        const found = await api("/api/comprendre", { phrase: $("sentence").value });
+        if (!found.candidats.length)
+          throw new Error(`Aucune entité trouvée pour « ${found.sujet} ». Reformulez la phrase.`);
+        $("entity").replaceChildren(...found.candidats.map(c => {
+          const option = new Option(`${c.libelle} — ${c.description} (${c.id})`, c.id);
+          option.dataset.label = c.libelle;
+          return option;
+        }));
+        $("property").value = found.propriete || "";
+        $("value").value = found.valeur ?? "";
+        $("year").value = found.annee ?? "";
+        $("approx").checked = found.approximatif;
+        $("confirm").hidden = false;
+      });
+    };
+    $("confirm").onsubmit = event => {
+      event.preventDefault();
+      $("answer").replaceChildren();
+      run(async () => {
+        const result = await api("/api/verifier", {
+          entite: $("entity").value, libelle: $("entity").selectedOptions[0].dataset.label,
+          propriete: $("property").value, valeur: Number($("value").value),
+          annee: $("year").value ? Number($("year").value) : null,
+          approximatif: $("approx").checked });
+        $("answer").replaceChildren(card({ ...result, texte: $("sentence").value }));
+      });
+    };
+    if (location.protocol.startsWith("http")) {
+      api("/api/etat").then(state => {
+        $("property").replaceChildren(new Option("À choisir", ""),
+          ...Object.entries(state.proprietes).map(([key, unit]) => new Option(`${key} (${unit})`, key)));
+        $("offline").hidden = state.enLigne;
+        $("verify").hidden = false;
+      }).catch(() => {});
     }
   </script>
 </body>
