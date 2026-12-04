@@ -29,4 +29,10 @@ Phrases rejouables sans réseau (choisir la première entité proposée) :
 - Recoupements officiels : chiffres de l'Insee (https://www.insee.fr), saisis à la main avec lien. A8 (Lyon, 2020) n'en a pas : le lien initial renvoyait 404 et aucune page de remplacement n'a pu être lue.
 - `results.json` : verdicts produits par `factcheck.verify`.
 
+## Lot C (en préparation)
+
+- `protocole.md` : règles de sélection et de verdict écrites avant la collecte, et écarts.
+- `candidates_lot_c.md` : candidates et rejets, aucune encore vérifiée.
+- `annotation_vierge.csv` : fiche à remplir par un membre avant de lire les résultats (non remplie).
+
 ## `raw/` — jeux téléchargés (non commités)
