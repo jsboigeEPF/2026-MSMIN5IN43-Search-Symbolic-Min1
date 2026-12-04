@@ -10,6 +10,18 @@ Extraits des réponses obtenues de Wikidata, conservés pour rejouer les vérifi
 
 Règles : fichiers petits uniquement, aucune donnée personnelle. Toute autre source sera ajoutée ici avec sa provenance et sa licence avant d'être commitée.
 
+## `demo_cache/` — cache de démonstration de la saisie libre (commité)
+
+Copie de réponses Wikidata (recherches d'entités et requêtes, CC0 1.0) déjà obtenues lors d'essais du serveur le 2026-12-04. Le serveur le lit en secours de son cache local `state/web_cache/` (non commité). Reconstruction, sans aucun appel : `PYTHONPATH=src python -m factcheck.demo_cache` (nécessite ce cache local).
+
+Phrases rejouables sans réseau (choisir la première entité proposée) :
+
+- La tour Eiffel mesure 330 m.
+- La tour Eiffel mesure 300 m.
+- Bruxelles compte 190 000 habitants.
+- La révolution française a eu lieu en 1482.
+- La révolution française a eu lieu en 1789.
+
 ## Affirmations et recoupements
 
 - `claims_test.json` : cas de test rédigés par le groupe (aucune source).

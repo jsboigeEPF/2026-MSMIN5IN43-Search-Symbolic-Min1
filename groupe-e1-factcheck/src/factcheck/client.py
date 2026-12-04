@@ -50,8 +50,10 @@ class SparqlClient:
     def __init__(self, cache_dir=DATA_DIR / "cache", state_dir=DATA_DIR / "state",
                  online=False, endpoint=WDQS_URL, min_interval=5.0, timeout=65.0,
                  max_retries=2, max_wait=120.0, session=None,
-                 sleep=time.sleep, clock=time.time):
+                 sleep=time.sleep, clock=time.time, fallback_dir=None):
         self.cache_dir = Path(cache_dir)
+        # Cache de secours, en lecture seule (démonstration sans réseau).
+        self.fallback_dir = Path(fallback_dir) if fallback_dir else None
         self.state_dir = Path(state_dir)
         self.online = online
         self.endpoint = endpoint
@@ -67,12 +69,19 @@ class SparqlClient:
         key = hashlib.sha256(f"{self.endpoint}\n{query.strip()}".encode()).hexdigest()
         return self.cache_dir / f"{key[:20]}.json"
 
+    def cached_path(self, query):
+        """Fichier à lire : le cache, sinon le cache de secours."""
+        path = self.cache_path(query)
+        if not path.exists() and self.fallback_dir and (self.fallback_dir / path.name).exists():
+            return self.fallback_dir / path.name
+        return path
+
     def query(self, query):
         """Renvoie un dict : rows, fetched_at, from_cache.
 
         ``rows`` vide est un résultat valide (donnée absente), mis en cache.
         """
-        path = self.cache_path(query)
+        path = self.cached_path(query)
         if path.exists():
             try:
                 entry = json.loads(path.read_text(encoding="utf-8"))
@@ -99,7 +108,7 @@ class SparqlClient:
         Seul le résultat de ``transform`` est écrit sur le disque.
         """
         key = url + "?" + "&".join(f"{k}={v}" for k, v in sorted(params.items()))
-        path = self.cache_path(key)
+        path = self.cached_path(key)
         if path.exists():
             try:
                 return json.loads(path.read_text(encoding="utf-8"))["data"]

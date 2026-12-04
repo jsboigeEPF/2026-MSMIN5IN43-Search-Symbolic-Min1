@@ -25,6 +25,8 @@ from factcheck.verify import judge_value
 PAGES = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
          "/results.js": ("results.js", "text/javascript")}
 MAX_BODY = 4096
+# Cache commité : permet la démonstration de la saisie libre sans réseau.
+DEMO_CACHE = DATA_DIR / "demo_cache"
 MAX_VALUE = 1e15
 APPROX_TOLERANCE = 0.03
 
@@ -191,7 +193,8 @@ def main():
     parser.add_argument("--online", action="store_true", help="autorise les appels à Wikidata")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    client = SparqlClient(online=args.online, cache_dir=DATA_DIR / "state" / "web_cache")
+    client = SparqlClient(online=args.online, cache_dir=DATA_DIR / "state" / "web_cache",
+                          fallback_dir=DEMO_CACHE)
     server = make_server(client, args.port)
     print(f"http://127.0.0.1:{args.port} ({'en ligne' if args.online else 'hors ligne'})")
     server.serve_forever()

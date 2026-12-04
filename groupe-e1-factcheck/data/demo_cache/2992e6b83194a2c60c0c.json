@@ -1,0 +1,41 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=fr&limit=7&maxlag=5&search=tour Eiffel&type=item&uselang=fr",
+ "fetched_at": "2026-12-04T10:18:34+00:00",
+ "data": [
+  {
+   "id": "Q243",
+   "libelle": "tour Eiffel",
+   "description": "tour de fer puddlé de 330 mètres à Paris, France"
+  },
+  {
+   "id": "Q28092184",
+   "libelle": "Tour Eiffel",
+   "description": "pochoir de Robert Delaunay (Museum of Modern Art, 1918)"
+  },
+  {
+   "id": "Q28061050",
+   "libelle": "Tour Eiffel",
+   "description": "série de tableaux de Robert Delaunay"
+  },
+  {
+   "id": "Q18927486",
+   "libelle": "Tour Eiffel",
+   "description": "tableau de Robert Delaunay (musée d'art moderne de la Ville de Paris)"
+  },
+  {
+   "id": "Q19018655",
+   "libelle": "Champs-de-Mars, La Tour rouge",
+   "description": "tableau de Robert Delaunay"
+  },
+  {
+   "id": "Q3533063",
+   "libelle": "Tour Eiffel aux arbres",
+   "description": "peinture à l’huile de Robert Delaunay (Solomon R. Guggenheim Museum)"
+  },
+  {
+   "id": "Q18643531",
+   "libelle": "Tour Eiffel",
+   "description": "tableau de Robert Delaunay (Dallas Museum of Art)"
+  }
+ ]
+}
