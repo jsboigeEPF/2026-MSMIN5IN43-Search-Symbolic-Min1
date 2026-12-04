@@ -66,25 +66,38 @@ Aucune clé d'API ni variable d'environnement n'est nécessaire.
 
 ### Démarrer le site
 
-Depuis `groupe-e1-factcheck/`, avec Python 3.12 installé :
+Depuis `groupe-e1-factcheck/`, avec Python 3.12 installé. Au premier lancement, les scripts créent `.venv` et installent les dépendances (réseau nécessaire cette fois-là).
+
+| Mode | macOS, Linux | Windows (invite de commandes) |
+|---|---|---|
+| Hors ligne (par défaut) | `./start.sh` | `start.bat` |
+| En ligne (toute phrase conforme) | `./start.sh --online` | `start.bat --online` |
+| Autre port, hors ligne | `./start.sh --port 8001` | `start.bat --port 8001` |
+| Autre port, en ligne | `./start.sh --online --port 8001` | `start.bat --online --port 8001` |
+
+Sous PowerShell, écrire `.\start.bat`. `start.bat` n'a pas été essayé sur Windows.
+
+Sans les scripts, après l'installation ci-dessus (ajouter `--online` ou `--port 8001` au besoin) :
 
 ```bash
-./start.sh        # macOS, Linux
+# macOS, Linux
+PYTHONPATH=src .venv/bin/python -m factcheck.server
 ```
 
-```bat
-start.bat         &rem Windows
+```powershell
+# Windows, PowerShell
+$env:PYTHONPATH="src"; .venv\Scripts\python.exe -m factcheck.server
 ```
 
-Ouvrir ensuite <http://127.0.0.1:8000>. Arrêt : `Ctrl+C` dans le terminal. Au premier lancement, le script crée `.venv` et installe les dépendances (réseau nécessaire cette fois-là). Le site démarre hors ligne ; ajouter `--online` pour autoriser les appels à Wikidata, ou `--port 8001` si le port est occupé. `start.bat` n'a pas été essayé sur Windows.
+Ouvrir ensuite <http://127.0.0.1:8000> (ou le port choisi). Arrêt : `Ctrl+C` dans le terminal.
+
+- **Hors ligne**, seules les réponses déjà en cache sont disponibles : les phrases listées dans `data/README.md` sont rejouables. Une autre phrase affiche « Requête absente du cache ».
+- **En ligne**, le site interroge Wikidata, une requête à la fois avec au moins 5 s d'écart. Ne pas lancer deux serveurs en ligne en même temps.
+- `web/index.html` s'ouvre aussi directement dans un navigateur, sans serveur, pour consulter les affirmations étudiées (sans saisie libre).
 
 ### Autres commandes
 
 ```bash
-# Interface web, hors ligne (cache seul) puis http://127.0.0.1:8000
-PYTHONPATH=src .venv/bin/python -m factcheck.server
-# Ajouter --online pour autoriser les appels à Wikidata, --port pour changer de port.
-
 # Recalculer les verdicts des affirmations (hors ligne)
 PYTHONPATH=src .venv/bin/python -m factcheck.verify
 
