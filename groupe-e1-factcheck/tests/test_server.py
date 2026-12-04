@@ -308,3 +308,19 @@ def test_faithful_fields_and_partial_entity_name():
     assert (answer["ecarts"], answer["avertissement_entite"]) == ([], None)
     other = verify(NoData(), {**VALID, "libelle": "Gustave Eiffel"})
     assert other["ecarts"] == [] and "Gustave Eiffel" in other["avertissement_entite"]
+
+
+@pytest.mark.parametrize("value", [2_100_000, 2_200_000, 9_000_000])
+def test_unchecked_perimeter_gives_no_verdict_at_all(value):
+    class City:
+        def query(self, query):
+            cell = lambda v: {"value": v}
+            return {"fetched_at": "2026-12-04", "rows": [{
+                "entity": cell("Q90"), "prop": cell("P1082"), "label": cell("Paris"),
+                "statement": cell("s"), "rank": cell("NormalRank"), "raw": cell("2100000"),
+                "rawUnit": cell("Q199")}]}
+
+    sentence = f"Paris compte {value} habitants dans son aire métropolitaine."
+    answer = verify(City(), {"phrase": sentence, "entite": "Q90", "libelle": "Paris",
+                             "propriete": "population", "valeur": value})
+    assert answer["verdict"] == "inverifiable"

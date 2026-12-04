@@ -145,9 +145,8 @@ def verify(client, body):
     except LookupError as exc:
         outcome = {"verdict": "inverifiable", "valeur": None, "incertitudes": [str(exc)]}
     if read["perimetre"]:
-        # Rien ne prouve que l'entité choisie couvre ce périmètre : on n'infirme pas.
-        if outcome["verdict"] == "infirme":
-            outcome["verdict"] = "inverifiable"
+        # Rien ne prouve que l'entité choisie couvre ce périmètre : aucun verdict.
+        outcome["verdict"] = "inverifiable"
         outcome["incertitudes"].insert(0, f"La phrase précise « {read['perimetre']} » : ce périmètre "
                                        "n'est pas contrôlé, vérifiez l'entité choisie.")
     return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10],
