@@ -3,7 +3,7 @@
 import json
 import re
 
-from factcheck import queries
+from factcheck import queries, revisions
 from factcheck.client import SparqlClient
 from factcheck.export_web import ROOT
 from factcheck.history import ITEMS
@@ -44,4 +44,5 @@ def summary(client=None):
     client = client or SparqlClient()  # hors ligne
     history = json.loads((ROOT / "data" / "history.json").read_text(encoding="utf-8"))
     return {"actuel": current_values(client.query(queries.RIVERS)["rows"]),
-            "historique": first_appearances(history)}
+            "historique": first_appearances(history),
+            **revisions.study(revisions.load(client))}

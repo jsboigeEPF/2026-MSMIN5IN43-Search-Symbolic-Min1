@@ -8,8 +8,20 @@ conservés. Aucun nom de contributeur ni résumé n'est demandé.
 
 import json
 
-from factcheck.client import ServiceUnavailable
+from factcheck.client import ServiceUnavailable, SparqlClient
 from factcheck.history import API, PROPERTY
+
+
+# Lots envoyés le 2026-12-04 (H1 à H6) : révisions choisies, puis leurs parentes, puis
+# resserrement autour de la création de la déclaration de 6 650 km.
+BATCHES = (
+    (334758809, 334759162, 339021443, 454044059, 962581756, 1710075806, 1712046864),
+    (249850277, 724254494, 889067328, 1294886085, 1712045581, 2319274748, 2465974747, 2540314911),
+    (329066425, 334758964, 339020264, 454044052, 948559160, 1709527815, 1712046592),
+    (249849213, 712790135, 877009631, 1292228150, 1712045416, 2319273650, 2463959088, 2538081829),
+    (1681383524, 1710075052, 1710075222),
+    (1679914666,),
+)
 
 
 def _value(snak):
@@ -109,3 +121,51 @@ def rank_history(revisions):
                               "exact": str(state["parent"]) == previous["revid"]})
             last[key] = {"rang": s["rang"], "date": state["date"], "revid": revid}
     return found
+
+
+def load(client=None):
+    """Toutes les révisions déjà lues (hors ligne par défaut)."""
+    client = client or SparqlClient()
+    revisions = {}
+    for batch in BATCHES:
+        revisions.update(fetch(client, batch))
+    return revisions
+
+
+def _links(statement):
+    """Références en clair : adresses, sinon éléments cités (P248) ou d'import (P143)."""
+    found = []
+    for reference in statement["references"]:
+        shown = (reference.get("P854") or reference.get("P1065")
+                 or [f"P248 {q}" for q in reference.get("P248", [])]
+                 or [f"importé de {q}" for q in reference.get("P143", [])])
+        found += shown
+    return found
+
+
+def study(revisions, minimum=5000):
+    """Attributions de rang observées et dernier état connu des longueurs."""
+    names = {"Q3783": "Amazone", "Q3392": "Nil"}
+    events = [{"fleuve": names[r["element"]], "km": float(r["valeur"]),
+               "evenement": f"{r['de']} -> {r['vers']}", "date": r["au_plus_tard"][:10],
+               "revid": r["revid"], "exact": r["exact"]} for r in rank_history(revisions)]
+    events += [{"fleuve": names[c["element"]], "km": float(c["apres"]["valeur"]),
+                "evenement": "créée au rang preferred", "date": c["date"], "revid": c["revid"],
+                "exact": True}
+               for c in changes(revisions)
+               if c["changement"] == ["création"] and c["apres"]["rang"] == "preferred"]
+    last = {}
+    for _, state in sorted(revisions.items(), key=lambda i: int(i[0])):
+        last[state["element"]] = state
+    sources = [{"fleuve": names[element], "km": float(s["valeur"]), "rang": s["rang"],
+                "references": _links(s), "vu_le": state["date"][:10]}
+               for element, state in last.items() for s in state["declarations"]
+               if float(s["valeur"]) >= minimum]
+    return {"rangs": sorted(events, key=lambda e: e["date"]),
+            "sources": sorted(sources, key=lambda s: (s["fleuve"], s["km"]))}
+
+
+if __name__ == "__main__":
+    for change in changes(load()):
+        print(change["date"], change["element"], change["revid"], ", ".join(change["changement"]))
+    print(json.dumps(study(load()), ensure_ascii=False, indent=1))

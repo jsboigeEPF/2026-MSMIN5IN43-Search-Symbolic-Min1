@@ -68,7 +68,12 @@
     <table id="current"></table>
     <h3>Première apparition de chaque valeur dans l'historique</h3>
     <table id="timeline"></table>
-    <p class="muted">Lu dans les résumés de modification : ils n'indiquent ni quand un rang a été attribué, ni pourquoi.</p>
+    <p class="muted">Lu dans les résumés de modification : ils n'indiquent pas les rangs.</p>
+    <h3>Attribution des rangs préférés (contenu de révisions)</h3>
+    <table id="ranks"></table>
+    <h3>Références du dernier état lu</h3>
+    <table id="sources"></table>
+    <p class="muted">Seules des révisions choisies ont été lues : un changement temporaire entre deux d'entre elles peut échapper. La raison d'un rang n'est pas connue.</p>
   </section>
   <script src="results.js"></script>
   <script>
@@ -192,6 +197,10 @@
            study.actuel.map(v => [v.fleuve, french(v.km), v.prefere ? "préféré" : "normal"]));
       fill("timeline", ["Date", "Fleuve", "Longueur (km)", "Révision"],
            study.historique.map(e => [e.date, e.fleuve, french(e.km), revision(e.revid)]));
+      fill("ranks", ["Date", "Fleuve", "Longueur (km)", "Observation", "Révision"],
+           study.rangs.map(e => [e.date, e.fleuve, french(e.km), e.evenement, revision(e.revid)]));
+      fill("sources", ["Fleuve", "Longueur (km)", "Rang", "Références", "État lu le"],
+           study.sources.map(s => [s.fleuve, french(s.km), s.rang, s.references.join(" ; ") || "aucune", s.vu_le]));
       document.getElementById("study").hidden = false;
     }
 

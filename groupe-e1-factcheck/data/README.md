@@ -8,6 +8,8 @@ Extraits des réponses obtenues de Wikidata, conservés pour rejouer les vérifi
 |---|---|---|
 | Wikidata | https://query.wikidata.org (SPARQL) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
+Le cache contient aussi des extraits de révisions des éléments Amazone et Nil (déclarations `P2043`, sans nom de contributeur).
+
 Règles : fichiers petits uniquement, aucune donnée personnelle. Toute autre source sera ajoutée ici avec sa provenance et sa licence avant d'être commitée.
 
 ## `demo_cache/` — cache de démonstration de la saisie libre (commité)

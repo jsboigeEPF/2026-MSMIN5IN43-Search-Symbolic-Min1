@@ -87,7 +87,7 @@ En ligne, le client envoie une requête à la fois, espacée d'au moins 5 s, et 
 PYTHONPATH=src .venv/bin/python -m factcheck.parser_eval   # nécessite l'historique Git
 ```
 
-Aucun test n'appelle le réseau. Au 2026-12-04 : 202 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
+Aucun test n'appelle le réseau. Au 2026-12-04 : 233 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
 
 ## Résultats et évaluation
 
@@ -108,7 +108,7 @@ Aucun test n'appelle le réseau. Au 2026-12-04 : 202 tests réussis. Modes d'éc
 
 Sources et citations : `data/claims_real.json`. La source d'A9 est un site touristique, pas un média, et A6 ne contient pas de chiffre (son verdict porte sur le seul rang : ni « de peu » ni « semble » ne sont testés) : les huit affirmations chiffrées de médias sont A1 à A5, A7, A8 et A10. A10 a été ajoutée en sachant que Wikidata contient cette mesure, pour la comparer à A1 : même montagne, le verdict dépend de la fraîcheur des données. Requêtes et incertitudes de chaque verdict : `data/results.json`, le notebook et la page web. Les cinq verdicts « invérifiable » viennent de l'absence, dans Wikidata, d'une valeur pour l'année visée.
 
-Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'historique des révisions (`data/contradiction.md`).
+Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'historique des révisions et le contenu de révisions choisies (rangs, références ; `data/contradiction.md`).
 
 ### Vérificateur et baseline (`evaluation/results.md`)
 

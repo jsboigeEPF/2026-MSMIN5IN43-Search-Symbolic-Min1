@@ -5,7 +5,7 @@ import json
 import pytest
 
 from factcheck.client import ServiceUnavailable
-from factcheck.revisions import changes, extract, parameters, rank_history
+from factcheck.revisions import changes, extract, load, parameters, rank_history, study
 
 
 def claim(rank, amount="+6400", refs=()):
@@ -51,3 +51,9 @@ def test_incomplete_answer_is_not_cached(answer):
 def test_no_contributor_field_is_requested():
     assert parameters([2, 1])["rvprop"] == "ids|timestamp|content"
     assert parameters([2, 1])["revids"] == "1|2"
+
+
+def test_cached_revisions_support_the_documented_rank_changes():
+    found = study(load())
+    assert [(e["date"], e["fleuve"], e["km"], e["revid"]) for e in found["rangs"]] == [
+        ("2019-06-14", "Amazone", 6400, 962581756), ("2022-07-18", "Nil", 6650, 1681383524)]
