@@ -33,6 +33,7 @@ Phrases rejouables sans réseau (choisir la première entité proposée) :
 
 - `protocole.md` : règles de sélection et de verdict écrites avant la collecte, et écarts.
 - `candidates_lot_c.md` : candidates et rejets, aucune encore vérifiée.
+- `annotation_consignes.md` : comment annoter.
 - `annotation_vierge.csv` : fiche à remplir par un membre avant de lire les résultats (non remplie).
 
 ## `raw/` — jeux téléchargés (non commités)
