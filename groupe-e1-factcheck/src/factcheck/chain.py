@@ -1,9 +1,10 @@
 """Chaîne en plusieurs étapes : résolution d'entité, déclarations, croisement officiel.
 
-1. une requête désigne chaque entité par libellé exact, classe et, au besoin, département ;
+1. contrôle des libellés des classes écrites de mémoire (data/classes.json) ;
+2. résolution, en deux lots, de chaque entité par libellé exact, classe et département ;
    la désignation de chaque affirmation est écrite d'avance dans data/resolution.json ;
-2. une requête lit les déclarations des entités résolues ; verdict par les règles de verify ;
-3. croisement avec une valeur officielle lue par script (requête fédérée ou fichier).
+3. lecture des déclarations des entités résolues ; verdict par les règles de verify ;
+4. croisement fédéré avec l'Insee RDF (communes seulement).
 
 Zéro élément, ou plusieurs, pour une désignation : l'affirmation est invérifiable.
 """
@@ -18,6 +19,10 @@ from factcheck.verify import CONFIRM_GAP, NUANCE_GAP, judge_difference, judge_va
 
 INSEE_ENDPOINT = "http://rdf.insee.fr/sparql"
 DEPARTMENT = "Q6465"
+COMMUNE = "Q484170"
+LOTS = 2
+BAD_CLASS = "Invérifiable par notre requête : le libellé de la classe {} n'est pas celui attendu."
+NO_DEPARTMENT_CROSSING = "absent : le croisement n'est pas réalisé pour les départements"
 
 
 def _literal(text):
@@ -43,14 +48,56 @@ def resolution_query(specs):
         label = _literal(ref["libelle"])
         lines = [f"BIND({_literal(key)} AS ?key)",
                  f"VALUES ?label {{ {label}@fr {label}@mul }}",
-                 f"?item rdfs:label ?label ; wdt:P31/wdt:P279* wd:{_qid(ref['classe'])} ."]
+                 f"?item rdfs:label ?label .",
+                 f"?item wdt:P31/wdt:P279* wd:{_qid(ref['classe'])} ."]
         if "departement" in ref:
             lines.append(f"?item wdt:P131+ ?dep . ?dep wdt:P31 wd:{DEPARTMENT} ; "
                          f"rdfs:label {_literal(ref['departement'])}@fr .")
         lines += ["FILTER NOT EXISTS { ?item wdt:P576 ?end . }",
                   "OPTIONAL { ?item wdt:P374 ?insee . }"]
         blocks.append("{\n    " + "\n    ".join(lines) + "\n  }")
-    return "SELECT DISTINCT ?key ?item ?insee WHERE {\n  " + " UNION ".join(blocks) + "\n}"
+    # L'optimiseur est désactivé pour évaluer le libellé (très sélectif) avant la classe.
+    return ('SELECT DISTINCT ?key ?item ?insee WHERE {\n  hint:Query hint:optimizer "None" .\n  '
+            + " UNION ".join(blocks) + "\n}")
+
+
+def class_query(classes):
+    values = " ".join(f"wd:{_qid(q)}" for q in sorted(classes))
+    return f"""SELECT ?class ?label WHERE {{
+  VALUES ?class {{ {values} }}
+  ?class rdfs:label ?label .
+  FILTER(LANG(?label) IN ("fr", "en", "mul"))
+}}"""
+
+
+def wrong_classes(rows, expected):
+    """Classes dont aucun libellé lu ne figure parmi ceux attendus (ou sans libellé)."""
+    seen = {}
+    for row in rows:
+        qid = row["class"]["value"].rsplit("/", 1)[-1]
+        seen.setdefault(qid, set()).add(row["label"]["value"].casefold())
+    return {qid for qid, labels in expected.items()
+            if not seen.get(qid, set()) & {text.casefold() for text in labels}}
+
+
+def _classes_of(spec):
+    for ref in spec["roles"].values():
+        yield ref["classe"]
+        if "departement" in ref:
+            yield DEPARTMENT
+
+
+def coverage_query(code="69123"):
+    """Années de population disponibles à l'Insee RDF pour une commune témoin."""
+    return f"""PREFIX idemo: <http://rdf.insee.fr/def/demo#>
+PREFIX igeo: <http://rdf.insee.fr/def/geo#>
+SELECT ?year WHERE {{
+  SERVICE <{INSEE_ENDPOINT}> {{
+    ?commune igeo:codeCommune {_literal(code)}^^xsd:token ; idemo:population ?population .
+    ?population idemo:date ?date .
+    BIND(YEAR(?date) AS ?year)
+  }}
+}}"""
 
 
 def resolved(rows):
@@ -137,33 +184,84 @@ def _judge(spec, items, rows, consulted):
                         "consulte_en": consulted}, rows)
 
 
-def run_chain(specs, client, official=None):
-    """Renvoie (résultats, intermédiaires). ``official`` : code INSEE, année -> (valeur, source)."""
-    official = official or {}
-    steps = {"resolution": resolution_query(specs), "declarations": None, "elements": {}}
+def _status(verdict, reason):
+    return {"verdict": verdict, "valeur": None, "incertitudes": [reason], "croisement": None}
 
-    def failed(reason):
-        return ({k: {"verdict": "non_verifie", "valeur": None, "incertitudes": [reason],
-                     "croisement": None} for k in specs}, steps)
 
+def _federate(specs, unique, found, client, steps):
+    """Croisement fédéré des communes résolues ; renvoie {(code, année): valeur}."""
+    pairs = {}
+    for claim_id, items in unique.items():
+        spec = specs[claim_id]
+        ref = spec["roles"].get("principal")
+        if ref and ref["classe"] == COMMUNE and spec.get("annee") and spec["propriete"] == "P1082":
+            codes = found[f"{claim_id}/principal"][items["principal"]]
+            if len(codes) == 1:
+                pairs[claim_id] = (next(iter(codes)), spec["annee"])
+    if not pairs:
+        steps["federation"] = "non tentée"
+        return pairs, {}
     try:
-        found = resolved(client.query(steps["resolution"])["rows"])
+        steps["couverture"] = sorted({int(r["year"]["value"])
+                                      for r in client.query(coverage_query())["rows"]})
     except SparqlError as exc:
-        return failed(str(exc))
-    steps["elements"] = {key: sorted(found.get(key, {})) for key, _ in roles(specs)}
+        steps["couverture"] = f"inconnue : {exc}"
+    steps["requete_federee"] = federation_query(pairs.values())
+    try:
+        steps["federation"], values = federation_values(
+            client.query(steps["requete_federee"])["rows"])
+    except SparqlError as exc:
+        steps["federation"], values = "pas de fédération", {}
+        steps["erreur_federation"] = str(exc)
+    return pairs, values
 
-    unique, results = {}, {}
+
+def run_chain(specs, client, classes):
+    """Renvoie (résultats, intermédiaires). ``classes`` : identifiant -> libellés attendus."""
+    steps = {"classes": None, "resolutions": [], "declarations": None, "elements": {},
+             "federation": "non tentée"}
+    used = {q for spec in specs.values() for q in _classes_of(spec)}
+    steps["classes"] = class_query(used)
+    try:
+        rows = client.query(steps["classes"])["rows"]
+    except SparqlError as exc:
+        return {k: _status("non_verifie", str(exc)) for k in specs}, steps
+    bad = wrong_classes(rows, {q: classes.get(q, []) for q in used})
+    steps["classes_fausses"] = sorted(bad)
+
+    results, usable = {}, {}
     for claim_id, spec in specs.items():
+        wrong = sorted(bad & set(_classes_of(spec)))
+        if wrong:
+            results[claim_id] = _status("inverifiable", BAD_CLASS.format(", ".join(wrong)))
+        else:
+            usable[claim_id] = spec
+
+    found, ids, size = {}, list(usable), -(-len(usable) // LOTS)
+    for start in range(0, len(ids), size or 1):
+        lot = {k: usable[k] for k in ids[start:start + size]}
+        query = resolution_query(lot)
+        steps["resolutions"].append(query)
+        try:
+            found.update(resolved(client.query(query)["rows"]))
+        except SparqlError as exc:
+            results.update({k: _status("non_verifie", str(exc)) for k in lot})
+
+    unique = {}
+    for claim_id, spec in usable.items():
+        if claim_id in results:
+            continue
         items, problems = {}, []
         for role in spec["roles"]:
-            candidates = steps["elements"][f"{claim_id}/{role}"]
+            candidates = sorted(found.get(f"{claim_id}/{role}", {}))
+            steps["elements"][f"{claim_id}/{role}"] = candidates
             if len(candidates) == 1:
                 items[role] = candidates[0]
             else:
                 problems.append(f"{role} : {len(candidates)} élément(s) {', '.join(candidates)}".strip())
         if problems:
-            results[claim_id] = {**_unverifiable("Résolution non unique. " + " ; ".join(problems)),
-                                 "croisement": None}
+            results[claim_id] = _status("inverifiable",
+                                        "Résolution non unique. " + " ; ".join(problems))
         else:
             unique[claim_id] = items
     if not unique:
@@ -174,8 +272,10 @@ def run_chain(specs, client, official=None):
     try:
         answer = client.query(steps["declarations"])
     except SparqlError as exc:
-        return failed(str(exc))
+        results.update({k: _status("non_verifie", str(exc)) for k in unique})
+        return results, steps
 
+    crossed, official = _federate(specs, unique, found, client, steps)
     for claim_id, items in unique.items():
         spec = specs[claim_id]
         try:
@@ -183,17 +283,16 @@ def run_chain(specs, client, official=None):
         except LookupError as exc:
             outcome = _unverifiable(str(exc))
         outcome["croisement"] = None
-        if "principal" in items and spec.get("annee"):
-            codes = found[f"{claim_id}/principal"][items["principal"]]
-            key = (next(iter(codes)), spec["annee"]) if len(codes) == 1 else None
-            if key in official:
-                value, source = official[key]
-                wikidata = [float(r["norm" if "norm" in r else "raw"]["value"])
-                            for r in answer["rows"]
-                            if r.get("entity", {}).get("value", "").rsplit("/", 1)[-1] == items["principal"]
-                            and r.get("date", {}).get("value", "").startswith(str(spec["annee"]))
-                            and not r["rank"]["value"].endswith("DeprecatedRank")]
-                outcome["croisement"] = crossing(spec, value, source, outcome["verdict"],
-                                                 sorted(set(wikidata)))
+        if crossed.get(claim_id) in official:
+            wikidata = [float(r["norm" if "norm" in r else "raw"]["value"])
+                        for r in answer["rows"]
+                        if r.get("entity", {}).get("value", "").rsplit("/", 1)[-1] == items["principal"]
+                        and r.get("date", {}).get("value", "").startswith(str(spec["annee"]))
+                        and not r["rank"]["value"].endswith("DeprecatedRank")]
+            outcome["croisement"] = crossing(spec, official[crossed[claim_id]],
+                                             "Insee RDF (fédération)", outcome["verdict"],
+                                             sorted(set(wikidata)))
+        elif any(ref["classe"] == DEPARTMENT for ref in spec["roles"].values()):
+            outcome["croisement"] = {"statut": NO_DEPARTMENT_CROSSING}
         results[claim_id] = outcome
     return results, steps
