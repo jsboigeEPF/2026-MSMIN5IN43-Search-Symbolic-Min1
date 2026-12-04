@@ -78,7 +78,9 @@ _LENGTH = r" ?(?P<unit>km|kilomètres?|cm|centimètres?|mètres?|m)"
 _AREA = r" ?(?P<unit>km²|km2|kilomètres? carrés?|m²|m2|mètres? carrés?|hectares?|ha)"
 _OF = r"(?:de la |de l'|de |du |des |d')"
 _S = r"(?P<subject>.+?)"
-_PERIMETER = " dans son aire métropolitaine"
+_PERIMETER = "dans son aire métropolitaine"
+# Le périmètre est en fin de phrase, ou suivi seulement d'une date.
+_PERIMETER_AT = re.compile(rf" {_PERIMETER}(?=$| (?:en|au 1er janvier) {_YEAR}$| mi-{_YEAR}$)", re.I)
 _SIDE = r"(?: (?P<side>de haut|de hauteur|d'altitude|de long|de longueur))?"
 _SIDES = {"de haut": "hauteur", "de hauteur": "hauteur", "d'altitude": "altitude",
           "de long": "longueur", "de longueur": "longueur"}
@@ -153,9 +155,16 @@ _BANNED = set("il elle on ce cet cette ces certains certaines aucun aucune nul n
               "apparemment visiblement soi-disant prétendu prétendue dément démentent affirme "
               "affirment prétend croit pense estime dit nie que qui qu "
               # périmètres et catégories de personnes
-              "hors banlieue agglomération périphérie quartier centre nord sud est ouest intra "
+              "hors banlieue agglomération périphérie quartier intra "
               "intra-muros métropolitain métropolitaine femme femmes homme hommes jeune jeunes "
-              "enfant enfants habitant habitants étudiant étudiants retraités touristes".split())
+              "enfant enfants habitant habitants étudiant étudiants retraités touristes "
+              "autrefois jadis naguère anciennement".split())
+# Refusés seulement en tête devant « de » : « le nord de la France », pas « Corée du Sud ».
+_AREAS = {"nord", "sud", "est", "ouest", "centre", "nord-est", "nord-ouest", "sud-est",
+          "sud-ouest"}
+# Débuts de noms propres admis devant « de » (liste courte, forcément incomplète).
+_HEADS = set("puy côte corée afrique joconde royaume république union île baie golfe pointe "
+             "massif chaîne désert vallée forêt".split())
 # « mesure N m » sans précision : hauteur seulement pour une construction reconnue.
 _BUILT = re.compile(r"\b(?:tour|burj|statue|arc|cathédrale|église|basilique|château|phare|"
                     r"obélisque|gratte-ciel)\b", re.I)
@@ -190,7 +199,12 @@ def _subject(raw, nouns=_NOUNS):
     start = 1 if words[0].lower() in ("le", "la", "les", "l") else 0
     for index in range(start, len(words)):
         if words[index].lower() in ("de", "du", "des", "d"):
-            if any(w.lower() not in (nouns | _LINKS) for w in words[start:index]):
+            head = [w.lower() for w in words[start:index]]
+            if index == start + 1 and head[0] in _AREAS:
+                return None
+            # Un nom de type peut être suivi d'un nom propre : « cathédrale Notre-Dame de ».
+            if head and head[0] not in (nouns | _HEADS) and any(
+                    w not in (nouns | _LINKS) for w in head):
                 return None
             break
     name = re.sub(r"^(?:(?:le|la|les) |l')", "", raw, flags=re.I)
@@ -280,8 +294,9 @@ def _reason(text):
 def parse(sentence):
     text = " ".join(sentence.replace("’", "'").split()).removesuffix(".").rstrip()
     perimeter = None
-    if text.lower().endswith(_PERIMETER):
-        text, perimeter = text[:-len(_PERIMETER)], _PERIMETER.strip()
+    text, found = _PERIMETER_AT.subn("", text)
+    if found:
+        perimeter = _PERIMETER
     try:
         read = _date(text) or _quantity(text)
         if read and perimeter and read[1] != "population":

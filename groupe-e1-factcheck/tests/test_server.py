@@ -345,3 +345,35 @@ def test_partial_entity_name_is_flagged(sentence, label):
     answer = verify(NoData(), {"phrase": sentence, "entite": "Q1", "libelle": label,
                                "propriete": "population", "valeur": 51_000_000})
     assert answer["ecarts"] == [] and answer["avertissement_entite"]
+
+
+@pytest.mark.parametrize("sentence,subject,prop", [
+    ("La cathédrale Notre-Dame de Paris mesure 96 m de haut.", "cathédrale Notre-Dame de Paris", "hauteur"),
+    ("La basilique Saint-Pierre de Rome mesure 136 m de haut.", "basilique Saint-Pierre de Rome", "hauteur"),
+    ("La Corée du Sud compte 51 millions d'habitants.", "Corée du Sud", "population"),
+    ("L'Afrique du Sud compte 60 millions d'habitants.", "Afrique du Sud", "population"),
+    ("La Côte d'Ivoire compte 29 millions d'habitants.", "Côte d'Ivoire", "population"),
+    ("Le Centre Pompidou mesure 42 m de haut.", "Centre Pompidou", "hauteur"),
+    ("Le Puy de Dôme culmine à 1465 m.", "Puy de Dôme", "altitude"),
+    ("La Joconde de Vinci a été créée en 1503.", "Joconde de Vinci", "creation"),
+])
+def test_proper_names_are_not_refused(sentence, subject, prop):
+    found = parse(sentence)
+    assert (found["refus"], found["sujet"], found["propriete"]) == (None, subject, prop)
+
+
+def test_perimeter_followed_by_a_year():
+    found = parse("Jakarta compte 42 millions d'habitants dans son aire métropolitaine en 2025.")
+    assert (found["sujet"], found["annee"], found["perimetre"]) == (
+        "Jakarta", 2025, "dans son aire métropolitaine")
+
+
+@pytest.mark.parametrize("sentence", [
+    "Autrefois Lyon compte 500 000 habitants.",
+    "Jadis la France compte 30 millions d'habitants.",
+    "Autrefois, Lyon comptait 500 000 habitants en 1900.",
+    "Le Sud de la France compte 6 millions d'habitants.",
+    "Le Centre de Lyon compte 5 000 habitants.",
+])
+def test_old_times_and_leading_cardinal_points_are_refused(sentence):
+    assert parse(sentence)["refus"]
