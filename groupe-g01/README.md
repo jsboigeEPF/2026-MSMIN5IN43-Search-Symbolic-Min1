@@ -482,7 +482,7 @@ Si certaines contraintes sont trop complexes à résoudre :
 
 Le projet est réparti entre trois membres, chacun étant responsable d'un composant technique principal.
 
-### Membre 1 — Spécifications SMT et génération automatique
+### Yao — Spécifications SMT et génération automatique
 
 - Définir les spécifications formelles des quatre formats étudiés avec Z3 Strings.
 - Implémenter les contraintes de longueur, de caractères autorisés et de structure.
@@ -494,7 +494,7 @@ Le projet est réparti entre trois membres, chacun étant responsable d'un compo
 
 **Livrables :** spécifications SMT, générateur automatique, jeux de données de test et résultats attendus.
 
-### Membre 2 — Validateurs Python et tests différentiels
+### Zihao — Validateurs Python et tests différentiels
 
 - Développer les quatre validateurs indépendants en Python, principalement à l'aide du module `re`.
 - Implémenter le harness de test automatisé.
@@ -506,7 +506,7 @@ Le projet est réparti entre trois membres, chacun étant responsable d'un compo
 
 **Livrables :** validateurs Python, harness de test, module de comparaison et documentation des divergences.
 
-### Membre 3 — Intégration, expérimentation et analyse
+### Ruofan — Intégration, expérimentation et analyse
 
 - Définir les interfaces communes entre les différents composants.
 - Intégrer les spécifications SMT, le générateur et les validateurs.
