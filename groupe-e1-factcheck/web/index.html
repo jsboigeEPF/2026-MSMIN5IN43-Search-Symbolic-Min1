@@ -30,6 +30,8 @@
     .nuance { --tone: #bf8700; }
     .inverifiable { --tone: #8250df; }
     .non_verifie { --tone: #8b949e; }
+    article.ecart { --tone: #d1570a; border: .25rem dashed var(--tone); }
+    .alert { border: 2px solid #d1570a; background: #d1570a22; border-radius: .4rem; padding: .5rem .8rem; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -93,8 +95,19 @@
     }
     function card(row) {
       const verdict = LABELS[row.verdict] ? row.verdict : "non_verifie";
-      const node = el("article", "", verdict);
-      node.append(el("span", row.id ? `${row.id} · ${LABELS[verdict]}` : LABELS[verdict], "badge"), el("p", row.texte));
+      const changed = row.ecarts?.length > 0;
+      const node = el("article", "", changed ? "ecart" : verdict);
+      if (changed) {
+        // Les champs ont été modifiés : le verdict ne doit pas passer pour celui de la phrase.
+        node.append(el("span", "ATTENTION : la phrase saisie n'est pas jugée", "badge"),
+          el("p", `Phrase saisie (non jugée) : ${row.texte}`, "muted"));
+        const box = el("div", "", "alert");
+        box.append(el("p", "Ce qui a été vérifié diffère de la phrase :"));
+        for (const difference of row.ecarts) box.append(el("p", `• ${difference}`));
+        box.append(el("p", `Résultat pour les champs modifiés seulement : ${LABELS[verdict]}`));
+        node.append(box);
+      } else node.append(el("span", row.id ? `${row.id} · ${LABELS[verdict]}` : LABELS[verdict], "badge"), el("p", row.texte));
+      if (row.avertissement_entite) node.append(el("p", row.avertissement_entite, "alert"));
       if (!row.origine) {
         // Vérification saisie à l'instant : pas de source à afficher.
       } else if (row.origine === "test") {

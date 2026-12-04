@@ -8,6 +8,7 @@ Usage :
 import argparse
 import copy
 import json
+import math
 import re
 import threading
 import traceback
@@ -62,6 +63,42 @@ def understand(client, body):
     return {**found, "candidats": search(client, found["sujet"])}
 
 
+def _name_words(text):
+    words = re.split(r"[\s'’-]+", text.casefold())
+    return {w for w in words if w and w not in ("le", "la", "les", "l", "de", "du", "des", "d")}
+
+
+def differences(read, checked):
+    """Compare les champs envoyés à la lecture de la phrase.
+
+    Renvoie les écarts (le verdict ne porte alors pas sur la phrase) et un avertissement
+    quand le nom de l'entité diffère seulement en partie du sujet. Deux homonymes de même
+    libellé ne sont pas détectables ici.
+    """
+    year = None if checked["nom_propriete"] in KINDS else checked["annee"]
+    found = []
+    if checked["nom_propriete"] != read["propriete"]:
+        found.append(f"propriété : « {read['propriete']} » dans la phrase, "
+                     f"« {checked['nom_propriete']} » vérifiée")
+    if not math.isclose(checked["valeur"], read["valeur"], rel_tol=1e-12):
+        shown = [f"{v:.12g}".replace(".", ",") for v in (read["valeur"], checked["valeur"])]
+        found.append(f"valeur : {shown[0]} dans la phrase, {shown[1]} vérifiée")
+    if year != read["annee"]:
+        found.append(f"année : {read['annee'] or 'non précisée'} dans la phrase, "
+                     f"{year or 'non précisée'} vérifiée")
+    if checked["nom_propriete"] not in KINDS and checked["approximatif"] != read["approximatif"]:
+        found.append("caractère approximatif différent de celui de la phrase")
+    warning = None
+    subject, label = _name_words(read["sujet"]), _name_words(checked["libelle"])
+    if subject != label:
+        message = f"« {read['sujet']} » dans la phrase, « {checked['libelle']} » vérifiée"
+        if subject & label:
+            warning = f"Entité à confirmer : {message}."
+        else:
+            found.append(f"entité : {message}")
+    return found, warning
+
+
 def verify(client, body):
     entity, label = str(body.get("entite", "")), str(body.get("libelle", ""))
     key, value, year = body.get("propriete"), body.get("valeur"), body.get("annee")
@@ -84,13 +121,16 @@ def verify(client, body):
                "annee": year, "approximatif": bool(body.get("approximatif")) and key not in KINDS,
                "pid": list(KINDS[key][0]) if key in KINDS else [PROPERTIES[key][0]],
                "unite": "(année)" if key in KINDS else PROPERTIES[key][2]}
+    changed, warning = differences(read, checked)
+    gap = {"ecarts": changed, "avertissement_entite": warning}
     if key in KINDS:
         if value != int(value):
             raise BadRequest("Une année est un nombre entier.")
         query = date_query(entity, key)
         answer = client.query(query)
         return {**judge_date(key, label, int(value), answer["rows"]), "requete": query,
-                "consulte_le": answer["fetched_at"][:10], "verifie": {**checked, "annee": None}}
+                "consulte_le": answer["fetched_at"][:10], "verifie": {**checked, "annee": None},
+                **gap}
     prop, unit, symbol, factor = PROPERTIES[key]
     spec = {"entite": entity, "propriete": prop, "libelle": label, "unite": unit,
             "valeur": value * factor, "symbole": "m²" if unit == "Q25343" else
@@ -111,7 +151,7 @@ def verify(client, body):
         outcome["incertitudes"].insert(0, f"La phrase précise « {read['perimetre']} » : ce périmètre "
                                        "n'est pas contrôlé, vérifiez l'entité choisie.")
     return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10],
-            "verifie": checked}
+            "verifie": checked, **gap}
 
 
 class Handler(BaseHTTPRequestHandler):

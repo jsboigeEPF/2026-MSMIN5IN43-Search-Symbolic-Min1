@@ -286,3 +286,25 @@ def test_past_with_year_is_still_read():
 ])
 def test_qualifiers_and_ambiguous_heights_are_refused(sentence):
     assert parse(sentence)["refus"]
+
+
+class NoData:
+    def query(self, query):
+        return {"rows": [], "fetched_at": "2026-12-04", "from_cache": True}
+
+
+@pytest.mark.parametrize("change,word", [
+    ({"valeur": 300}, "valeur"), ({"propriete": "altitude"}, "propriété"),
+    ({"annee": 2000}, "année"), ({"approximatif": True}, "approximatif"),
+    ({"libelle": "mont Blanc"}, "entité"),
+])
+def test_corrected_fields_are_reported(change, word):
+    answer = verify(NoData(), {**VALID, **change})
+    assert len(answer["ecarts"]) == 1 and word in answer["ecarts"][0]
+
+
+def test_faithful_fields_and_partial_entity_name():
+    answer = verify(NoData(), VALID)
+    assert (answer["ecarts"], answer["avertissement_entite"]) == ([], None)
+    other = verify(NoData(), {**VALID, "libelle": "Gustave Eiffel"})
+    assert other["ecarts"] == [] and "Gustave Eiffel" in other["avertissement_entite"]
