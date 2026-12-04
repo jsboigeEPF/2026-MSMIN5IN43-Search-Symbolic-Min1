@@ -11,7 +11,8 @@ from factcheck.parse import parse
     ("La Révolution française a commencé en 1789.", "Révolution française", "debut", 1789),
     ("Victor Hugo est né en 1802.", "Victor Hugo", "naissance", 1802),
     ("Napoléon est mort le 5 mai 1821.", "Napoléon", "mort", 1821),
-    ("La tour Eiffel a été inaugurée en 1889.", "tour Eiffel", "creation", 1889),
+    ("La tour Eiffel a été inaugurée en 1889.", "tour Eiffel", "ouverture", 1889),
+    ("La tour Eiffel a été construite en 1889.", "tour Eiffel", "creation", 1889),
 ])
 def test_parse_dates(sentence, subject, kind, year):
     found = parse(sentence)
@@ -45,3 +46,10 @@ def test_vague_deprecated_or_missing_date(rows):
 def test_single_bound_cannot_refute_a_later_year():
     assert judge_date("evenement", "objet", 1793, [row("P580", 1789)])["verdict"] == "inverifiable"
     assert judge_date("evenement", "objet", 1482, [row("P580", 1789)])["verdict"] == "infirme"
+
+
+def test_opening_and_creation_use_distinct_properties():
+    rows = [row("P571", 1887), row("P1619", 1889)]
+    assert judge_date("ouverture", "objet", 1889, rows)["verdict"] == "confirme"
+    assert judge_date("creation", "objet", 1889, rows)["verdict"] == "infirme"
+    assert judge_date("ouverture", "objet", 1887, [row("P571", 1887)])["verdict"] == "inverifiable"

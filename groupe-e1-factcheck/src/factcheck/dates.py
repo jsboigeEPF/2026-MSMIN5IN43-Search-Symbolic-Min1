@@ -6,8 +6,12 @@ KINDS = {
     "fin": (("P582", "P585"), "année de fin", r"\b(terminée?|achevée?|pris fin|fini)\b"),
     "naissance": (("P569",), "année de naissance", r"\bnée?\b"),
     "mort": (("P570",), "année de la mort", r"\b(morte?|décédée?)\b"),
-    "creation": (("P571", "P1619"), "année de création ou d'ouverture",
-                 r"\b(fondée?|créée?|construite?|inaugurée?|ouverte?|bâtie?)\b"),
+    # Deux propriétés distinctes, sans repli de l'une sur l'autre : un bâtiment peut
+    # être construit une année et inauguré une autre.
+    "creation": (("P571",), "année de création ou de construction",
+                 r"\b(fondée?|créée?|construite?|bâtie?)\b"),
+    "ouverture": (("P1619",), "année d'inauguration ou d'ouverture",
+                  r"\b(inaugurée?|ouverte?|ouvrit|a ouvert)\b"),
     "evenement": (("P585", "P580", "P582"), "année de l'événement",
                   r"\b(eu lieu|s'est (?:déroulée?|tenue?|passée?)|date de)\b"),
 }
@@ -78,4 +82,5 @@ def judge_date(kind, label, claimed, rows):
         verdict = ("confirme" if values == [claimed] else
                    "nuance" if claimed in values else "infirme")
         return result(verdict, shown, notes)
-    return result("inverifiable", None, ["Aucune date assez précise dans Wikidata."])
+    return result("inverifiable", None, [f"Aucune date assez précise dans Wikidata "
+                                    f"({', '.join(KINDS[kind][0])})."])
