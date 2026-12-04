@@ -160,3 +160,16 @@ def test_name_lookup_rejects_ambiguity():
     assert judge_value(spec, [one])["verdict"] == "confirme"
     with pytest.raises(LookupError):
         judge_value(spec, [one, {**row(100, "b", entity="Q2"), "name": cell("objet")}])
+
+
+def test_old_series_cannot_refute_a_claim_without_year():
+    rows = [row(100, "a", date="2021-01-01"), row(80, "b", date="2019-01-01")]
+    spec = {**SPEC, "valeur": 200, "consulte_en": 2026}
+    result = judge_value(spec, rows)
+    assert result["verdict"] == "inverifiable"
+    assert "(valeur de 2021)" in result["valeur"] and "2021" in result["incertitudes"][0]
+    assert judge_value({**spec, "valeur": 100}, rows)["verdict"] == "confirme"
+    # 3 ans d'écart restent acceptés ; une mesure isolée n'est pas une série ; année citée.
+    assert judge_value({**spec, "consulte_en": 2024}, rows)["verdict"] == "infirme"
+    assert judge_value(spec, rows[:1])["verdict"] == "infirme"
+    assert judge_value({**spec, "annee": 2021}, rows)["verdict"] == "infirme"

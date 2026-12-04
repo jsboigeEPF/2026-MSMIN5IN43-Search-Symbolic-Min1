@@ -93,6 +93,7 @@ def verify(client, body):
         spec["tolerance"] = APPROX_TOLERANCE
     query = queries.entity_query([(entity, prop)])
     answer = client.query(query)
+    spec["consulte_en"] = int(answer["fetched_at"][:4])
     try:
         outcome = judge_value(spec, answer["rows"])
     except LookupError as exc:

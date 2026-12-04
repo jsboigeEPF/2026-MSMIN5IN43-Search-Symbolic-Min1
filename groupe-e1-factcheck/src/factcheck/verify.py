@@ -14,6 +14,10 @@ from factcheck.export_web import ROOT, export
 
 CONFIRM_GAP = 0.005  # écart relatif jusqu'auquel une valeur est confirmée (par défaut)
 NUANCE_GAP = 0.05    # au-delà, elle est infirmée
+# Sans année citée, une série dont la dernière valeur a plus de 3 ans (par rapport à la
+# consultation) ne permet pas d'infirmer. 3 ans : décalage de publication des populations
+# légales de l'Insee (celles en vigueur en année N sont datées de N-3).
+MAX_AGE = 3
 # Conversions appliquées quand Wikidata ne fournit pas de valeur normalisée.
 CONVERSIONS = {"Q712226": ("Q25343", 1e6)}  # km² -> m²
 
@@ -131,6 +135,18 @@ def other_period(spec, rows):
                     "la valeur affichée ne permet ni de confirmer ni d'infirmer."] + notes)
 
 
+def stale_year(spec, rows):
+    """Année de la valeur retenue si elle vient d'une série devenue ancienne, sinon None."""
+    statements = statements_of(rows, spec)
+    series = {s["date"] for s in statements if s["date"] and s["rank"] != "DeprecatedRank"}
+    kept, _ = select(statements)
+    newest = max((s["date"] for s in kept if s["date"]), default=None)
+    consulted = spec.get("consulte_en")
+    if len(series) < 2 or not newest or not consulted:
+        return None
+    return int(newest[:4]) if consulted - int(newest[:4]) > MAX_AGE else None
+
+
 def judge_value(spec, rows):
     year = spec.get("annee")
     if year and not any(s["date"] and s["date"].startswith(str(year))
@@ -149,7 +165,16 @@ def judge_value(spec, rows):
     if all(v > 0 and (claimed / v >= 10 or claimed / v <= 0.1) for v in values):
         notes.append("Écart d'au moins un facteur 10 : valeur aberrante ou erreur d'unité probable.")
     notes.append(f"Écart relatif minimal : {min(gaps):.2%} (tolérance : {tolerance:.1%}).")
-    return _result(verdict, f"{' / '.join(map(_number, values))} {spec['symbole']}".strip(), notes)
+    shown = f"{' / '.join(map(_number, values))} {spec['symbole']}".strip()
+    old = None if year else stale_year(spec, rows)
+    if old:
+        shown += f" (valeur de {old})"
+        notes.insert(0, f"ATTENTION : la valeur la plus récente retenue date de {old}, plus de "
+                        f"{MAX_AGE} ans avant la consultation ; elle ne décrit pas forcément "
+                        "la situation actuelle.")
+        if verdict == "infirme":
+            verdict = "inverifiable"
+    return _result(verdict, shown, notes)
 
 
 def judge_comparison(spec, rows):
@@ -316,12 +341,13 @@ def verify_all(claims, client):
             results[claim["id"]] = {**_result("non_verifie", None, failures),
                                     "requete": text, "consulte_le": None}
             continue
+        consulted = min(answers[q]["fetched_at"] for q in needed)[:10]
         try:
-            outcome = JUDGES[spec["type"]](spec, [r for q in needed for r in answers[q]["rows"]])
+            outcome = JUDGES[spec["type"]]({**spec, "consulte_en": int(consulted[:4])},
+                                           [r for q in needed for r in answers[q]["rows"]])
         except LookupError as exc:
             outcome = _unverifiable(str(exc))
-        results[claim["id"]] = {**outcome, "requete": text,
-                                "consulte_le": min(answers[q]["fetched_at"] for q in needed)[:10]}
+        results[claim["id"]] = {**outcome, "requete": text, "consulte_le": consulted}
     return results
 
 

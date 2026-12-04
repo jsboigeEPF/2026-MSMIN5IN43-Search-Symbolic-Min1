@@ -4,6 +4,8 @@ Règles appliquées (les mêmes que celles annoncées, réécrites séparément)
   rang    : ignorer « obsolète » ; « préféré » s'il existe (sauf valeur d'une année citée)
   partie  : écarter les valeurs partielles s'il en existe d'entières
   date    : garder la date la plus récente ; année citée absente => invérifiable
+  ancien  : sans année, une série (2 dates ou plus) dont la valeur retenue a plus de
+            3 ans à la consultation ne peut pas infirmer (invérifiable)
   valeur  : confirmé si écart <= tolérance (0,5 %), infirmé si > max(5 %, tolérance)
 """
 
@@ -52,11 +54,31 @@ def pick(facts, ref, year=None):
     return sorted({f["v"] for f in usable if not latest or f["date"] == latest})
 
 
+def consulted_year(folder=DATA / "cache"):
+    """Année de la plus ancienne réponse en cache contenant des déclarations d'entités."""
+    years = []
+    for path in Path(folder).glob("*.json"):
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        if any("prop" in r for r in entry.get("rows", [])):
+            years.append(int(entry["fetched_at"][:4]))
+    return min(years)
+
+
+def too_old(facts, ref, consulted):
+    found = facts.get((ref.get("nom") or ref["entite"], ref["propriete"]), [])
+    usable = [f for f in found if f["rank"] != "DeprecatedRank"]
+    series = {f["date"] for f in usable if f["date"]}
+    kept = [f for f in usable if f["rank"] == "PreferredRank"] or usable
+    kept = [f for f in kept if not f["partial"]] or kept
+    newest = max((f["date"] for f in kept), default="")
+    return len(series) > 1 and bool(newest) and consulted - int(newest[:4]) > 3
+
+
 def three_way(all_true, all_false):
     return "confirme" if all_true else "infirme" if all_false else "nuance"
 
 
-def check(spec, facts, communes, rivers):
+def check(spec, facts, communes, rivers, consulted=None):
     kind = spec["type"]
     if kind == "sans_entite":
         return "inverifiable"
@@ -66,7 +88,9 @@ def check(spec, facts, communes, rivers):
             return "inverifiable"
         gaps = [abs(spec["valeur"] - v) / v for v in values]
         tolerance = spec.get("tolerance", 0.005)
-        return three_way(max(gaps) <= tolerance, min(gaps) > max(0.05, tolerance))
+        verdict = three_way(max(gaps) <= tolerance, min(gaps) > max(0.05, tolerance))
+        old = consulted and not spec.get("annee") and too_old(facts, spec, consulted)
+        return "inverifiable" if old and verdict == "infirme" else verdict
     if kind == "classement":
         if spec["requete"] == "communes":
             table = {item: [v] for item, v in communes.items()}
@@ -104,7 +128,8 @@ def run():
     claims = []
     for name in ("claims_test.json", "claims_real.json"):
         claims += json.loads((DATA / name).read_text(encoding="utf-8"))
-    return {c["id"]: check(c["verification"], facts, communes, rivers) for c in claims}
+    consulted = consulted_year()
+    return {c["id"]: check(c["verification"], facts, communes, rivers, consulted) for c in claims}
 
 
 if __name__ == "__main__":
