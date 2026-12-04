@@ -1,0 +1,10 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&rvcontinue=20121031191354|251345&rvlimit=500&rvprop=ids|timestamp|comment&titles=Q3392",
+ "fetched_at": "2026-12-04T09:19:42+00:00",
+ "data": {
+  "scanned": 91,
+  "reverts": 0,
+  "next": null,
+  "matches": []
+ }
+}
