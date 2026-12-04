@@ -139,7 +139,7 @@ Les phrases et les attentes ont été **rédigées par un agent (Claude Code), q
 - La date de référence de la règle d'ancienneté est celle de la réponse en cache, pas celle du jour.
 - A1 à A10 n'ont pas de verdict de référence annoté à l'aveugle.
 - Les huit cas de test notés et le vérificateur ont le même auteur que le pipeline.
-- Les citations ont été relevées par un outil de lecture automatique : à contrôler sur les pages d'origine. Le recoupement Insee d'A8 reste à confirmer sur la page.
+- Les citations ont été relevées par un outil de lecture automatique : à contrôler sur les pages d'origine. A8 n'a pas de recoupement officiel : le lien Insee initial renvoyait une erreur 404 et les pages essayées à sa place n'ont pas pu être lues.
 - Les valeurs de Wikidata peuvent avoir changé depuis la consultation.
 - Le serveur est prévu pour un usage local uniquement.
 

@@ -26,7 +26,7 @@ Phrases rejouables sans réseau (choisir la première entité proposée) :
 
 - `claims_test.json` : cas de test rédigés par le groupe (aucune source).
 - `claims_real.json` : courtes citations de médias et de sites, avec lien et date (consultés le 2026-12-04).
-- Recoupements officiels : chiffres de l'Insee (https://www.insee.fr), saisis à la main avec lien.
+- Recoupements officiels : chiffres de l'Insee (https://www.insee.fr), saisis à la main avec lien. A8 (Lyon, 2020) n'en a pas : le lien initial renvoyait 404 et aucune page de remplacement n'a pu être lue.
 - `results.json` : verdicts produits par `factcheck.verify`.
 
 ## `raw/` — jeux téléchargés (non commités)
