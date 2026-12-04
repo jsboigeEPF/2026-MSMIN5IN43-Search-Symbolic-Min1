@@ -138,7 +138,7 @@ Les phrases et les attentes ont été **rédigées par un agent (Claude Code), q
 - Seule la date `P585` est lue pour les quantités ; une valeur datée par une période est manquée.
 - La date de référence de la règle d'ancienneté est celle de la réponse en cache, pas celle du jour.
 - A1 à A10 n'ont pas de verdict de référence annoté à l'aveugle.
-- Les huit cas de test notés et le vérificateur ont le même auteur que le pipeline.
+- Les huit cas de test notés et le vérificateur ont le même auteur que le pipeline, et l'historique Git ne prouve pas que les comportements attendus ont été écrits avant les requêtes.
 - Les citations ont été relevées par un outil de lecture automatique : à contrôler sur les pages d'origine. A8 n'a pas de recoupement officiel : le lien Insee initial renvoyait une erreur 404 et les pages essayées à sa place n'ont pas pu être lues.
 - Les valeurs de Wikidata peuvent avoir changé depuis la consultation.
 - Le serveur est prévu pour un usage local uniquement.
@@ -156,7 +156,7 @@ Références :
 
 - [Wikidata Query Service](https://query.wikidata.org)
 - Erxleben et al., *Introducing Wikidata to the Linked Data Web*, ISWC 2014.
-- Notebooks CoursIA, série SemanticWeb : `SW-04-SPARQL-Python.ipynb` et `SW-05-LinkedData-Python.ipynb`.
+- Notebooks CoursIA, série SemanticWeb : `SW-4b-Python-SPARQL.ipynb` et `SW-5b-Python-LinkedData.ipynb`.
 
 ## Usage d'un agent de code
 

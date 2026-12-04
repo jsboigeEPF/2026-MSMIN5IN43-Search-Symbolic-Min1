@@ -15,7 +15,7 @@ from factcheck.export_web import ROOT
 from factcheck.parse import parse
 
 BEFORE = "b0e21d3"
-FROZEN = "1d7eb1f"  # règles figées avant l'écriture du jeu de contrôle
+FROZEN = "1d7eb1f"  # antériorité sur le jeu de contrôle non prouvée par Git
 SETS = (("Jeu de mise au point", "parser_cases.json"), ("Jeu de contrôle", "parser_holdout.json"))
 
 

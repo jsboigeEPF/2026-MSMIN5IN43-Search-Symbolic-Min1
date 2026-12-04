@@ -1,6 +1,6 @@
-# Affirmations candidates (à valider)
+# Affirmations candidates (liste de travail, historique)
 
-Pages consultées le 2026-12-04. Les citations ont été relevées par un outil de lecture automatique : **ouvrir chaque lien et confirmer la phrase avant validation**. Aucune de ces affirmations n'a encore été confrontée à Wikidata.
+Pages consultées le 2026-12-04. Les citations ont été relevées par un outil de lecture automatique : **il reste à ouvrir chaque lien et à confirmer la phrase**. A1 à A9 ont été retenues, puis A10 ajoutée ; toutes ont été confrontées à Wikidata (verdicts dans `results.json`, version de référence dans `claims_real.json`). R1 n'a pas été retenue. La colonne « Difficulté attendue » date d'avant la vérification.
 
 | Id | Affirmation | Citation relevée | Source | Date | Difficulté attendue |
 |---|---|---|---|---|---|

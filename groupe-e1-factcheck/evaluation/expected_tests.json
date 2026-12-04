@@ -1,5 +1,5 @@
 {
- "_note": "Comportements annoncés le 2026-12-04 avant toute requête Wikidata. T6 et T7 : aucun verdict prédit, non notés.",
+ "_note": "Comportements attendus rédigés par un agent (Claude Code). Leur antériorité sur les requêtes Wikidata n'est pas prouvée par l'historique Git. T6 et T7 : aucun verdict prédit, non notés.",
  "T1": ["confirme"], "T2": ["confirme", "nuance"], "T3": ["infirme"], "T4": ["confirme"],
  "T5": ["confirme"], "T8": ["nuance"], "T9": ["inverifiable"], "T10": ["infirme"]
 }

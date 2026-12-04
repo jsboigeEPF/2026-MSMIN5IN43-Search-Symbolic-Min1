@@ -40,3 +40,4 @@
 - Le vérificateur est indépendant par le code, pas par l'auteur ni par les règles : il détecte des erreurs de programmation, pas de mauvaises règles.
 - Vérificateur et baseline lisent le même cache : une erreur de requête ou de Wikidata leur échappe.
 - La baseline est simulée à partir du cache.
+- L'historique Git ne prouve pas que les comportements attendus précèdent les requêtes.
