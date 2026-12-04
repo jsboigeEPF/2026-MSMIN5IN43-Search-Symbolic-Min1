@@ -64,6 +64,22 @@ Aucune clé d'API ni variable d'environnement n'est nécessaire.
 
 ## Utilisation
 
+### Démarrer le site
+
+Depuis `groupe-e1-factcheck/`, avec Python 3.12 installé :
+
+```bash
+./start.sh        # macOS, Linux
+```
+
+```bat
+start.bat         &rem Windows
+```
+
+Ouvrir ensuite <http://127.0.0.1:8000>. Arrêt : `Ctrl+C` dans le terminal. Au premier lancement, le script crée `.venv` et installe les dépendances (réseau nécessaire cette fois-là). Le site démarre hors ligne ; ajouter `--online` pour autoriser les appels à Wikidata, ou `--port 8001` si le port est occupé. `start.bat` n'a pas été essayé sur Windows.
+
+### Autres commandes
+
 ```bash
 # Interface web, hors ligne (cache seul) puis http://127.0.0.1:8000
 PYTHONPATH=src .venv/bin/python -m factcheck.server
