@@ -40,7 +40,9 @@ Pour A1 à A10 et les cas de test, les identifiants Wikidata (QID) sont **saisis
 - Valeur : confirmée jusqu'à 0,5 % d'écart (ou tolérance propre à l'affirmation, 3 % si « environ »), infirmée au-delà de 5 %.
 - Rang obsolète ignoré ; rang préféré prioritaire, sauf pour une année citée.
 - Année citée sans valeur correspondante : invérifiable.
-- **Sans année citée** : si la valeur retenue est datée et que son année précède de plus de 3 ans l'année de consultation, qu'elle soit isolée ou issue d'une série, elle ne peut pas infirmer : le verdict devient invérifiable et la date est affichée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans vise à tolérer le décalage de publication des populations légales de l'Insee (justification non vérifiée sur une source). Ce choix a été fait en connaissant son effet sur les cas de test, et il compte : avec 2 ans, le cas de test T3 (Paris, valeur de 2023) deviendrait invérifiable. La règle ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
+- **Sans année citée** : une valeur datée de plus de 3 ans avant la consultation ne peut pas infirmer ; le verdict devient invérifiable et la date est affichée. La règle vaut pour toute grandeur quand la valeur vient d'une série (au moins deux dates), et seulement pour la population, les visiteurs et l'effectif quand elle est isolée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans vise à tolérer le décalage de publication des populations légales de l'Insee (justification non vérifiée sur une source) et ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
+- **Exception, écart énorme** : à partir d'un facteur 2 (dans un sens ou l'autre), le verdict reste « infirmé ». Une évolution de quelques années explique rarement un doublement de population, contrairement à une erreur d'ordre de grandeur ou de périmètre. C'est un choix, faux pour certaines grandeurs (fréquentation en 2020-2021, effectif après une fusion). Il a été ajouté après relecture, en connaissant les cas de test : T3 (rapport d'environ 2,4) ne dépend plus du délai.
+- **En 2027 (soutenance de janvier)** : l'âge se compte en années depuis la date de la réponse. Une requête faite en ligne en 2027, non présente en cache, sur une valeur datée de 2023 ne pourra plus infirmer un écart inférieur à un facteur 2. Les réponses en cache gardent leur date de 2026, donc les résultats publiés et la démo hors ligne ne changent pas.
 - Dates : « inauguré » ou « ouvert » consulte `P1619` ; « construit », « fondé » ou « créé » consulte `P571`, sans repli de l'une sur l'autre.
 
 ### Phrases acceptées par la saisie libre
@@ -114,7 +116,7 @@ Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'
 - Sur 8 cas de test notés : pipeline 8/8, baseline (première valeur de meilleur rang) 6/8.
 - 8 verdicts sur 20 diffèrent entre pipeline et baseline.
 
-La règle « valeur ancienne » n'a changé aucun de ces 20 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur connue est ancienne.
+La règle « valeur ancienne » n'a changé aucun de ces 20 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur connue est ancienne et l'écart inférieur à un facteur 2.
 
 ### Analyseur de phrases (`evaluation/parser_results.md`)
 

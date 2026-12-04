@@ -166,15 +166,14 @@ def test_name_lookup_rejects_ambiguity():
 
 def test_old_series_cannot_refute_a_claim_without_year():
     rows = [row(100, "a", date="2021-01-01"), row(80, "b", date="2019-01-01")]
-    spec = {**SPEC, "valeur": 200, "consulte_en": 2026}
+    spec = {**SPEC, "valeur": 150, "consulte_en": 2026}
     result = judge_value(spec, rows)
     assert result["verdict"] == "inverifiable"
     assert "(valeur de 2021)" in result["valeur"] and "2021" in result["incertitudes"][0]
     assert judge_value({**spec, "valeur": 100}, rows)["verdict"] == "confirme"
-    # 3 ans d'écart restent acceptés ; une mesure isolée ancienne n'infirme pas ; année citée.
+    # 3 ans d'écart restent acceptés ; une mesure isolée non volatile infirme ; année citée.
     assert judge_value({**spec, "consulte_en": 2024}, rows)["verdict"] == "infirme"
-    assert judge_value(spec, rows[:1])["verdict"] == "inverifiable"
-    assert judge_value({**spec, "consulte_en": 2024}, rows[:1])["verdict"] == "infirme"
+    assert judge_value(spec, rows[:1])["verdict"] == "infirme"
     assert judge_value({**spec, "annee": 2021}, rows)["verdict"] == "infirme"
 
 
@@ -197,3 +196,13 @@ def test_cached_ranking_contains_the_three_cities_and_no_arrondissement():
     labels = [row["label"]["value"] for row in rows]
     assert {"Paris", "Marseille", "Lyon"} <= set(labels)
     assert not any("arrondissement" in label for label in labels)
+
+
+@pytest.mark.parametrize("prop,claimed,verdict", [
+    ("P1082", 150, "inverifiable"), ("P1174", 150, "inverifiable"), ("P1128", 150, "inverifiable"),
+    ("P2048", 150, "infirme"), ("P1082", 200, "infirme"), ("P1082", 50, "infirme"),
+])
+def test_single_old_value_depends_on_volatility_and_size_of_gap(prop, claimed, verdict):
+    old = {**row(100, date="2021-01-01"), "prop": cell("http://www.wikidata.org/prop/" + prop)}
+    spec = {**SPEC, "propriete": prop, "valeur": claimed, "consulte_en": 2026}
+    assert judge_value(spec, [old])["verdict"] == verdict

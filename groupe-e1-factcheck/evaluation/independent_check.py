@@ -4,8 +4,9 @@ Règles appliquées (les mêmes que celles annoncées, réécrites séparément)
   rang    : ignorer « obsolète » ; « préféré » s'il existe (sauf valeur d'une année citée)
   partie  : écarter les valeurs partielles s'il en existe d'entières
   date    : garder la date la plus récente ; année citée absente => invérifiable
-  ancien  : sans année, une valeur retenue datée de plus de 3 ans à la consultation
-            (isolée ou issue d'une série) ne peut pas infirmer (invérifiable)
+  ancien  : sans année, une valeur retenue datée de plus de 3 ans à la consultation ne peut
+            pas infirmer (invérifiable) ; si elle est isolée, seulement pour population,
+            visiteurs et effectif ; un écart d'au moins un facteur 2 reste infirmé
   valeur  : confirmé si écart <= tolérance (0,5 %), infirmé si > max(5 %, tolérance)
 """
 
@@ -67,6 +68,9 @@ def consulted_year(folder=DATA / "cache"):
 def too_old(facts, ref, consulted):
     found = facts.get((ref.get("nom") or ref["entite"], ref["propriete"]), [])
     usable = [f for f in found if f["rank"] != "DeprecatedRank"]
+    series = {f["date"] for f in usable if f["date"]}
+    if len(series) < 2 and ref["propriete"] not in ("P1082", "P1174", "P1128"):
+        return False
     kept = [f for f in usable if f["rank"] == "PreferredRank"] or usable
     kept = [f for f in kept if not f["partial"]] or kept
     newest = max((f["date"] for f in kept), default="")
@@ -89,7 +93,8 @@ def check(spec, facts, communes, rivers, consulted=None):
         tolerance = spec.get("tolerance", 0.005)
         verdict = three_way(max(gaps) <= tolerance, min(gaps) > max(0.05, tolerance))
         old = consulted and not spec.get("annee") and too_old(facts, spec, consulted)
-        return "inverifiable" if old and verdict == "infirme" else verdict
+        huge = all(spec["valeur"] >= 2 * v or spec["valeur"] <= v / 2 for v in values)
+        return "inverifiable" if old and verdict == "infirme" and not huge else verdict
     if kind == "classement":
         if spec["requete"] == "communes":
             table = {item: [v] for item, v in communes.items()}

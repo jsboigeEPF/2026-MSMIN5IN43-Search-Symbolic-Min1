@@ -14,10 +14,17 @@ from factcheck.export_web import ROOT, export
 
 CONFIRM_GAP = 0.005  # écart relatif jusqu'auquel une valeur est confirmée (par défaut)
 NUANCE_GAP = 0.05    # au-delà, elle est infirmée
-# Sans année citée, une valeur datée de plus de 3 ans (par rapport à la consultation),
-# isolée ou issue d'une série, ne permet pas d'infirmer. 3 ans : décalage de publication des populations
-# légales de l'Insee (celles en vigueur en année N sont datées de N-3).
+# Sans année citée, une valeur datée de plus de 3 ans (par rapport à la consultation) ne
+# permet pas d'infirmer : pour toute grandeur si elle vient d'une série, et seulement pour les
+# grandeurs volatiles si elle est isolée. 3 ans : décalage de publication des populations
+# légales de l'Insee (justification non vérifiée sur une source).
 MAX_AGE = 3
+VOLATILE = {"P1082", "P1174", "P1128"}  # population, visiteurs, effectif
+# Exception : un écart d'au moins un facteur 2 reste infirmé. Choix du groupe : une évolution
+# de quelques années explique rarement un doublement d'une population, alors qu'une erreur
+# d'ordre de grandeur ou de périmètre le produit. Ce n'est pas vrai de toute grandeur
+# (fréquentation en 2020-2021, effectif après une fusion).
+HUGE_RATIO = 2
 # Conversions appliquées quand Wikidata ne fournit pas de valeur normalisée.
 CONVERSIONS = {"Q712226": ("Q25343", 1e6)}  # km² -> m²
 
@@ -146,10 +153,11 @@ def other_period(spec, rows):
 def stale_year(spec, rows):
     """Année de la valeur retenue si elle est devenue ancienne, sinon None."""
     statements = statements_of(rows, spec)
+    series = {s["date"] for s in statements if s["date"] and s["rank"] != "DeprecatedRank"}
     kept, _ = select(statements)
     newest = max((s["date"] for s in kept if s["date"]), default=None)
     consulted = spec.get("consulte_en")
-    if not newest or not consulted:
+    if not newest or not consulted or (len(series) < 2 and spec["propriete"] not in VOLATILE):
         return None
     return int(newest[:4]) if consulted - int(newest[:4]) > MAX_AGE else None
 
@@ -180,7 +188,9 @@ def judge_value(spec, rows):
         notes.insert(0, f"ATTENTION : la valeur la plus récente retenue date de {old}, plus de "
                         f"{MAX_AGE} ans avant la consultation ; elle ne décrit pas forcément "
                         "la situation actuelle.")
-        if verdict == "infirme":
+        huge = all(v > 0 and (claimed / v >= HUGE_RATIO or claimed / v <= 1 / HUGE_RATIO)
+                   for v in values)
+        if verdict == "infirme" and not huge:
             verdict = "inverifiable"
     return _result(verdict, shown, notes)
 

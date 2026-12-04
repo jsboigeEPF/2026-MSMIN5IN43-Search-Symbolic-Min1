@@ -29,10 +29,14 @@ def test_check_detects_a_wrong_value():
 
 
 def test_check_applies_the_old_series_rule():
-    spec = {"type": "valeur", "entite": "Q1", "propriete": "P1", "valeur": 200}
+    spec = {"type": "valeur", "entite": "Q1", "propriete": "P1", "valeur": 150}
     facts = {("Q1", "P1"): [{"v": v, "rank": "NormalRank", "date": d, "partial": False}
                             for v, d in ((100.0, "2021-01-01"), (80.0, "2019-01-01"))]}
     assert independent_check.check(spec, facts, {}, {}, 2026) == "inverifiable"
     assert independent_check.check(spec, facts, {}, {}, 2024) == "infirme"
     single = {key: values[:1] for key, values in facts.items()}
-    assert independent_check.check(spec, single, {}, {}, 2026) == "inverifiable"
+    assert independent_check.check(spec, single, {}, {}, 2026) == "infirme"
+    people = {("Q1", "P1082"): single[("Q1", "P1")]}
+    volatile = {**spec, "propriete": "P1082"}
+    assert independent_check.check(volatile, people, {}, {}, 2026) == "inverifiable"
+    assert independent_check.check({**volatile, "valeur": 200}, people, {}, {}, 2026) == "infirme"
