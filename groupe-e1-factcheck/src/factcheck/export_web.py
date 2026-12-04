@@ -7,6 +7,8 @@ Usage : PYTHONPATH=src python -m factcheck.export_web
 import json
 from pathlib import Path
 
+from factcheck.client import SparqlError
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -29,7 +31,13 @@ def export(claims_path=ROOT / "data" / "claims_test.json",
     results = (json.loads(results_path.read_text(encoding="utf-8"))
                if results_path.exists() else {})
     content = json.dumps(build(claims, results), ensure_ascii=False, indent=1)
-    Path(output).write_text(f"window.RESULTS = {content};\n", encoding="utf-8")
+    script = f"window.RESULTS = {content};\n"
+    try:
+        from factcheck.contradiction import summary  # import tardif : évite un cycle
+        script += f"window.CONTRADICTION = {json.dumps(summary(), ensure_ascii=False)};\n"
+    except (OSError, SparqlError):
+        pass  # étude absente du cache : la page s'affiche sans cette section
+    Path(output).write_text(script, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -542,3 +542,4 @@ window.RESULTS = [
   }
  }
 ];
+window.CONTRADICTION = {"actuel": [{"fleuve": "Amazone", "km": 6400.0, "prefere": true}, {"fleuve": "Amazone", "km": 6436.0, "prefere": false}, {"fleuve": "Amazone", "km": 6800.0, "prefere": false}, {"fleuve": "Amazone", "km": 6992.15, "prefere": false}, {"fleuve": "Nil", "km": 6650.0, "prefere": true}], "historique": [{"date": "2015-09-09", "fleuve": "Nil", "km": 6853.0, "revid": 249849213}, {"date": "2015-10-21", "fleuve": "Amazone", "km": 6992.0, "revid": 260686539}, {"date": "2016-05-10", "fleuve": "Amazone", "km": 6400.0, "revid": 334758809}, {"date": "2016-05-20", "fleuve": "Amazone", "km": 6800.0, "revid": 338861872}, {"date": "2016-05-21", "fleuve": "Amazone", "km": 6992.15, "revid": 339016253}, {"date": "2016-05-21", "fleuve": "Amazone", "km": 6436.0, "revid": 339020228}, {"date": "2019-03-20", "fleuve": "Nil", "km": 6690.0, "revid": 889067328}, {"date": "2022-07-18", "fleuve": "Nil", "km": 6650.0, "revid": 1681383524}]};

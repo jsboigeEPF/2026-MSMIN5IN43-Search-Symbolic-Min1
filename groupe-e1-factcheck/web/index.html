@@ -15,6 +15,8 @@
     .badge { color: var(--tone); font-weight: 600; font-size: .9rem; }
     blockquote { margin: .4rem 0; padding-left: .8rem; border-left: 2px solid var(--line); }
     a { color: inherit; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: .2rem .7rem; text-align: left; }
     pre { overflow-x: auto; border: 1px solid var(--line); padding: .6rem; }
     .confirme { --tone: #1a7f37; }
     .infirme { --tone: #cf222e; }
@@ -29,6 +31,15 @@
   <p id="summary"></p>
   <nav id="filters"></nav>
   <main id="claims"></main>
+  <section id="study" hidden>
+    <h2>Étude de cas : le Nil ou l'Amazone ?</h2>
+    <p>Sur Wikidata, la réponse dépend de la déclaration lue : la valeur préférée de l'Amazone est inférieure à celle du Nil, mais d'autres valeurs de la même fiche la dépassent.</p>
+    <h3>Déclarations actuelles de plus de 5 000 km</h3>
+    <table id="current"></table>
+    <h3>Première apparition de chaque valeur dans l'historique</h3>
+    <table id="timeline"></table>
+    <p class="muted">Lu dans les résumés de modification : ils n'indiquent ni quand un rang a été attribué, ni pourquoi.</p>
+  </section>
   <script src="results.js"></script>
   <script>
     const LABELS = { confirme: "Confirmé", infirme: "Infirmé", nuance: "À nuancer",
@@ -98,6 +109,32 @@
       document.getElementById("filters").append(button);
     }
     show("");
+    const study = window.CONTRADICTION;
+    function fill(id, head, lines) {
+      for (const [index, cells] of [head, ...lines].entries()) {
+        const tr = el("tr");
+        for (const cell of cells) {
+          const td = el(index ? "td" : "th");
+          td.append(cell);
+          tr.append(td);
+        }
+        document.getElementById(id).append(tr);
+      }
+    }
+    function revision(id) {
+      const link = el("a", String(id));
+      link.href = `https://www.wikidata.org/w/index.php?oldid=${Number(id)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    }
+    if (study) {
+      fill("current", ["Fleuve", "Longueur (km)", "Rang"],
+           study.actuel.map(v => [v.fleuve, String(v.km), v.prefere ? "préféré" : "normal"]));
+      fill("timeline", ["Date", "Fleuve", "Longueur (km)", "Révision"],
+           study.historique.map(e => [e.date, e.fleuve, String(e.km), revision(e.revid)]));
+      document.getElementById("study").hidden = false;
+    }
   </script>
 </body>
 </html>
