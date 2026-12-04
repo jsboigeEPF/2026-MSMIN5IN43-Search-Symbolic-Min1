@@ -2,7 +2,7 @@
 
 Sélection du 2026-12-04 selon `protocole.md` et ses écarts. Aucune consultation de Wikidata, de Wikipédia ni d'un point SPARQL. Les citations ont été relevées par un outil de lecture automatique : **ouvrir chaque page et confirmer la phrase** avant de les utiliser.
 
-7 candidates sur 8 visées (minimum 6) : la troisième case F1 reste vide. A15 et A17 sont rejetées (voir plus bas) et leurs numéros ne sont pas réutilisés. A11 et A12 sont **conditionnelles** : un membre doit d'abord vérifier les mentions légales du Journal Catalan ; sans elles, il resterait 5 candidates.
+6 candidates sur 8 visées (minimum 6) : la troisième case F1 et la case F5 restent vides. A15, A17 et A19 sont rejetées (voir plus bas) et leurs numéros ne sont pas réutilisés. A11 et A12 sont **conditionnelles** : un membre doit d'abord vérifier les mentions légales du Journal Catalan ; sans elles, il resterait 4 candidates, sous le minimum.
 
 | Id | Famille | Sujet et valeur | Citation relevée | Source | Date |
 |---|---|---|---|---|---|
@@ -12,14 +12,12 @@ Sélection du 2026-12-04 selon `protocole.md` et ses écarts. Aucune consultatio
 | A14 | F3 | Tour Pictet (Genève), 91,60 m | « La tour, qui culmine à 91,60 mètres précisément, est reliée par une passerelle au siège de Pictet déjà existant aux Acacias. » | [RTS](https://www.rts.ch/info/regions/geneve/2026/article/pictet-la-nouvelle-tour-de-90-metres-inauguree-a-geneve-29420753.html) | 2026-11-19 |
 | A16 | F4 | Musées du Vatican, 6,8 millions de visiteurs en 2024 | « Les musées du Vatican (2e de notre classement) ont ainsi déclaré avoir reçu 6,8 millions de visiteurs en 2024 […] » | [The Art Newspaper France](https://www.artnewspaper.fr/2025/04/02/frequentation-notre-classement-des-musees-les-plus-visites-au-monde-en-2024) | 2025-04-02 |
 | A18 | F3 | Charpente de la flèche de Notre-Dame de Paris, 96 m (novembre 2023) | « Sa charpente culmine de nouveau à 96 mètres du sol. » (titre : « La flèche de la cathédrale Notre-Dame de Paris s’élève à nouveau ») | [ZENIT](https://fr.zenit.org/2023/12/04/la-fleche-de-la-cathedrale-notre-dame-de-paris-seleve-a-nouveau/) | 2023-12-04 |
-| A19 | F5 | Ienisseï, 5 539 km | « L’Ienisseï (5 539 km), fleuve sibérien, combine une longueur considérable […] » | [Le Petit Rat Porteur](https://www.lepetitratporteur.fr/plus-long-fleuve-monde-chiffres-cles-longueur-reelle-et-debits/) | 2026-09-01 |
 
 ## Points à vérifier par un membre
 
 - A11 et A12 : mentions légales et rédaction du Journal Catalan (condition d'utilisation).
 - A13 et A16 : confirmer la phrase sur la page.
-- A18 : la valeur porte sur la charpente pendant le chantier, pas sur la flèche achevée.
-- A19 : phrase tirée d'un article de classement ; I1 repose sur l'auteur signé et les mentions légales annoncées par la page. La longueur de l'Ienisseï peut figurer dans le cache des fleuves déjà vu par l'agent.
+- A18 : année 2023 ; la valeur porte sur la charpente pendant le chantier, pas sur la flèche achevée.
 
 ## Rejets
 
@@ -32,6 +30,7 @@ Pages ouvertes :
 | [Le Temps, le lac en chiffres](https://www.letemps.ch/sciences/lac-quelques-chiffres) | E6 : HTTP 403 |
 | [Tête en Ciel, flèche de Strasbourg](https://tete-en-ciel.com/cathedrale-strasbourg-142-metres-fleche-1439/) (ex-A15) | I1 : site d'une seule personne (relecture) |
 | [franceinfo, pyramide Vincent](https://www.franceinfo.fr/replay-radio/les-defis-france-info/les-defis-franceinfo-gravir-un-sommet-a-plus-de-4-000-metres-dans-les-alpes-episode-5_5238988.html) (ex-A17) | I3 : légende de photo (relecture) |
+| [Le Petit Rat Porteur](https://www.lepetitratporteur.fr/plus-long-fleuve-monde-chiffres-cles-longueur-reelle-et-debits/) (ex-A19) | I1 : pas de rédaction identifiable (relecture) |
 | [Quartz, fleuves les plus longs](https://fr.qz.com/fleuves-les-plus-longs-monde) | E6 : HTTP 403 |
 | [Le Journal Catalan, Espira-de-Conflent](https://www.le-journal-catalan.com/dans-ce-village-des-pyrenees-orientales-227-habitants-veillent-sur-un-ancien-prieure/137292/) | E7 : média déjà retenu deux fois |
 
@@ -59,5 +58,5 @@ F5, requête « sommet altitude mètres reportage », après franceinfo : lemoni
 F5, requête « fleuve long de kilomètres article » :
 
 1. ryo.co : E2 (guide commercial), non ouvert.
-2. Le Petit Rat Porteur : **retenu (A19)**. La première phrase chiffrée sur un autre fleuve que le Nil et l'Amazone (Yangzi Jiang et Mississippi-Missouri) donne deux valeurs : I3. La suivante est retenue.
+2. Le Petit Rat Porteur : retenu puis rejeté à la relecture (ex-A19, I1). La première phrase chiffrée sur un autre fleuve que le Nil et l'Amazone (Yangzi Jiang et Mississippi-Missouri) donne deux valeurs : I3. La suivante est retenue.
 3. Résultats suivants non examinés (connaissance.org ; Quartz, ouvert avant que la case soit remplie ; tameteo, easycamper, buzay, afrique.africa, cotesetmers).

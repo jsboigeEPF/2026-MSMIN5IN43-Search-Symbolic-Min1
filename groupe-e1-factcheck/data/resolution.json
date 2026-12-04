@@ -206,19 +206,7 @@
   "unite": "Q11573",
   "valeur": 96,
   "symbole": "m",
-  "ecrit": "96"
- },
- "A19": {
-  "roles": {
-   "principal": {
-    "libelle": "Ienisseï",
-    "classe": "Q4022"
-   }
-  },
-  "propriete": "P2043",
-  "unite": "Q11573",
-  "valeur": 5539000,
-  "symbole": "m",
-  "ecrit": "5 539"
+  "ecrit": "96",
+  "annee": 2023
  }
 }
