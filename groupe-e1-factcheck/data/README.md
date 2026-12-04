@@ -41,3 +41,9 @@ Phrases rejouables sans réseau (choisir la première entité proposée) :
 - `annotation_vierge.csv` : fiche à remplir par un membre avant de lire les résultats (non remplie).
 
 ## `raw/` — jeux téléchargés (non commités)
+
+### Fichiers de populations de l'Insee (script prêt, non exécuté)
+
+`PYTHONPATH=src python -m factcheck.insee_download 2022 2023` télécharge dans `raw/` les archives CSV de [2022](https://www.insee.fr/fr/statistiques/8290591) et [2023](https://www.insee.fr/fr/statistiques/8680726) (France hors Mayotte) et affiche leurs colonnes. Les colonnes n'ont pas été observées : aucun croisement n'en est tiré pour l'instant.
+
+Licence, d'après les [mentions légales d'insee.fr](https://www.insee.fr/fr/information/2008466) : sauf mention contraire, Licence Ouverte 2.0 (Etalab), avec la mention « Source : Insee », la date de mise à jour quand elle est connue, sans altérer le sens des informations.
