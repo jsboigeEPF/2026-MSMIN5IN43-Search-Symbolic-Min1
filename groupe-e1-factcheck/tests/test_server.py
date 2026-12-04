@@ -212,3 +212,28 @@ def test_refusal_shows_accepted_wordings():
                                       "Étudiants de Lyon a 5 000 habitants."])
 def test_leading_word_is_not_absorbed_by_the_subject(sentence):
     assert parse(sentence)["refus"]
+
+
+@pytest.mark.parametrize("sentence,subject,prop", [
+    ("Les États-Unis comptent 335 millions d'habitants.", "États-Unis", "population"),
+    ("Les Pays-Bas comptent 18 millions d'habitants.", "Pays-Bas", "population"),
+    ("La France compte aujourd'hui 68 millions d'habitants.", "France", "population"),
+    ("La statue de la Liberté a été inaugurée en 1886.", "statue de la Liberté", "ouverture"),
+    ("Le mur de Berlin a été construit en 1961.", "mur de Berlin", "creation"),
+    ("L'université de Bologne a été fondée en 1088.", "université de Bologne", "creation"),
+    ("La chute du mur de Berlin a eu lieu en 1989.", "chute du mur de Berlin", "evenement"),
+])
+def test_correct_sentences_are_not_refused(sentence, subject, prop):
+    found = parse(sentence)
+    assert (found["refus"], found["sujet"], found["propriete"]) == (None, subject, prop)
+
+
+@pytest.mark.parametrize("sentence", [
+    "Les étudiants de Lyon comptent 5 000 habitants.",
+    "Les Parisiens de Paris comptent 5 habitants.",
+    "La France compte aujourd'hui 68 millions d'habitants en 2000.",
+    "La chute de Lyon compte 5 000 habitants.",
+    "Le mur de Berlin mesure 4 m.",
+])
+def test_new_wordings_open_no_hole(sentence):
+    assert parse(sentence)["refus"]

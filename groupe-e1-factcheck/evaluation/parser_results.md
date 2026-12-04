@@ -1,7 +1,7 @@
 # Évaluation de l'analyseur (générée par `factcheck.parser_eval`)
 
 Phrases et comportements attendus **rédigés par un agent (Claude Code)**, l'auteur des règles : ce n'est pas une mesure indépendante, ni un échantillon de phrases réelles.
-Le jeu de mise au point a guidé les règles ; il contient aussi les phrases relevées par un audit. Le jeu de contrôle a été écrit, selon l'agent, après les règles du commit `1d7eb1f` (« règles figées »), mais l'historique Git ne le prouve pas : il ne démontre pas que ces phrases étaient non vues.
+Le jeu de mise au point a guidé les règles. Le jeu de contrôle a été écrit, selon l'agent, après les règles du commit `1d7eb1f` (« règles figées »), mais l'historique Git ne le prouve pas : il ne démontre pas que ces phrases étaient non vues.
 Les trous trouvés ont ensuite été corrigés : le résultat « actuel » n'a aucune valeur de contrôle.
 
 « Avant » : commit `b0e21d3`. Une fausse lecture est proposée à la vérification et peut produire un faux verdict si elle est validée sans correction.

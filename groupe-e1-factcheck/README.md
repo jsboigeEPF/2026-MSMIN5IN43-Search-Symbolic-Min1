@@ -85,7 +85,7 @@ En ligne, le client envoie une requête à la fois, espacée d'au moins 5 s, et 
 PYTHONPATH=src .venv/bin/python -m factcheck.parser_eval   # nécessite l'historique Git
 ```
 
-Aucun test n'appelle le réseau. Au 2026-12-04 : 137 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
+Aucun test n'appelle le réseau. Au 2026-12-04 : 149 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
 
 ## Résultats et évaluation
 
@@ -124,7 +124,7 @@ Fausse lecture : phrase proposée à la vérification alors qu'un refus ou une a
 | Mise au point (61 phrases) | 44/61 | 20/61 | 0/61 |
 | Contrôle (30 phrases) | 14/30 | 5/30 | 0/30 |
 
-Les phrases et les attentes ont été **rédigées par un agent (Claude Code), qui a aussi écrit les règles** ; le jeu de mise au point contient aussi les phrases relevées par un audit. Les 0 actuels ne sont **pas une preuve de qualité** : les règles ont été ajustées sur ces phrases. Le jeu de contrôle a été écrit, selon l'agent, après les règles de `1d7eb1f`, mais l'historique Git ne le prouve pas : son 5/30 n'est pas établi comme une mesure sur des phrases non vues. Aucune mesure indépendante n'existe pour l'analyseur actuel. La version « liste de mots interdits » refusait aussi à tort 4 phrases de mise au point.
+Les phrases et les attentes ont été **rédigées par un agent (Claude Code), qui a aussi écrit les règles**. Les 0 actuels ne sont **pas une preuve de qualité** : les règles ont été ajustées sur ces phrases. Le jeu de contrôle a été écrit, selon l'agent, après les règles de `1d7eb1f`, mais l'historique Git ne le prouve pas : son 5/30 n'est pas établi comme une mesure sur des phrases non vues. Aucune mesure indépendante n'existe pour l'analyseur actuel. La version « liste de mots interdits » refusait aussi à tort 4 phrases de mise au point.
 
 ## Limites et plan B
 

@@ -26,7 +26,7 @@ _HINTS = [
     (r"\bav(?:\.|ant)\s*J|J\.\s*-?\s*C|\bJC\b",
      "Les dates exprimées par rapport à J.-C. ne sont pas gérées."),
     (r"\bil y a\b", "« il y a » : les dates relatives ne sont pas gérées."),
-    (r"\b(?:augment|diminu|baiss|progress|recul|chut|gagn|perd|grandi|rétréci|doubl|tripl)\w*"
+    (r"\b(?:augment|diminu|baiss|progress|recul|chuté|chutent|gagn|perd|grandi|rétréci|doubl|tripl)\w*"
      r"|\b(?:hausse|croissance|moitié|fois|tiers|quarts?)\b|\bcro(?:[iî]t|iss)\w*|\bpass\w+ de\b"
      r"|%|pour ?cent",
      "Variation ou proportion : seule une valeur absolue peut être vérifiée."),
@@ -96,7 +96,10 @@ _DATES = {"population": _SNAPSHOT, "effectif": _IN_YEAR, "visiteurs": _IN_YEAR}
 def _templates():
     """(grandeur ou None si l'unité décide, expression sans date)."""
     people = _people("habitants")
-    yield "population", rf"{_S} (?:compte|comptait|comptera|a) {_N}{people}"
+    yield "population", rf"{_S} (?:compte(?: aujourd'hui)?|comptait|comptera|a) {_N}{people}"
+    # Pluriel réservé à « Les <Nom> » : « Les étudiants de Lyon » ne doit pas passer.
+    yield "population", (rf"(?P<subject>les [^ ]+) (?:comptent(?: aujourd'hui)?|comptaient) "
+                         rf"{_N}{people}")
     yield "population", rf"{_S} a une population de {_N}{people}"
     yield "population", rf"la population {_OF}{_S} (?:est|était) de {_N}(?:{people})?"
     yield "population", rf"il y a {_N}{people} (?:à|au|aux|en) {_S}"
@@ -131,7 +134,9 @@ _LINKS = {"de", "du", "des", "d", "la", "le", "les", "l", "sur", "sous"}
 _NOUNS = set("tour mont pic volcan colline aiguille col musée château pont viaduc tunnel barrage "
              "canal ville commune région département pays fleuve rivière lac mer île cathédrale "
              "basilique église palais arc triomphe révolution guerre bataille mondiale française "
-             "première seconde".split())
+             "première seconde statue mur université".split())
+# « La chute du mur » est un événement ; hors des dates, « chute » reste refusé.
+_EVENT_NOUNS = {"chute"}
 # Refusés même avec une majuscule (début de phrase).
 _BANNED = set("il elle on ce cet cette ces certains certaines aucun aucune nul nulle seul seule "
               "seuls seules selon environ presque quasiment près plus moins pas non ni jamais faux "
@@ -139,7 +144,7 @@ _BANNED = set("il elle on ce cet cette ces certains certaines aucun aucune nul n
               "toutes mais ou et or impossible intox rumeur même surtout enfin ainsi donc car notamment "
               "uniquement déjà encore toujours voici voilà info mythe légende".split())
 _MOUNTAIN = re.compile(r"^(?:mont|pic|volcan|aiguille|colline|col)\b", re.I)
-_LINEAR = re.compile(r"\b(?:pont|viaduc|tunnel|barrage|canal|muraille|autoroute|route|rue|"
+_LINEAR = re.compile(r"\b(?:mur|pont|viaduc|tunnel|barrage|canal|muraille|autoroute|route|rue|"
                      r"avenue|piste|plage)\b", re.I)
 
 
@@ -152,7 +157,7 @@ def _word(key):
     return " ".join(w if w == "ha" else w.rstrip("s") for w in key.lower().split())
 
 
-def _subject(raw):
+def _subject(raw, nouns=_NOUNS):
     """Sujet sans article, ou None s'il contient un mot non reconnu."""
     words = [w for w in re.split(r"[ ']", raw) if w]
     if not words or len(words) > 8:
@@ -160,17 +165,17 @@ def _subject(raw):
     for word in words:
         low = word.lower()
         if (low in _BANNED or not re.fullmatch(r"[^\W\d_]+(?:-[^\W\d_]+)*", word)
-                or not (word[0].isupper() or low in _LINKS or low in _NOUNS)):
+                or not (word[0].isupper() or low in _LINKS or low in nouns)):
             return None
     if words[0].lower().endswith("ment"):
         return None
     # « Étudiants de Lyon » : sans article, un premier mot suivi de « de » qualifie le nom.
     if len(words) > 1 and words[1].lower() in ("de", "du", "des", "d") and words[0].lower() not in (
-            _LINKS | _NOUNS):
+            _LINKS | nouns):
         return None
     name = re.sub(r"^(?:(?:le|la|les) |l')", "", raw, flags=re.I)
     # Un nom commun seul (« la ville ») ne désigne aucune entité.
-    if name.lower() in _NOUNS or name.lower() in _LINKS:
+    if name.lower() in nouns or name.lower() in _LINKS:
         return None
     return name
 
@@ -222,6 +227,8 @@ def _quantity(text):
             key = template_key or _decide(match, subject)
             year = next((int(v) for k, v in match.groupdict().items()
                          if re.fullmatch(r"y\d", k) and v), None)
+            if year and "aujourd'hui" in text.lower():
+                continue  # « aujourd'hui » et une année se contredisent
             if key == "visiteurs" and year is None:
                 raise _Refusal("Précisez l'année de la fréquentation (« en 2024 »).")
             return subject, key, _value(match, key), year, bool(match["approx"])
@@ -232,7 +239,7 @@ def _date(text):
     for kind, verbs in _KIND_VERBS.items():
         match = re.fullmatch(rf"{_S} (?:{verbs}) {_WHEN}", text, re.I)
         if match:
-            subject = _subject(match["subject"])
+            subject = _subject(match["subject"], _NOUNS | _EVENT_NOUNS)
             if subject is not None:
                 return subject, kind, int(match["year"]), None, False
     return None
