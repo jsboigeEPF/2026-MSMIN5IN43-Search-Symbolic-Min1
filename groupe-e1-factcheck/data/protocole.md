@@ -136,4 +136,6 @@ Tout écart à ce protocole est ajouté ci-dessous, avec sa date et son motif ; 
 
 ## Écarts au protocole
 
-Aucun à ce stade.
+- 2026-12-04, pendant la sélection : les trois requêtes F1 lancées sans filtre ne renvoyaient presque que des pages officielles (exclues par E2). Les recherches ont été relancées, et les suivantes lancées, en excluant des domaines dans l'outil (wikipedia.org partout ; insee.fr, vie-publique.fr, data.gouv.fr, banquedesterritoires.fr pour F1 et F2).
+- 2026-12-04 : après les trois requêtes F1, aucune case F1 n'était remplie. Deux requêtes sont ajoutées, **écrites ici avant d'être lancées** : « la commune compte désormais habitants Insee 2022 » puis « village habitants en 2023 journal local ». Les critères ne changent pas. Ce second tour a été décidé après avoir vu les premiers résultats.
+- 2026-12-04 : I3 est lu ainsi : une phrase rédigée donnant une seule valeur de la grandeur de la famille. Une date ou un rappel d'une autre valeur dans la même phrase ne l'exclut pas ; une ligne de liste « Population : N » n'est pas une phrase.
