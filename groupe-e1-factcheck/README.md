@@ -40,7 +40,7 @@ Pour A1 à A10 et les cas de test, les identifiants Wikidata (QID) sont **saisis
 - Valeur : confirmée jusqu'à 0,5 % d'écart (ou tolérance propre à l'affirmation, 3 % si « environ »), infirmée au-delà de 5 %.
 - Rang obsolète ignoré ; rang préféré prioritaire, sauf pour une année citée.
 - Année citée sans valeur correspondante : invérifiable.
-- **Sans année citée** : si la valeur retenue appartient à une série (au moins deux dates) et que son année précède de plus de 3 ans l'année de consultation, elle ne peut pas infirmer : le verdict devient invérifiable et la date est affichée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans vise à tolérer le décalage de publication des populations légales de l'Insee (justification non vérifiée sur une source). Ce choix a été fait en connaissant son effet sur les cas de test, et il compte : avec 2 ans, le cas de test T3 (Paris, valeur de 2023) deviendrait invérifiable. La règle ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
+- **Sans année citée** : si la valeur retenue est datée et que son année précède de plus de 3 ans l'année de consultation, qu'elle soit isolée ou issue d'une série, elle ne peut pas infirmer : le verdict devient invérifiable et la date est affichée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans vise à tolérer le décalage de publication des populations légales de l'Insee (justification non vérifiée sur une source). Ce choix a été fait en connaissant son effet sur les cas de test, et il compte : avec 2 ans, le cas de test T3 (Paris, valeur de 2023) deviendrait invérifiable. La règle ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
 - Dates : « inauguré » ou « ouvert » consulte `P1619` ; « construit », « fondé » ou « créé » consulte `P571`, sans repli de l'une sur l'autre.
 
 ### Phrases acceptées par la saisie libre
@@ -114,7 +114,7 @@ Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'
 - Sur 8 cas de test notés : pipeline 8/8, baseline (première valeur de meilleur rang) 6/8.
 - 8 verdicts sur 20 diffèrent entre pipeline et baseline.
 
-La règle « série ancienne » n'a changé aucun de ces 20 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur de la série est ancienne.
+La règle « valeur ancienne » n'a changé aucun de ces 20 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur connue est ancienne.
 
 ### Analyseur de phrases (`evaluation/parser_results.md`)
 

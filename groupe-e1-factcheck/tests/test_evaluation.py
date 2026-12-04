@@ -34,3 +34,5 @@ def test_check_applies_the_old_series_rule():
                             for v, d in ((100.0, "2021-01-01"), (80.0, "2019-01-01"))]}
     assert independent_check.check(spec, facts, {}, {}, 2026) == "inverifiable"
     assert independent_check.check(spec, facts, {}, {}, 2024) == "infirme"
+    single = {key: values[:1] for key, values in facts.items()}
+    assert independent_check.check(spec, single, {}, {}, 2026) == "inverifiable"

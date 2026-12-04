@@ -14,8 +14,8 @@ from factcheck.export_web import ROOT, export
 
 CONFIRM_GAP = 0.005  # écart relatif jusqu'auquel une valeur est confirmée (par défaut)
 NUANCE_GAP = 0.05    # au-delà, elle est infirmée
-# Sans année citée, une série dont la dernière valeur a plus de 3 ans (par rapport à la
-# consultation) ne permet pas d'infirmer. 3 ans : décalage de publication des populations
+# Sans année citée, une valeur datée de plus de 3 ans (par rapport à la consultation),
+# isolée ou issue d'une série, ne permet pas d'infirmer. 3 ans : décalage de publication des populations
 # légales de l'Insee (celles en vigueur en année N sont datées de N-3).
 MAX_AGE = 3
 # Conversions appliquées quand Wikidata ne fournit pas de valeur normalisée.
@@ -144,13 +144,12 @@ def other_period(spec, rows):
 
 
 def stale_year(spec, rows):
-    """Année de la valeur retenue si elle vient d'une série devenue ancienne, sinon None."""
+    """Année de la valeur retenue si elle est devenue ancienne, sinon None."""
     statements = statements_of(rows, spec)
-    series = {s["date"] for s in statements if s["date"] and s["rank"] != "DeprecatedRank"}
     kept, _ = select(statements)
     newest = max((s["date"] for s in kept if s["date"]), default=None)
     consulted = spec.get("consulte_en")
-    if len(series) < 2 or not newest or not consulted:
+    if not newest or not consulted:
         return None
     return int(newest[:4]) if consulted - int(newest[:4]) > MAX_AGE else None
 

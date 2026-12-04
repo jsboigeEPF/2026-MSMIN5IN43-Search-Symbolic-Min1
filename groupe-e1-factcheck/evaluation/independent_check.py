@@ -4,8 +4,8 @@ Règles appliquées (les mêmes que celles annoncées, réécrites séparément)
   rang    : ignorer « obsolète » ; « préféré » s'il existe (sauf valeur d'une année citée)
   partie  : écarter les valeurs partielles s'il en existe d'entières
   date    : garder la date la plus récente ; année citée absente => invérifiable
-  ancien  : sans année, une série (2 dates ou plus) dont la valeur retenue a plus de
-            3 ans à la consultation ne peut pas infirmer (invérifiable)
+  ancien  : sans année, une valeur retenue datée de plus de 3 ans à la consultation
+            (isolée ou issue d'une série) ne peut pas infirmer (invérifiable)
   valeur  : confirmé si écart <= tolérance (0,5 %), infirmé si > max(5 %, tolérance)
 """
 
@@ -67,11 +67,10 @@ def consulted_year(folder=DATA / "cache"):
 def too_old(facts, ref, consulted):
     found = facts.get((ref.get("nom") or ref["entite"], ref["propriete"]), [])
     usable = [f for f in found if f["rank"] != "DeprecatedRank"]
-    series = {f["date"] for f in usable if f["date"]}
     kept = [f for f in usable if f["rank"] == "PreferredRank"] or usable
     kept = [f for f in kept if not f["partial"]] or kept
     newest = max((f["date"] for f in kept), default="")
-    return len(series) > 1 and bool(newest) and consulted - int(newest[:4]) > 3
+    return bool(newest) and consulted - int(newest[:4]) > 3
 
 
 def three_way(all_true, all_false):

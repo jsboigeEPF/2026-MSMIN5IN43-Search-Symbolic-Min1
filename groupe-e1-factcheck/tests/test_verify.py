@@ -169,9 +169,10 @@ def test_old_series_cannot_refute_a_claim_without_year():
     assert result["verdict"] == "inverifiable"
     assert "(valeur de 2021)" in result["valeur"] and "2021" in result["incertitudes"][0]
     assert judge_value({**spec, "valeur": 100}, rows)["verdict"] == "confirme"
-    # 3 ans d'écart restent acceptés ; une mesure isolée n'est pas une série ; année citée.
+    # 3 ans d'écart restent acceptés ; une mesure isolée ancienne n'infirme pas ; année citée.
     assert judge_value({**spec, "consulte_en": 2024}, rows)["verdict"] == "infirme"
-    assert judge_value(spec, rows[:1])["verdict"] == "infirme"
+    assert judge_value(spec, rows[:1])["verdict"] == "inverifiable"
+    assert judge_value({**spec, "consulte_en": 2024}, rows[:1])["verdict"] == "infirme"
     assert judge_value({**spec, "annee": 2021}, rows)["verdict"] == "infirme"
 
 
