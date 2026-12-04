@@ -35,7 +35,15 @@ def _unverifiable(reason):
 
 
 def _number(value):
-    return f"{value:,.2f}".rstrip("0").rstrip(".").replace(",", " ")
+    """Format français : milliers séparés par une espace, virgule décimale."""
+    return f"{value:,.2f}".rstrip("0").rstrip(".").replace(",", " ").replace(".", ",")
+
+
+def _percent(ratio, trim=False):
+    text = f"{ratio * 100:.2f}"
+    if trim:  # « 3 % », « 0,5 % », « 0,01 % » : jamais arrondi à « 0 % »
+        text = text.rstrip("0").rstrip(".")
+    return text.replace(".", ",") + " %"
 
 
 # --- Valeurs d'entités -------------------------------------------------------
@@ -164,7 +172,8 @@ def judge_value(spec, rows):
         verdict = "nuance"
     if all(v > 0 and (claimed / v >= 10 or claimed / v <= 0.1) for v in values):
         notes.append("Écart d'au moins un facteur 10 : valeur aberrante ou erreur d'unité probable.")
-    notes.append(f"Écart relatif minimal : {min(gaps):.2%} (tolérance : {tolerance:.1%}).")
+    notes.append(f"Écart relatif minimal : {_percent(min(gaps))} "
+                 f"(tolérance : {_percent(tolerance, trim=True)}).")
     shown = f"{' / '.join(map(_number, values))} {spec['symbole']}".strip()
     old = None if year else stale_year(spec, rows)
     if old:

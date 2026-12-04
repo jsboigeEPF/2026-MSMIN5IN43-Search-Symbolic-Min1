@@ -1,7 +1,7 @@
 window.RESULTS = [
  {
   "verdict": "inverifiable",
-  "valeur": "4 805.59 m (autre période)",
+  "valeur": "4 805,59 m (autre période)",
   "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
   "incertitudes": [
    "Wikidata n'a aucune valeur pour 2026 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
@@ -190,7 +190,7 @@ window.RESULTS = [
   "incertitudes": [
    "La valeur retenue n'est pas datée dans Wikidata.",
    "3 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 0.00% (tolérance : 0.5%)."
+   "Écart relatif minimal : 0,00 % (tolérance : 0,5 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "A7",
@@ -218,7 +218,7 @@ window.RESULTS = [
   "incertitudes": [
    "Valeur datée du 2020-01-01.",
    "9 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 0.00% (tolérance : 0.5%)."
+   "Écart relatif minimal : 0,00 % (tolérance : 0,5 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "A8",
@@ -281,12 +281,12 @@ window.RESULTS = [
  },
  {
   "verdict": "confirme",
-  "valeur": "4 805.59 m",
+  "valeur": "4 805,59 m",
   "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
   "incertitudes": [
    "Valeur datée du 2023-10-05.",
    "6 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 0.00% (tolérance : 0.0%)."
+   "Écart relatif minimal : 0,00 % (tolérance : 0,01 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "A10",
@@ -317,7 +317,7 @@ window.RESULTS = [
    "La valeur retenue n'est pas datée dans Wikidata.",
    "Périmètre à vérifier : la valeur retenue s'applique à la partie « hauteur au sommet (Q26970842) ».",
    "3 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 0.00% (tolérance : 0.5%)."
+   "Écart relatif minimal : 0,00 % (tolérance : 0,5 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "T1",
@@ -336,12 +336,12 @@ window.RESULTS = [
  },
  {
   "verdict": "confirme",
-  "valeur": "4 805.59 m",
+  "valeur": "4 805,59 m",
   "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
   "incertitudes": [
    "Valeur datée du 2023-10-05.",
    "6 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 0.09% (tolérance : 0.5%)."
+   "Écart relatif minimal : 0,09 % (tolérance : 0,5 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "T2",
@@ -365,7 +365,7 @@ window.RESULTS = [
   "incertitudes": [
    "Valeur datée du 2023-01-01.",
    "10 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 137.67% (tolérance : 0.5%)."
+   "Écart relatif minimal : 137,67 % (tolérance : 0,5 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "T3",
@@ -389,7 +389,7 @@ window.RESULTS = [
   "incertitudes": [
    "Valeur datée du 2000-01-01.",
    "66 déclarations dans Wikidata, 1 retenue(s).",
-   "Écart relatif minimal : 1.50% (tolérance : 3.0%)."
+   "Écart relatif minimal : 1,50 % (tolérance : 3 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "T4",
@@ -410,7 +410,7 @@ window.RESULTS = [
  },
  {
   "verdict": "confirme",
-  "valeur": "France : 643 801 km² ; Allemagne : 357 587.77 km²",
+  "valeur": "France : 643 801 km² ; Allemagne : 357 587,77 km²",
   "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
   "incertitudes": [
    "France — La valeur retenue n'est pas datée dans Wikidata.",
@@ -443,7 +443,7 @@ window.RESULTS = [
  },
  {
   "verdict": "confirme",
-  "valeur": "327.5 hab./km²",
+  "valeur": "327,5 hab./km²",
   "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
   "incertitudes": [
    "Population — Valeur datée du 2024-10-01.",
@@ -552,7 +552,7 @@ window.RESULTS = [
    "Périmètre à vérifier : la valeur retenue s'applique à la partie « hauteur au sommet (Q26970842) ».",
    "3 déclarations dans Wikidata, 1 retenue(s).",
    "Écart d'au moins un facteur 10 : valeur aberrante ou erreur d'unité probable.",
-   "Écart relatif minimal : 9900.00% (tolérance : 0.5%)."
+   "Écart relatif minimal : 9900,00 % (tolérance : 0,5 %)."
   ],
   "consulte_le": "2026-12-04",
   "id": "T10",

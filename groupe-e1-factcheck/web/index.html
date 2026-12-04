@@ -80,13 +80,14 @@
       if (className) node.className = className;
       return node;
     }
+    const french = n => typeof n === "number" ? n.toLocaleString("fr-FR", { maximumFractionDigits: 12 }) : n;
     function checked(v) {
       const line = el("p", `Vérifié : ${v.libelle} (`);
       const link = el("a", v.entite);
       link.href = `https://www.wikidata.org/wiki/${encodeURIComponent(v.entite)}`;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      line.append(link, `) · ${v.nom_propriete} (${v.pid.join(", ")}) · valeur annoncée : ${v.valeur} ${v.unite}`
+      line.append(link, `) · ${v.nom_propriete} (${v.pid.join(", ")}) · valeur annoncée : ${v.unite === "(année)" ? v.valeur : french(v.valeur)} ${v.unite}`
         + ` · année : ${v.annee ?? "non précisée"}${v.approximatif ? " · approximatif (3 %)" : ""}`);
       return line;
     }
@@ -171,9 +172,9 @@
     }
     if (study) {
       fill("current", ["Fleuve", "Longueur (km)", "Rang"],
-           study.actuel.map(v => [v.fleuve, String(v.km), v.prefere ? "préféré" : "normal"]));
+           study.actuel.map(v => [v.fleuve, french(v.km), v.prefere ? "préféré" : "normal"]));
       fill("timeline", ["Date", "Fleuve", "Longueur (km)", "Révision"],
-           study.historique.map(e => [e.date, e.fleuve, String(e.km), revision(e.revid)]));
+           study.historique.map(e => [e.date, e.fleuve, french(e.km), revision(e.revid)]));
       document.getElementById("study").hidden = false;
     }
 

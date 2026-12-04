@@ -173,3 +173,9 @@ def test_old_series_cannot_refute_a_claim_without_year():
     assert judge_value({**spec, "consulte_en": 2024}, rows)["verdict"] == "infirme"
     assert judge_value(spec, rows[:1])["verdict"] == "infirme"
     assert judge_value({**spec, "annee": 2021}, rows)["verdict"] == "infirme"
+
+
+def test_numbers_and_tolerance_are_written_in_french():
+    result = judge_value({**SPEC, "valeur": 4805.59, "tolerance": 0.0001}, [row(4805.59)])
+    assert result["valeur"] == "4 805,59 m"
+    assert "Écart relatif minimal : 0,00 % (tolérance : 0,01 %)." in result["incertitudes"]
