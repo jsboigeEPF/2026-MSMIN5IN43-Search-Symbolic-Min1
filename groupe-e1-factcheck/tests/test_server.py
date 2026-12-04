@@ -256,3 +256,19 @@ def test_metropolitan_perimeter_is_kept_and_never_refutes():
                              "propriete": "population", "valeur": 42_000_000, "approximatif": True})
     assert answer["verdict"] == "inverifiable"
     assert "périmètre" in answer["incertitudes"][0]
+
+
+@pytest.mark.parametrize("sentence", [
+    "La tour Eiffel mesurait 312 m.",
+    "Lyon comptait 500 000 habitants.",
+    "L'Inde comptera 2 milliards d'habitants.",
+    "Le mont Blanc culminait à 4 807 m.",
+    "La superficie de la France était de 643 801 km².",
+    "Le mont Blanc a été mesuré à 4 807 m.",
+])
+def test_past_or_future_without_year_is_refused(sentence):
+    assert "sans année" in parse(sentence)["refus"]
+
+
+def test_past_with_year_is_still_read():
+    assert parse("En 2020, Lyon comptait 522 228 habitants.")["annee"] == 2020

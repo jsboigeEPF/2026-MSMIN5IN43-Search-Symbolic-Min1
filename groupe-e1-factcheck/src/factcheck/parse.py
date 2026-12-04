@@ -64,6 +64,9 @@ EXAMPLES = ("Formulations acceptées, par exemple : « La tour Eiffel mesure 330
             "« En 2020, Lyon comptait 522 228 habitants. », « La superficie de la France est "
             "de 643 801 km². », « La tour Eiffel a été inaugurée en 1889. »")
 
+# Passé ou futur : sans année, la valeur actuelle ne répond pas à la phrase.
+_NOT_PRESENT = r"\b(?:comptait|comptaient|comptera|mesurait|culminait|employait|était|a été mesurée?)\b"
+
 _MONTHS = (r"(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|"
            r"novembre|décembre)")
 _YEAR = r"(?:1\d{3}|20\d{2})"
@@ -230,6 +233,9 @@ def _quantity(text):
                          if re.fullmatch(r"y\d", k) and v), None)
             if year and "aujourd'hui" in text.lower():
                 continue  # « aujourd'hui » et une année se contredisent
+            if year is None and re.search(_NOT_PRESENT, text, re.I):
+                raise _Refusal("Phrase au passé ou au futur sans année : précisez l'année "
+                               "(« en 2020 »), la valeur actuelle ne permettrait pas de la juger.")
             if key == "visiteurs" and year is None:
                 raise _Refusal("Précisez l'année de la fréquentation (« en 2024 »).")
             return subject, key, _value(match, key), year, bool(match["approx"])
