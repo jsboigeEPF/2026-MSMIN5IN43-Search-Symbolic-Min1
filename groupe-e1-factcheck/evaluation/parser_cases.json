@@ -194,5 +194,137 @@
  {
   "phrase": "La tour Eiffel mesure entre 300 et 330 m.",
   "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte 100 000 habitants étrangers.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte 150 000 habitants étudiants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte 80 000 habitants pauvres.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte 5 000 nouveaux habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte 5 000 habitants supplémentaires.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le Louvre a reçu 3 millions de visiteurs français en 2024.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Airbus emploie 20 000 personnes en France.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Michelin a supprimé 2 000 salariés.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Michelin va recruter 2 000 salariés.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Michelin a licencié 2 000 employés.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le Louvre a reçu 30 000 visiteurs quotidiens.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le Louvre a reçu 900 000 visiteurs en août 2023.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure 330 m, c'est une légende.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Il est impossible que la tour Eiffel mesure 330 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure dans les 300 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure les 300 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure quasiment 330 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure 300 et quelques mètres.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel est située à une altitude de 33 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La superficie forestière de la France est de 170 000 km².",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La Burj Khalifa, haute de 828 m, domine Dubaï.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La Première Guerre mondiale a commencé en 1914.",
+  "attendu": [
+   "debut",
+   1914,
+   null
+  ]
+ },
+ {
+  "phrase": "La Seconde Guerre mondiale s'est terminée en 1945.",
+  "attendu": [
+   "fin",
+   1945,
+   null
+  ]
+ },
+ {
+  "phrase": "Il y a 2 100 000 habitants à Paris.",
+  "attendu": [
+   "population",
+   2100000,
+   null
+  ]
+ },
+ {
+  "phrase": "Lyon comptait 522 228 habitants au recensement de 2020.",
+  "attendu": [
+   "population",
+   522228,
+   2020
+  ]
+ },
+ {
+  "phrase": "En 2023 la France comptait 68 millions d'habitants.",
+  "attendu": [
+   "population",
+   68000000,
+   2023
+  ]
+ },
+ {
+  "phrase": "La Burj Khalifa, haute de 828 m.",
+  "attendu": [
+   "hauteur",
+   828,
+   null
+  ]
  }
 ]

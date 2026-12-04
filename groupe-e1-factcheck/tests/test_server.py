@@ -10,6 +10,7 @@ import pytest
 
 from factcheck import queries
 from factcheck.client import SparqlClient
+from factcheck.export_web import ROOT
 from factcheck.parse import parse
 from factcheck.server import BadRequest, Handler, make_server, understand, verify
 
@@ -189,4 +190,25 @@ def test_cached_answer_does_not_wait_for_the_network_lock(tmp_path):
     "Les deux tiers des 8 000 habitants travaillent.",
 ])
 def test_holes_found_by_the_control_set(sentence):
+    assert parse(sentence)["refus"]
+
+
+@pytest.mark.parametrize("sentence,prop,year", [
+    ("A1", "altitude", 2026), ("A2", "population", 2026), ("A3", "visiteurs", 2024),
+    ("A4", "population", 2023), ("A5", "population", None), ("A7", "hauteur", None),
+    ("A8", "population", 2020),
+])
+def test_real_claim_texts_are_still_read(sentence, prop, year):
+    claims = json.loads((ROOT / "data" / "claims_real.json").read_text(encoding="utf-8"))
+    found = parse(next(c["texte"] for c in claims if c["id"] == sentence))
+    assert (found["refus"], found["propriete"], found["annee"]) == (None, prop, year)
+
+
+def test_refusal_shows_accepted_wordings():
+    assert "Formulations acceptées" in parse("Lyon compte 5 000 nouveaux habitants.")["refus"]
+
+
+@pytest.mark.parametrize("sentence", ["Même Lyon compte 5 habitants.", "Info Lyon compte 5 habitants.",
+                                      "Étudiants de Lyon a 5 000 habitants."])
+def test_leading_word_is_not_absorbed_by_the_subject(sentence):
     assert parse(sentence)["refus"]

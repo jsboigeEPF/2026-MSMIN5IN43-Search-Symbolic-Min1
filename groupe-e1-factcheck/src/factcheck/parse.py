@@ -1,32 +1,26 @@
-"""Comprend une phrase chiffrée en français à l'aide de règles simples.
+"""Comprend une phrase chiffrée en français à partir de gabarits complets.
 
-Principe : refuser plutôt que deviner. Si la phrase contient une négation, une
-comparaison, une variation, plusieurs valeurs ou une unité non gérée, ``refus``
-donne la raison et rien n'est vérifié. Sinon la lecture reste une proposition :
-l'utilisateur la confirme ou la corrige.
+Principe : refuser plutôt que deviner. Une phrase n'est lue que si elle correspond en
+entier à un gabarit (sujet, verbe, valeur, unité, date facultative) ; tout mot restant
+provoque un refus. Ce n'est pas une garantie : le sujet reste un texte libre, filtré par
+une liste de mots admis. La lecture est une proposition que l'utilisateur confirme.
 """
 
 import re
 
-from factcheck.dates import KINDS
-
-# clé : (propriété, unité SI attendue, symbole affiché, facteur symbole -> SI, mots-clés)
+# clé : (propriété, unité SI attendue, symbole affiché, facteur symbole -> SI)
 PROPERTIES = {
-    "population": ("P1082", "Q199", "habitants", 1, r"habitants?|population"),
-    "visiteurs": ("P1174", "Q199", "visiteurs", 1, r"visiteurs?|fréquentation"),
-    "effectif": ("P1128", "Q199", "employés", 1, r"salariés|employés|collaborateurs|emploie"),
-    "superficie": ("P2046", "Q25343", "km²", 1e6, r"superficie"),
-    "altitude": ("P2044", "Q11573", "m", 1, r"culmine|culminait|altitude"),
-    "longueur": ("P2043", "Q11573", "km", 1000, r"longueur|long(?:ue)?"),
-    "hauteur": ("P2048", "Q11573", "m", 1, r"haute?|hauteur"),
+    "population": ("P1082", "Q199", "habitants", 1),
+    "visiteurs": ("P1174", "Q199", "visiteurs", 1),
+    "effectif": ("P1128", "Q199", "employés", 1),
+    "superficie": ("P2046", "Q25343", "km²", 1e6),
+    "altitude": ("P2044", "Q11573", "m", 1),
+    "longueur": ("P2043", "Q11573", "km", 1000),
+    "hauteur": ("P2048", "Q11573", "m", 1),
 }
-_DIMENSION = {"Q199": "nombre", "Q25343": "surface", "Q11573": "distance"}
-
-_MONTHS = (r"janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|"
-           r"novembre|décembre")
-
-# (motif, raison) : la première règle qui s'applique arrête la lecture.
-_REFUSALS = [
+# Ces motifs ne servent qu'à expliquer le refus d'une phrase hors gabarit : la sûreté
+# repose sur les gabarits, pas sur cette liste.
+_HINTS = [
     (r"(?<![\w-])(?:ne|pas|jamais|aucune?|ni|non|faux)(?![\w-])|(?<!\w)n['’]",
      "Négation : seules les affirmations positives sont vérifiées."),
     (r"\bav(?:\.|ant)\s*J|J\.\s*-?\s*C|\bJC\b",
@@ -58,12 +52,6 @@ _REFUSALS = [
     (r"(?<![\w])[-−–]\s*\d", "Les valeurs négatives et les intervalles ne sont pas gérés."),
 ]
 
-_NUMBER = re.compile(
-    r"(?<![\w.,])(?P<number>\d{1,3}(?:[   .]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)"
-    r"(?:\s*(?P<scale>milliards?|millions?|milliers?|mille|(?-i:Mds?|M))(?![\w²]))?"
-    r"(?:\s*(?:de |d['’])?\s*(?P<unit>(?:km²|km2|kilomètres? carrés?|m²|m2|mètres? carrés?|hectares?|ha|"
-    r"km|kilomètres?|cm|centimètres?|mètres?|m|habitants?|visiteurs?|salariés|employés|"
-    r"collaborateurs|personnes)(?![\w²³])))?", re.I)
 _SCALES = {"milliard": 1e9, "md": 1e9, "million": 1e6, "m": 1e6, "millier": 1e3, "mille": 1e3}
 # unité écrite : (dimension, facteur vers m, m² ou unité)
 _UNITS = {"km²": ("surface", 1e6), "km2": ("surface", 1e6), "kilomètre carré": ("surface", 1e6),
@@ -72,12 +60,84 @@ _UNITS = {"km²": ("surface", 1e6), "km2": ("surface", 1e6), "kilomètre carré"
           "km": ("distance", 1000), "kilomètre": ("distance", 1000),
           "cm": ("distance", 0.01), "centimètre": ("distance", 0.01),
           "m": ("distance", 1), "mètre": ("distance", 1)}
-_YEAR_BEFORE = re.compile(rf"(?:\b(?:en|année|{_MONTHS}|mi|fin|début)[\s-]*|\()$", re.I)
-_DAY_AFTER = re.compile(rf"(?:er)?\s*(?:{_MONTHS})\b", re.I)
-_VERB = re.compile(r"\s+(?:mesure|mesurait|compte|comptait|comptera|culmine|culminait|emploie|"
-                   r"a reçu|reçoit|a accueilli|accueille|a été \w+|s'est \w+|date de|fut|ouvrit|"
-                   r"s'étend|est|fait|atteint|possède|a)\b", re.I)
-_APPROX = re.compile(r"\b(environ|près de|à peu près|presque|plus ou moins|quelque)\b", re.I)
+EXAMPLES = ("Formulations acceptées, par exemple : « La tour Eiffel mesure 330 m. », "
+            "« En 2020, Lyon comptait 522 228 habitants. », « La superficie de la France est "
+            "de 643 801 km². », « La tour Eiffel a été inaugurée en 1889. »")
+
+_MONTHS = (r"(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|"
+           r"novembre|décembre)")
+_YEAR = r"(?:1\d{3}|20\d{2})"
+_APPROX_WORDS = r"(?:environ|près de|à peu près|presque|plus ou moins|quelque)"
+_N = (rf"(?:(?P<approx>{_APPROX_WORDS}) )?"
+      r"(?P<number>\d{1,3}(?:[   .]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)"
+      r"(?: ?(?P<scale>milliards?|millions?|milliers?|mille|(?-i:Mds?|M))(?![\w²]))?")
+_LENGTH = r" ?(?P<unit>km|kilomètres?|cm|centimètres?|mètres?|m)"
+_AREA = r" ?(?P<unit>km²|km2|kilomètres? carrés?|m²|m2|mètres? carrés?|hectares?|ha)"
+_OF = r"(?:de la |de l'|de |du |des |d')"
+_S = r"(?P<subject>.+?)"
+_SIDE = r"(?: (?P<side>de haut|de hauteur|d'altitude|de long|de longueur))?"
+_SIDES = {"de haut": "hauteur", "de hauteur": "hauteur", "d'altitude": "altitude",
+          "de long": "longueur", "de longueur": "longueur"}
+
+
+def _people(words):
+    return rf"(?: (?:de |d')?|(?<=\d) )(?:{words})"
+
+
+# Dates admises selon la grandeur : une période partielle (« en août » pour des
+# visiteurs) n'est pas une année.
+_IN_YEAR = rf"en (?P<y1>{_YEAR})|(?:durant|pendant|au cours de) l'année (?P<y2>{_YEAR})"
+_SNAPSHOT = (rf"{_IN_YEAR}|au 1er janvier (?P<y3>{_YEAR})|mi-(?P<y4>{_YEAR})"
+             rf"|au recensement de (?P<y5>{_YEAR})")
+_MEASURE_DATE = rf"{_IN_YEAR}|en {_MONTHS} (?P<y6>{_YEAR})"
+_DATES = {"population": _SNAPSHOT, "effectif": _IN_YEAR, "visiteurs": _IN_YEAR}
+
+
+def _templates():
+    """(grandeur ou None si l'unité décide, expression sans date)."""
+    people = _people("habitants")
+    yield "population", rf"{_S} (?:compte|comptait|comptera|a) {_N}{people}"
+    yield "population", rf"{_S} a une population de {_N}{people}"
+    yield "population", rf"la population {_OF}{_S} (?:est|était) de {_N}(?:{people})?"
+    yield "population", rf"il y a {_N}{people} (?:à|au|aux|en) {_S}"
+    yield "visiteurs", rf"{_S} (?:a reçu|a accueilli) {_N}{_people('visiteurs')}"
+    yield "effectif", (rf"{_S} (?:emploie|employait) {_N}"
+                       rf"{_people('salariés|employés|collaborateurs|personnes')}")
+    yield "superficie", rf"la superficie {_OF}{_S} (?:est|était) de {_N}{_AREA}"
+    yield "superficie", rf"{_S} (?:a une superficie de|s'étend sur) {_N}{_AREA}"
+    yield "altitude", rf"{_S} (?:culmine|culminait) à {_N}{_LENGTH}(?: d'altitude)?"
+    for key, adjective in (("altitude", None), ("hauteur", "haute?"), ("longueur", "long(?:ue)?")):
+        article = "l'" if key == "altitude" else "la "
+        yield key, rf"{article}{key} {_OF}{_S} (?:est|était) de {_N}{_LENGTH}"
+        yield key, rf"{_S} a une {key} de {_N}{_LENGTH}"
+        if adjective:
+            yield key, rf"{_S}(?: est|,) {adjective} de {_N}{_LENGTH}"
+    yield None, rf"{_S} (?:mesure|mesurait|fait|a été mesurée? à) {_N}{_LENGTH}{_SIDE}"
+
+
+_KIND_VERBS = {
+    "naissance": r"est née?", "mort": r"est (?:morte?|décédée?)",
+    "debut": r"a (?:commencé|débuté|éclaté)",
+    "fin": r"s'est (?:terminée?|achevée?)|a (?:pris fin|fini)",
+    "evenement": r"a eu lieu|s'est (?:déroulée?|tenue?|passée?)",
+    "creation": r"a été (?:fondée?|créée?|construite?|bâtie?)",
+    "ouverture": r"a été (?:inaugurée?|ouverte?)|a ouvert(?: ses portes)?|ouvrit",
+}
+_WHEN = (rf"(?:en (?:{_MONTHS} )?|le (?:1er|\d{{1,2}}) {_MONTHS} )"
+         r"(?P<year>[1-9]\d{2,3})")
+
+# Mots admis dans un sujet, en plus des mots à majuscule.
+_LINKS = {"de", "du", "des", "d", "la", "le", "les", "l", "sur", "sous"}
+_NOUNS = set("tour mont pic volcan colline aiguille col musée château pont viaduc tunnel barrage "
+             "canal ville commune région département pays fleuve rivière lac mer île cathédrale "
+             "basilique église palais arc triomphe révolution guerre bataille mondiale française "
+             "première seconde".split())
+# Refusés même avec une majuscule (début de phrase).
+_BANNED = set("il elle on ce cet cette ces certains certaines aucun aucune nul nulle seul seule "
+              "seuls seules selon environ presque quasiment près plus moins pas non ni jamais faux "
+              "vrai si quand depuis avant après hier demain aujourd désormais bientôt chaque tous "
+              "toutes mais ou et or impossible intox rumeur même surtout enfin ainsi donc car notamment "
+              "uniquement déjà encore toujours voici voilà info mythe légende".split())
 _MOUNTAIN = re.compile(r"^(?:mont|pic|volcan|aiguille|colline|col)\b", re.I)
 _LINEAR = re.compile(r"\b(?:pont|viaduc|tunnel|barrage|canal|muraille|autoroute|route|rue|"
                      r"avenue|piste|plage)\b", re.I)
@@ -89,130 +149,109 @@ class _Refusal(Exception):
 
 def _word(key):
     # Normalise le pluriel : « kilomètres carrés » -> « kilomètre carré ».
-    return " ".join(w if w in ("ha",) else w.rstrip("s") for w in key.lower().split())
+    return " ".join(w if w == "ha" else w.rstrip("s") for w in key.lower().split())
 
 
-def _subject(text):
-    subject = re.sub(r"^(?:en|au|durant|pendant)\s[^,]*,\s*", "", text, flags=re.I)
-    possessive = re.match(r"(?:la|l['’])\s*(?:population|superficie|hauteur|longueur|altitude)\s+"
-                          r"(?:de la |de l['’]|du |des |de |d['’])(.+)", subject, re.I)
-    if possessive:
-        subject = possessive[1]
-    subject = _VERB.split(subject, maxsplit=1)[0]
-    return re.sub(r"^(?:le |la |les |l'|l’)", "", subject, flags=re.I).strip(" .,;:")
+def _subject(raw):
+    """Sujet sans article, ou None s'il contient un mot non reconnu."""
+    words = [w for w in re.split(r"[ ']", raw) if w]
+    if not words or len(words) > 8:
+        return None
+    for word in words:
+        low = word.lower()
+        if (low in _BANNED or not re.fullmatch(r"[^\W\d_]+(?:-[^\W\d_]+)*", word)
+                or not (word[0].isupper() or low in _LINKS or low in _NOUNS)):
+            return None
+    if words[0].lower().endswith("ment"):
+        return None
+    # « Étudiants de Lyon » : sans article, un premier mot suivi de « de » qualifie le nom.
+    if len(words) > 1 and words[1].lower() in ("de", "du", "des", "d") and words[0].lower() not in (
+            _LINKS | _NOUNS):
+        return None
+    name = re.sub(r"^(?:(?:le|la|les) |l')", "", raw, flags=re.I)
+    # Un nom commun seul (« la ville ») ne désigne aucune entité.
+    if name.lower() in _NOUNS or name.lower() in _LINKS:
+        return None
+    return name
 
 
-def _numbers(text):
-    """Nombres de la phrase, hors jours du mois."""
-    found = []
-    for match in _NUMBER.finditer(text):
-        raw, end = match["number"], match.end("number")
-        if re.match(r"[.,]\d", text[end:]):
-            raise _Refusal("Nombre illisible : écrivez par exemple 1 429 000 ou 1,429.")
-        if not match["scale"] and _DAY_AFTER.match(text, end):
-            continue
-        digits = re.sub(r"[   ]", "", raw)
-        if "," in digits:
-            digits = digits.replace(".", "").replace(",", ".")
-        elif re.fullmatch(r"\d{1,3}(\.\d{3})+", digits):
-            # « 522.228 » : milliers. « 1.429 milliard » ou « 0.500 » : indécidable.
-            if match["scale"] or digits.startswith("0"):
-                raise _Refusal(f"« {raw} » est ambigu : utilisez la virgule pour les décimales.")
-            digits = digits.replace(".", "")
-        found.append((match, float(digits)))
-    return found
-
-
-def _property(text, subject, unit):
-    """Clé de propriété d'après les mots-clés puis, à défaut, l'unité."""
-    keys = [k for k, spec in PROPERTIES.items()
-            if re.search(rf"(?<![\w-])(?:{spec[4]})(?![\w-])", text, re.I)]
-    if len(keys) > 1:
-        raise _Refusal(f"Plusieurs grandeurs dans la phrase ({', '.join(keys)}) : "
-                       "vérifiez-les une par une.")
-    dimension, factor = _UNITS.get(unit, ("nombre" if unit else None, 1))
-    measured = re.search(r"\b(?:mesure|mesurait|mesurée?|fait|atteint)\b", text, re.I)
-    if keys:
-        key = keys[0]
-    elif dimension == "surface":
-        key = "superficie"
-    elif dimension == "distance" and factor == 1000 and measured:
-        key = "longueur"
-    elif dimension == "distance" and factor <= 1 and (measured or re.search(r"\bmètres\b", text, re.I)):
-        if _LINEAR.search(subject):
-            raise _Refusal("Précisez « de haut » ou « de long » : les deux sont possibles.")
-        key = "altitude" if _MOUNTAIN.search(subject) else "hauteur"
-    elif measured and dimension is None:
-        raise _Refusal("Unité manquante : précisez par exemple m, km ou km².")
-    else:
-        raise _Refusal("Hors périmètre : aucune grandeur prise en charge n'a été reconnue.")
-    expected = _DIMENSION[PROPERTIES[key][1]]
-    if dimension is None and expected != "nombre":
-        raise _Refusal("Unité manquante : précisez par exemple m, km ou km².")
-    if dimension not in (None, expected):
-        raise _Refusal(f"L'unité écrite ne correspond pas à la grandeur « {key} ».")
-    return key
-
-
-def _read(text, subject):
-    for pattern, reason in _REFUSALS:
-        if re.search(pattern, text, re.I):
-            raise _Refusal(reason)
-    numbers = _numbers(text)
-    kinds = [k for k, spec in KINDS.items() if re.search(spec[2], text, re.I)]
-    quantity = any(m["unit"] or m["scale"] for m, _ in numbers) or any(
-        re.search(rf"(?<![\w-])(?:{spec[4]})(?![\w-])", text, re.I) for spec in PROPERTIES.values())
-    if kinds and quantity:
-        raise _Refusal("La phrase mêle une date et une grandeur : vérifiez-les une par une.")
-    if len(kinds) > 1:
-        raise _Refusal("Plusieurs événements dans la phrase : vérifiez-les un par un.")
-    if not numbers:
-        raise _Refusal("Aucune valeur chiffrée à vérifier.")
-
-    if kinds:  # l'année est ici la valeur annoncée
-        if _APPROX.search(text):
-            raise _Refusal("Date approximative : donnez une année exacte.")
-        if len(numbers) > 1:
-            raise _Refusal("Plusieurs dates ou nombres : une seule année à la fois.")
-        match, value = numbers[0]
-        if not re.fullmatch(r"[1-9]\d{2,3}", match["number"]):
-            raise _Refusal("Aucune année exacte reconnue.")
-        return kinds[0], int(value), None
-
-    years, values = [], []
-    for match, value in numbers:
-        if (not match["scale"] and not match["unit"] and re.fullmatch(r"1\d{3}|20\d{2}", match["number"])
-                and _YEAR_BEFORE.search(text[:match.start()])):
-            years.append(int(value))
-        else:
-            values.append((match, value))
-    if len(set(years)) > 1:
-        raise _Refusal("Plusieurs années : une seule à la fois.")
-    if len(values) > 1:
-        raise _Refusal("Plusieurs valeurs chiffrées : une seule à la fois.")
-    if not values:
-        raise _Refusal("Aucune valeur chiffrée à vérifier.")
-    match, value = values[0]
-    unit = _word(match["unit"]) if match["unit"] else None
-    key = _property(text, subject, unit)
-    scale = (match["scale"] or "").lower().rstrip("s")
+def _value(match, key):
+    raw, scale = match["number"], match["scale"]
+    digits = re.sub(r"[   ]", "", raw)
+    if "," in digits:
+        digits = digits.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(\.\d{3})+", digits):
+        # « 522.228 » : milliers. « 1.429 milliard » ou « 0.500 » : indécidable.
+        if scale or digits.startswith("0"):
+            raise _Refusal(f"« {raw} » est ambigu : utilisez la virgule pour les décimales.")
+        digits = digits.replace(".", "")
+    value = float(digits)
+    scale = (scale or "").lower().rstrip("s")
     value *= _SCALES.get("md" if scale == "md" else scale, 1)
-    value *= _UNITS.get(unit, (None, 1))[1] / PROPERTIES[key][3]
+    unit = match.groupdict().get("unit")
+    value *= _UNITS.get(_word(unit) if unit else None, (None, 1))[1] / PROPERTIES[key][3]
     if value <= 0:
         raise _Refusal("La valeur doit être strictement positive.")
-    return key, float(f"{value:.12g}"), years[0] if years else None
+    return float(f"{value:.12g}")
+
+
+def _decide(match, subject):
+    """Grandeur d'un « mesure » ou « fait », d'après la précision écrite ou l'unité."""
+    if match["side"]:
+        return _SIDES[match["side"].lower()]
+    if _word(match["unit"]) in ("km", "kilomètre"):
+        return "longueur"
+    if _LINEAR.search(subject):
+        raise _Refusal("Précisez « de haut » ou « de long » : les deux sont possibles.")
+    return "altitude" if _MOUNTAIN.search(subject) else "hauteur"
+
+
+def _quantity(text):
+    for template_key, body in _templates():
+        keys = [template_key] if template_key else ["altitude", "hauteur", "longueur"]
+        date = _DATES.get(keys[0], _MEASURE_DATE)
+        # La date est en tête ou en fin de phrase, jamais les deux.
+        for pattern in (rf"(?:selon l'insee, )?{body}(?: (?:{date}))?",
+                        rf"(?:selon l'insee, )?(?:{date}),? {body}"):
+            match = re.fullmatch(pattern, text, re.I)
+            if not match:
+                continue
+            subject = _subject(match["subject"])
+            if subject is None:
+                continue
+            key = template_key or _decide(match, subject)
+            year = next((int(v) for k, v in match.groupdict().items()
+                         if re.fullmatch(r"y\d", k) and v), None)
+            if key == "visiteurs" and year is None:
+                raise _Refusal("Précisez l'année de la fréquentation (« en 2024 »).")
+            return subject, key, _value(match, key), year, bool(match["approx"])
+    return None
+
+
+def _date(text):
+    for kind, verbs in _KIND_VERBS.items():
+        match = re.fullmatch(rf"{_S} (?:{verbs}) {_WHEN}", text, re.I)
+        if match:
+            subject = _subject(match["subject"])
+            if subject is not None:
+                return subject, kind, int(match["year"]), None, False
+    return None
+
+
+def _reason(text):
+    return next((reason for pattern, reason in _HINTS if re.search(pattern, text, re.I)),
+                "Phrase non reconnue : un mot ou une tournure sort des gabarits.")
 
 
 def parse(sentence):
-    text = " ".join(sentence.split())
-    subject = _subject(text)
-    prop = value = year = reason = None
+    text = " ".join(sentence.replace("’", "'").split()).removesuffix(".").rstrip()
     try:
-        prop, value, year = _read(text, subject)
-        if not subject:
-            raise _Refusal("Sujet de la phrase non reconnu.")
+        read = _date(text) or _quantity(text)
+        if not read:
+            raise _Refusal(_reason(text))
     except _Refusal as refusal:
-        prop = value = year = None
-        reason = str(refusal)
+        return {"sujet": "", "propriete": None, "valeur": None, "annee": None,
+                "approximatif": False, "refus": f"{refusal} {EXAMPLES}"}
+    subject, prop, value, year, approximate = read
     return {"sujet": subject, "propriete": prop, "valeur": value, "annee": year,
-            "approximatif": bool(_APPROX.search(text)), "refus": reason}
+            "approximatif": approximate, "refus": None}

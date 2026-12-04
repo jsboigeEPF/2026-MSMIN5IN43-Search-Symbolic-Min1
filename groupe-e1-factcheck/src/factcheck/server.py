@@ -91,7 +91,7 @@ def verify(client, body):
         answer = client.query(query)
         return {**judge_date(key, label, int(value), answer["rows"]), "requete": query,
                 "consulte_le": answer["fetched_at"][:10], "verifie": {**checked, "annee": None}}
-    prop, unit, symbol, factor, _ = PROPERTIES[key]
+    prop, unit, symbol, factor = PROPERTIES[key]
     spec = {"entite": entity, "propriete": prop, "libelle": label, "unite": unit,
             "valeur": value * factor, "symbole": "m²" if unit == "Q25343" else
             "m" if unit == "Q11573" else symbol, "annee": year}

@@ -50,11 +50,12 @@ def main():
     lines = ["# Évaluation de l'analyseur (générée par `factcheck.parser_eval`)", "",
              "Phrases et comportements attendus **rédigés par un agent (Claude Code)**, l'auteur des "
              "règles : ce n'est pas une mesure indépendante, ni un échantillon de phrases réelles.",
-             "Le jeu de mise au point a guidé les règles. Le jeu de contrôle a été écrit une fois "
-             f"les règles figées (commit `{FROZEN}`) : seule la ligne « règles figées » de ce jeu "
-             "mesure des phrases non vues.",
-             "Les trous ainsi trouvés ont ensuite été corrigés : le résultat « actuel » n'a donc "
-             "plus de valeur de contrôle.", "",
+             "Le jeu de mise au point a guidé les règles ; il contient aussi les phrases relevées "
+             "par un audit. Le jeu de contrôle a été écrit, selon l'agent, après les règles du "
+             f"commit `{FROZEN}` (« règles figées »), mais l'historique Git ne le prouve pas : "
+             "il ne démontre pas que ces phrases étaient non vues.",
+             "Les trous trouvés ont ensuite été corrigés : le résultat « actuel » n'a aucune "
+             "valeur de contrôle.", "",
              f"« Avant » : commit `{BEFORE}`. Une fausse lecture est proposée à la vérification et "
              "peut produire un faux verdict si elle est validée sans correction.", "",
              "| Jeu | Analyseur | Justes | Fausses lectures | Refus à tort |", "|---|---|---|---|---|"]
