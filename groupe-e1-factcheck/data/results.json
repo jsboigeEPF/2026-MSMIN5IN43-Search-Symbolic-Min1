@@ -1,0 +1,220 @@
+{
+ "T1": {
+  "verdict": "confirme",
+  "valeur": "330 m",
+  "incertitudes": [
+   "La valeur retenue n'est pas datée dans Wikidata.",
+   "Périmètre à vérifier : la valeur retenue s'applique à la partie « hauteur au sommet (Q26970842) ».",
+   "3 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 0.00% (tolérance : 0.5%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "T2": {
+  "verdict": "confirme",
+  "valeur": "4 805.59 m",
+  "incertitudes": [
+   "Valeur datée du 2023-10-05.",
+   "6 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 0.09% (tolérance : 0.5%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "T3": {
+  "verdict": "infirme",
+  "valeur": "2 103 778 habitants",
+  "incertitudes": [
+   "Valeur datée du 2023-01-01.",
+   "10 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 137.67% (tolérance : 0.5%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "T4": {
+  "verdict": "confirme",
+  "valeur": "60 911 057 habitants",
+  "incertitudes": [
+   "Valeur datée du 2000-01-01.",
+   "66 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 1.50% (tolérance : 3.0%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "T5": {
+  "verdict": "confirme",
+  "valeur": "France : 643 801 km² ; Allemagne : 357 587.77 km²",
+  "incertitudes": [
+   "France — La valeur retenue n'est pas datée dans Wikidata.",
+   "Allemagne — La valeur retenue n'est pas datée dans Wikidata.",
+   "Allemagne — 3 déclarations dans Wikidata, 1 retenue(s).",
+   "Sans qualificateur, Wikidata ne précise pas le périmètre des valeurs (métropole, outre-mer, eaux…)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "T6": {
+  "verdict": "confirme",
+  "valeur": "327.5 hab./km²",
+  "incertitudes": [
+   "Population — Valeur datée du 2024-10-01.",
+   "Population — 37 déclarations dans Wikidata, 1 retenue(s).",
+   "Superficie — Valeur datée du 2026-07-01.",
+   "Superficie — 2 déclarations dans Wikidata, 1 retenue(s).",
+   "Densité calculée à partir de deux déclarations qui peuvent différer de date."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "T7": {
+  "verdict": "infirme",
+  "valeur": "1. Paris (2 103 778 hab.) ; 2. Marseille (886 040 hab.) ; 3. Lyon (519 127 hab.)",
+  "incertitudes": [
+   "Périmètre : entités avec code commune INSEE, non dissoutes, de plus de 150 000 habitants.",
+   "Les valeurs comparées peuvent dater d'années différentes.",
+   "Position trouvée pour Lyon : 3."
+  ],
+  "requete": "SELECT ?item ?label ?value WHERE {\n  {\n    SELECT ?item (MAX(?population) AS ?value) WHERE {\n      ?item wdt:P374 ?insee ; wdt:P1082 ?population .\n      FILTER(?population > 150000)\n      FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    }\n    GROUP BY ?item\n  }\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
+  "consulte_le": "2026-12-04"
+ },
+ "T8": {
+  "verdict": "nuance",
+  "valeur": "1. Nil (6 650 km) ; 2. Amazone (6 400 km) ; 3. Yangzi Jiang (6 300 km)",
+  "incertitudes": [
+   "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone.",
+   "Les valeurs comparées peuvent dater d'années différentes.",
+   "Classement sensible à la valeur retenue face à : Amazone.",
+   "Amazone : plusieurs valeurs (6 400, 6 436, 6 800, 6 992 km).",
+   "Position trouvée pour Nil : 1."
+  ],
+  "requete": "SELECT ?item ?label ?statement ?rank ?value WHERE {\n  { ?item wdt:P31 wd:Q4022 . } UNION { VALUES ?item { wd:Q3392 wd:Q3783 } }\n  ?item p:P2043 ?statement .\n  ?statement wikibase:rank ?rank ; psn:P2043 [ wikibase:quantityAmount ?value ] .\n  FILTER(?value > 5000000 && ?rank != wikibase:DeprecatedRank)\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
+  "consulte_le": "2026-12-04"
+ },
+ "T9": {
+  "verdict": "inverifiable",
+  "valeur": null,
+  "incertitudes": [
+   "« La boulangerie du coin » ne désigne aucune entité identifiable : aucune requête envoyée."
+  ],
+  "requete": null,
+  "consulte_le": null
+ },
+ "T10": {
+  "verdict": "infirme",
+  "valeur": "330 m",
+  "incertitudes": [
+   "La valeur retenue n'est pas datée dans Wikidata.",
+   "Périmètre à vérifier : la valeur retenue s'applique à la partie « hauteur au sommet (Q26970842) ».",
+   "3 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart d'au moins un facteur 10 : valeur aberrante ou erreur d'unité probable.",
+   "Écart relatif minimal : 9900.00% (tolérance : 0.5%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A1": {
+  "verdict": "inverifiable",
+  "valeur": "4 805.59 m (autre période)",
+  "incertitudes": [
+   "Wikidata n'a aucune valeur pour 2026 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+   "Valeur datée du 2023-10-05.",
+   "6 déclarations dans Wikidata, 1 retenue(s)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A2": {
+  "verdict": "inverifiable",
+  "valeur": "68 605 616 habitants (autre période)",
+  "incertitudes": [
+   "Wikidata n'a aucune valeur pour 2026 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+   "Valeur datée du 2025-01-01.",
+   "66 déclarations dans Wikidata, 1 retenue(s)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A3": {
+  "verdict": "inverifiable",
+  "valeur": "2 825 000 visiteurs (autre période)",
+  "incertitudes": [
+   "Wikidata n'a aucune valeur pour 2024 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+   "Valeur datée du 2021-01-01.",
+   "28 déclarations dans Wikidata, 1 retenue(s)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A4": {
+  "verdict": "inverifiable",
+  "valeur": "1 326 093 247 habitants (autre période)",
+  "incertitudes": [
+   "Wikidata n'a aucune valeur pour 2023 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+   "Valeur datée du 2020-07-01.",
+   "60 déclarations dans Wikidata, 1 retenue(s)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A5": {
+  "verdict": "inverifiable",
+  "valeur": "31 760 000 habitants (autre période)",
+  "incertitudes": [
+   "Wikidata n'a aucune valeur pour 2025 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+   "Valeur datée du 2016-01-01."
+  ],
+  "requete": "SELECT DISTINCT ?name ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?searched ?name ?direct ?prop ?psv ?psn) {\n    (\"Jabodetabek\"@fr \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"Jabodetabek\"@en \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"Jabodetabek\"@mul \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"viaduc de Millau\"@fr \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n    (\"viaduc de Millau\"@en \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n    (\"viaduc de Millau\"@mul \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n  }\n  ?entity rdfs:label ?searched ; ?direct [] .\n  BIND(STR(?searched) AS ?label)\n  ?entity ?prop ?statement .\n  ?statement wikibase:rank ?rank ;\n             ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n  OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n  OPTIONAL { ?statement pq:P585 ?date . }\n  OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A6": {
+  "verdict": "nuance",
+  "valeur": "1. Nil (6 650 km) ; 2. Amazone (6 400 km) ; 3. Yangzi Jiang (6 300 km)",
+  "incertitudes": [
+   "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone.",
+   "Les valeurs comparées peuvent dater d'années différentes.",
+   "Classement sensible à la valeur retenue face à : Nil.",
+   "Amazone : plusieurs valeurs (6 400, 6 436, 6 800, 6 992 km).",
+   "Position trouvée pour Amazone : 2."
+  ],
+  "requete": "SELECT ?item ?label ?statement ?rank ?value WHERE {\n  { ?item wdt:P31 wd:Q4022 . } UNION { VALUES ?item { wd:Q3392 wd:Q3783 } }\n  ?item p:P2043 ?statement .\n  ?statement wikibase:rank ?rank ; psn:P2043 [ wikibase:quantityAmount ?value ] .\n  FILTER(?value > 5000000 && ?rank != wikibase:DeprecatedRank)\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
+  "consulte_le": "2026-12-04"
+ },
+ "A7": {
+  "verdict": "confirme",
+  "valeur": "828 m",
+  "incertitudes": [
+   "La valeur retenue n'est pas datée dans Wikidata.",
+   "3 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 0.00% (tolérance : 0.5%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A8": {
+  "verdict": "confirme",
+  "valeur": "522 228 habitants",
+  "incertitudes": [
+   "Valeur datée du 2020-01-01.",
+   "9 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 0.00% (tolérance : 0.5%)."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "consulte_le": "2026-12-04"
+ },
+ "A9": {
+  "verdict": "infirme",
+  "valeur": "viaduc de Millau : 343 m ; tour Eiffel : 330 m ; écart : 13 m",
+  "incertitudes": [
+   "viaduc de Millau — La valeur retenue n'est pas datée dans Wikidata.",
+   "tour Eiffel — La valeur retenue n'est pas datée dans Wikidata.",
+   "tour Eiffel — Périmètre à vérifier : la valeur retenue s'applique à la partie « hauteur au sommet (Q26970842) ».",
+   "tour Eiffel — 3 déclarations dans Wikidata, 1 retenue(s).",
+   "Le dépassement lui-même est exact ; c'est l'écart annoncé qui ne l'est pas."
+  ],
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}\n\nSELECT DISTINCT ?name ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?searched ?name ?direct ?prop ?psv ?psn) {\n    (\"Jabodetabek\"@fr \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"Jabodetabek\"@en \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"Jabodetabek\"@mul \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"viaduc de Millau\"@fr \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n    (\"viaduc de Millau\"@en \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n    (\"viaduc de Millau\"@mul \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n  }\n  ?entity rdfs:label ?searched ; ?direct [] .\n  BIND(STR(?searched) AS ?label)\n  ?entity ?prop ?statement .\n  ?statement wikibase:rank ?rank ;\n             ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n  OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n  OPTIONAL { ?statement pq:P585 ?date . }\n  OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n}",
+  "consulte_le": "2026-12-04"
+ }
+}
