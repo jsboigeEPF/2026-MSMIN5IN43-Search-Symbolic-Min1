@@ -44,11 +44,17 @@ def search(client, text):
                                  "format": "json", "maxlag": "5"}, _entities)
 
 
-def understand(client, body):
+def _sentence(body):
     sentence = str(body.get("phrase", "")).strip()
     if not 5 <= len(sentence) <= 300:
         raise BadRequest("Saisissez une phrase de 5 à 300 caractères.")
-    found = parse(sentence)
+    return sentence
+
+
+def understand(client, body):
+    found = parse(_sentence(body))
+    if found["refus"]:  # aucune recherche d'entité pour une phrase refusée
+        return {**found, "candidats": []}
     return {**found, "candidats": search(client, found["sujet"])}
 
 
@@ -63,6 +69,10 @@ def verify(client, body):
         raise BadRequest("La valeur doit être un nombre positif.")
     if year is not None and (not isinstance(year, int) or not 1000 <= year <= 2100):
         raise BadRequest("Année invalide.")
+    # Le refus est revérifié ici : la page n'est pas la seule à pouvoir appeler l'API.
+    refusal = parse(_sentence(body))["refus"]
+    if refusal:
+        raise BadRequest(refusal)
     if key in KINDS:
         if value != int(value):
             raise BadRequest("Une année est un nombre entier.")
@@ -110,6 +120,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/api/etat":
             return self._json(200, {"enLigne": self.client.online,
+                                    "unites": {**{k: v[2] for k, v in PROPERTIES.items()},
+                                               **{k: "(année)" for k in KINDS}},
                                     "proprietes": {**{k: v[2] for k, v in PROPERTIES.items()},
                                                    **{k: v[1] for k, v in KINDS.items()}}})
         if path not in PAGES:

@@ -9,7 +9,7 @@ import pytest
 
 from factcheck.client import SparqlClient
 from factcheck.parse import parse
-from factcheck.server import BadRequest, make_server, verify
+from factcheck.server import BadRequest, make_server, understand, verify
 
 
 @pytest.mark.parametrize("sentence,subject,prop,value,year", [
@@ -62,3 +62,58 @@ def test_api(url):
     assert status(url + "/api/comprendre", body, {"Content-Type": "text/plain"}) == 403
     assert status(url + "/api/etat", headers={"Host": "exemple.org"}) == 403
     assert status(url + "/../../data/results.json") == 404
+
+
+@pytest.mark.parametrize("sentence", [
+    "La tour Eiffel ne mesure pas 330 m.",
+    "La tour Eiffel mesure au moins 330 m.",
+    "Lyon compte plus de 500 000 habitants.",
+    "La population de Lyon est de moins de 500 000 habitants.",
+    "La tour Eiffel a été inaugurée avant 1890.",
+    "La population de Lyon a augmenté de 5 000 habitants.",
+    "La tour Eiffel, inaugurée en 1889, mesure 330 m.",
+    "La Première Guerre mondiale, commencée en 1914, s'est terminée en 1918.",
+    "Jules César est né en 100 av. J.-C.",
+    "La tour Eiffel a été inaugurée il y a 130 ans.",
+    "La guerre a duré 4 ans.",
+    "La tour Eiffel mesure 1083 pieds.",
+    "Le nombre d'atomes dans l'univers est de 8 milliards.",
+    "La tour Eiffel mesure 330.",
+    "Le viaduc de Millau mesure 2460 m.",
+    "La mer Morte est à une altitude de -430 m.",
+    "L'Inde compte 1.429 milliard d'habitants.",
+])
+def test_refused_sentences(sentence):
+    found = parse(sentence)
+    assert found["refus"] and found["propriete"] is None and found["valeur"] is None
+
+
+@pytest.mark.parametrize("sentence,prop,value,year", [
+    ("La France compte 68.6 millions d'habitants.", "population", 68_600_000, None),
+    ("La France compte 68,6 M d'habitants.", "population", 68_600_000, None),
+    ("L'Inde compte 1,4 Md d'habitants.", "population", 1_400_000_000, None),
+    ("La tour Eiffel mesure 33000 cm.", "hauteur", 330, None),
+    ("La tour Eiffel mesure 0,33 km de haut.", "hauteur", 330, None),
+    ("La Loire fait 1006 kilomètres.", "longueur", 1006, None),
+    ("Le pont de Normandie a une longueur de 2141 m.", "longueur", 2.141, None),
+    ("La superficie de Paris est de 10540 hectares.", "superficie", 105.4, None),
+    ("La superficie du Vatican est de 440 000 m².", "superficie", 0.44, None),
+    ("Le Louvre a reçu 8,7 millions de visiteurs durant l'année 2024.", "visiteurs", 8_700_000, 2024),
+    ("Lyon compte près de 520 000 habitants.", "population", 520_000, None),
+])
+def test_units_and_notations(sentence, prop, value, year):
+    found = parse(sentence)
+    assert found["refus"] is None
+    assert (found["propriete"], found["valeur"], found["annee"]) == (prop, value, year)
+
+
+def test_refusal_is_applied_by_the_server():
+    sentence = "La tour Eiffel ne mesure pas 330 m."
+    # Client None : aucune recherche ni requête ne doit être tentée.
+    answer = understand(None, {"phrase": sentence})
+    assert answer["refus"] and answer["candidats"] == []
+    body = {"phrase": sentence, "entite": "Q243", "libelle": "tour Eiffel",
+            "propriete": "hauteur", "valeur": 330}
+    for change in ({}, {"phrase": ""}):
+        with pytest.raises(BadRequest):
+            verify(None, {**body, **change})

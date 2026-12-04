@@ -38,7 +38,7 @@
   <section id="verify" hidden>
     <h2>Vérifier une affirmation</h2>
     <p class="muted" id="offline" hidden>Mode hors ligne : seules les recherches déjà en cache fonctionnent.</p>
-    <p class="muted">Sont comprises : les quantités (population, hauteur, altitude, longueur, superficie, visiteurs, effectif) et les années (événement, début, fin, création, naissance, mort). Une affirmation sans nombre ne peut pas être vérifiée.</p>
+    <p class="muted">Sont comprises : les quantités (population, hauteur, altitude, longueur, superficie, visiteurs, effectif) et les années (événement, début, fin, création, naissance, mort). Une seule affirmation positive à la fois : les négations, comparaisons, variations, durées et unités non gérées sont refusées.</p>
     <form id="ask">
       <input id="sentence" required minlength="5" maxlength="300" aria-label="Affirmation" placeholder="La tour Eiffel mesure 330 m.">
       <button>Analyser</button>
@@ -47,7 +47,7 @@
       <p>Vérifiez ce qui a été compris, et corrigez si nécessaire.</p>
       <label>Entité <select id="entity" required></select></label>
       <label>Propriété <select id="property" required></select></label>
-      <label>Valeur annoncée <input id="value" type="number" step="any" min="0" required></label>
+      <label>Valeur annoncée <span><input id="value" type="number" step="any" min="0" required> <span id="unit" class="muted"></span></span></label>
       <label>Année (facultative) <input id="year" type="number"></label>
       <label class="inline"><input id="approx" type="checkbox"> Valeur approximative (tolérance de 3 %)</label>
       <button>Vérifier</button>
@@ -183,6 +183,9 @@
       catch (error) { $("status").textContent = error.message; }
       finally { buttons.forEach(b => b.disabled = false); }
     }
+    let units = {};
+    const showUnit = () => $("unit").textContent = units[$("property").value] || "";
+    $("property").onchange = showUnit;
     function reset() {
       $("confirm").hidden = true;
       $("answer").replaceChildren();
@@ -195,6 +198,10 @@
       reset();
       run(async () => {
         const found = await api("/api/comprendre", { phrase: $("sentence").value });
+        if (found.refus) {
+          $("answer").replaceChildren(el("p", `Phrase non vérifiée. ${found.refus}`));
+          return;
+        }
         if (!found.candidats.length)
           throw new Error(`Aucune entité trouvée pour « ${found.sujet} ». Reformulez la phrase.`);
         $("entity").replaceChildren(...found.candidats.map(c => {
@@ -206,9 +213,8 @@
         $("value").value = found.valeur ?? "";
         $("year").value = found.annee ?? "";
         $("approx").checked = found.approximatif;
+        showUnit();
         $("confirm").hidden = false;
-        if (!found.propriete)
-          $("answer").replaceChildren(el("p", "Type d'affirmation non reconnu : choisissez la propriété à la main si elle figure dans la liste, sinon la plateforme ne sait pas la vérifier."));
       });
     };
     $("confirm").onsubmit = event => {
@@ -216,6 +222,7 @@
       $("answer").replaceChildren();
       run(async () => {
         const result = await api("/api/verifier", {
+          phrase: $("sentence").value,
           entite: $("entity").value, libelle: $("entity").selectedOptions[0].dataset.label,
           propriete: $("property").value, valeur: Number($("value").value),
           annee: $("year").value ? Number($("year").value) : null,
@@ -225,6 +232,7 @@
     };
     if (location.protocol.startsWith("http")) {
       api("/api/etat").then(state => {
+        units = state.unites;
         $("property").replaceChildren(new Option("À choisir", ""),
           ...Object.entries(state.proprietes).map(([key, unit]) => new Option(`${key} (${unit})`, key)));
         $("offline").hidden = state.enLigne;
