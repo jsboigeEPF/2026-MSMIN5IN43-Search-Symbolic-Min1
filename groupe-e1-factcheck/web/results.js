@@ -283,6 +283,36 @@ window.RESULTS = [
  },
  {
   "verdict": "confirme",
+  "valeur": "4 805.59 m",
+  "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q19675 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "incertitudes": [
+   "Valeur datée du 2023-10-05.",
+   "6 déclarations dans Wikidata, 1 retenue(s).",
+   "Écart relatif minimal : 0.00% (tolérance : 0.0%)."
+  ],
+  "consulte_le": "2026-12-04",
+  "id": "A10",
+  "texte": "Le mont Blanc a été mesuré à 4 805,59 m en septembre 2023.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "La Libre (Belga)",
+  "url": "https://www.lalibre.be/international/europe/2023/10/05/le-mont-blanc-mesure-222-metres-de-moins-quen-2021-F755KUCYNJB2DB7JZRC4JEF64Y/",
+  "date_source": "2023-10-05",
+  "citation": "a été mesuré en septembre 2023 à 4.805,59 mètres",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q583",
+   "propriete": "P2044",
+   "libelle": "mont Blanc",
+   "unite": "Q11573",
+   "valeur": 4805.59,
+   "symbole": "m",
+   "annee": 2023,
+   "tolerance": 0.0001
+  }
+ },
+ {
+  "verdict": "confirme",
   "valeur": "330 m",
   "requete": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q17 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q17 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q183 p:P2046 psv:P2046 psn:P2046)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q583 p:P2044 psv:P2044 psn:P2044)\n    (wd:Q90 p:P1082 psv:P1082 psn:P1082)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
   "incertitudes": [

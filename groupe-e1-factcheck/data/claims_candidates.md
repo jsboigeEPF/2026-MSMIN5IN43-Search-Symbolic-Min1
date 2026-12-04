@@ -13,6 +13,8 @@ Pages consultées le 2026-12-04. Les citations ont été relevées par un outil 
 | A7 | La Burj Khalifa mesure 828 m | « Elle fait 828 mètres de haut après 6 ans de labeur » | [TourMaG](https://www.tourmag.com/Burj-Khalifa-la-tour-de-tous-les-records-_a116625.html) | 2022-12-16 | Cas simple |
 | A8 | En 2020, Lyon comptait 522 228 habitants | « Le dernier rapport avance une population de 522 228 habitants en 2020 à Lyon. » | [Le Bonbon](https://www.lebonbon.fr/lyon/news/lyon-perdre-place-troisieme-ville-france/) | 2023-01-04 | Valeur datée ; recoupement Insee |
 | A9 | Le viaduc de Millau (343 m) dépasse la tour Eiffel de 19 m | « Maximum height: 343 m, 19 m higher than the Eiffel Tower » | [France.fr](https://www.france.fr/en/article/viaduc-millau/) (site touristique, pas un média) | mis à jour 2024-03-13 | Comparaison ; l'écart suppose une tour de 324 m |
-| A10 | La tour Eiffel mesure 330 m | « De 324 mètres, elle passe à 330 mètres de haut. » | [Ville de Paris](https://www.paris.fr/pages/la-tour-eiffel-fete-ses-130-ans-6554) (institution, pas un média) | mis à jour 2022-03-15 | Proche de T1 : à garder seulement en réserve |
+| R1 | La tour Eiffel mesure 330 m | « De 324 mètres, elle passe à 330 mètres de haut. » | [Ville de Paris](https://www.paris.fr/pages/la-tour-eiffel-fete-ses-130-ans-6554) (institution, pas un média) | mis à jour 2022-03-15 | Proche de T1 : à garder seulement en réserve |
 
 Écartées : fréquentation du Louvre en 2025 et chiffre d'affaires de LVMH (pages refusant la lecture, HTTP 403).
+
+Ajoutée ensuite : **A10**, mont Blanc 4 805,59 m en septembre 2023 ([La Libre, Belga](https://www.lalibre.be/international/europe/2023/10/05/le-mont-blanc-mesure-222-metres-de-moins-quen-2021-F755KUCYNJB2DB7JZRC4JEF64Y/), 2023-10-05). Choisie en sachant que Wikidata contient cette mesure : elle sert à contraster avec A1.

@@ -44,7 +44,7 @@ def report():
     for name, values in columns.items():
         lines.append(f"- {name} : " + ", ".join(f"{v} {n}" for v, n in sorted(Counter(values.values()).items())))
     lines += ["", "## Limites", "",
-              "- A1 à A9 n'ont pas de verdict de référence annoté à l'aveugle : la différence avec la baseline n'est pas une mesure de justesse.",
+              "- A1 à A10 n'ont pas de verdict de référence annoté à l'aveugle : la différence avec la baseline n'est pas une mesure de justesse.",
               "- Huit cas notés seulement, rédigés par le même auteur que le pipeline : pas de généralisation possible.",
               "- Le vérificateur est indépendant par le code, pas par l'auteur ni par les règles : il détecte des erreurs de programmation, pas de mauvaises règles.",
               "- Vérificateur et baseline lisent le même cache : une erreur de requête ou de Wikidata leur échappe.",

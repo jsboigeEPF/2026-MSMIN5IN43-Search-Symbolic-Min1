@@ -9,7 +9,7 @@
 
 - **Identifiant du catalogue :** E1, Data journalism sémantique.
 - **Problématique :** jusqu'où peut-on confirmer ou infirmer une affirmation chiffrée de média avec Wikidata, quand les valeurs sont datées, partielles, absentes ou concurrentes ?
-- **MVP :** neuf affirmations réelles sourcées (A1 à A9) vérifiées par SPARQL, un notebook rejouable sans réseau, une étude de contradiction (Nil et Amazone) et une page web locale pour vérifier une phrase.
+- **MVP :** dix affirmations réelles sourcées (A1 à A10, dont huit chiffrées issues de médias) vérifiées par SPARQL, un notebook rejouable sans réseau, une étude de contradiction (Nil et Amazone) et une page web locale pour vérifier une phrase.
 
 ## Architecture
 
@@ -31,7 +31,7 @@ claims_*.json ──> queries.py / dates.py ──> client.py (cache, débit) �
 | `evaluation/` | vérificateur indépendant, baseline, jeux de phrases, résultats |
 | `data/` | affirmations, résultats et caches (voir `data/README.md`) |
 
-Pour A1 à A9 et les cas de test, les identifiants Wikidata (QID) sont **saisis à la main** dans `data/claims_*.json` (ou l'entité est désignée par son libellé exact) ; des requêtes SPARQL ramènent les déclarations avec rang, date `P585` et partie `P518`, puis le filtrage et le verdict sont faits en Python. L'enchaînement en plusieurs étapes (recherche d'entité puis requête) ne concerne que la saisie libre. Aucune requête n'est fédérée.
+Pour A1 à A10 et les cas de test, les identifiants Wikidata (QID) sont **saisis à la main** dans `data/claims_*.json` (ou l'entité est désignée par son libellé exact) ; des requêtes SPARQL ramènent les déclarations avec rang, date `P585` et partie `P518`, puis le filtrage et le verdict sont faits en Python. L'enchaînement en plusieurs étapes (recherche d'entité puis requête) ne concerne que la saisie libre. Aucune requête n'est fédérée.
 
 ### Verdicts
 
@@ -40,7 +40,7 @@ Pour A1 à A9 et les cas de test, les identifiants Wikidata (QID) sont **saisis 
 - Valeur : confirmée jusqu'à 0,5 % d'écart (ou tolérance propre à l'affirmation, 3 % si « environ »), infirmée au-delà de 5 %.
 - Rang obsolète ignoré ; rang préféré prioritaire, sauf pour une année citée.
 - Année citée sans valeur correspondante : invérifiable.
-- **Sans année citée** : si la valeur retenue appartient à une série (au moins deux dates) et que son année précède de plus de 3 ans l'année de consultation, elle ne peut pas infirmer : le verdict devient invérifiable et la date est affichée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans correspond au décalage de publication des populations légales de l'Insee. Ce choix compte : avec 2 ans, le cas de test T3 (Paris, valeur de 2023) deviendrait invérifiable. La règle ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
+- **Sans année citée** : si la valeur retenue appartient à une série (au moins deux dates) et que son année précède de plus de 3 ans l'année de consultation, elle ne peut pas infirmer : le verdict devient invérifiable et la date est affichée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans vise à tolérer le décalage de publication des populations légales de l'Insee (justification non vérifiée sur une source). Ce choix a été fait en connaissant son effet sur les cas de test, et il compte : avec 2 ans, le cas de test T3 (Paris, valeur de 2023) deviendrait invérifiable. La règle ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
 - Dates : « inauguré » ou « ouvert » consulte `P1619` ; « construit », « fondé » ou « créé » consulte `P571`, sans repli de l'une sur l'autre.
 
 ### Phrases acceptées par la saisie libre
@@ -102,18 +102,19 @@ Aucun test n'appelle le réseau. Au 2026-12-04 : 149 tests réussis. Modes d'éc
 | A7 | Burj Khalifa, 828 m | confirmé |
 | A8 | Lyon, 522 228 habitants en 2020 | confirmé |
 | A9 | Le viaduc de Millau dépasse la tour Eiffel de 19 m | infirmé |
+| A10 | Mont Blanc, 4 805,59 m en septembre 2023 | confirmé |
 
-Sources et citations : `data/claims_real.json`. La source d'A9 est un site touristique, pas un média. Requêtes et incertitudes de chaque verdict : `data/results.json`, le notebook et la page web. Les cinq verdicts « invérifiable » viennent de l'absence, dans Wikidata, d'une valeur pour l'année visée.
+Sources et citations : `data/claims_real.json`. La source d'A9 est un site touristique, pas un média, et A6 ne contient pas de chiffre : les huit affirmations chiffrées de médias sont A1 à A5, A7, A8 et A10. A10 a été ajoutée en sachant que Wikidata contient cette mesure, pour la comparer à A1 : même montagne, le verdict dépend de la fraîcheur des données. Requêtes et incertitudes de chaque verdict : `data/results.json`, le notebook et la page web. Les cinq verdicts « invérifiable » viennent de l'absence, dans Wikidata, d'une valeur pour l'année visée.
 
 Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'historique des révisions (`data/contradiction.md`).
 
 ### Vérificateur et baseline (`evaluation/results.md`)
 
-- Le vérificateur, qui n'importe pas le pipeline, retrouve 19 verdicts sur 19.
+- Le vérificateur, qui n'importe pas le pipeline, retrouve 20 verdicts sur 20.
 - Sur 8 cas de test notés : pipeline 8/8, baseline (première valeur de meilleur rang) 6/8.
-- 8 verdicts sur 19 diffèrent entre pipeline et baseline.
+- 8 verdicts sur 20 diffèrent entre pipeline et baseline.
 
-La règle « série ancienne » n'a changé aucun de ces 19 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur de la série est ancienne.
+La règle « série ancienne » n'a changé aucun de ces 20 verdicts publiés. En saisie libre, elle peut changer le verdict d'une affirmation sans année quand la dernière valeur de la série est ancienne.
 
 ### Analyseur de phrases (`evaluation/parser_results.md`)
 
@@ -136,7 +137,7 @@ Les phrases et les attentes ont été **rédigées par un agent (Claude Code), q
 - L'entité est choisie par l'utilisateur ; une recherche peut proposer des homonymes.
 - Seule la date `P585` est lue pour les quantités ; une valeur datée par une période est manquée.
 - La date de référence de la règle d'ancienneté est celle de la réponse en cache, pas celle du jour.
-- A1 à A9 n'ont pas de verdict de référence annoté à l'aveugle.
+- A1 à A10 n'ont pas de verdict de référence annoté à l'aveugle.
 - Les huit cas de test notés et le vérificateur ont le même auteur que le pipeline.
 - Les citations ont été relevées par un outil de lecture automatique : à contrôler sur les pages d'origine. Le recoupement Insee d'A8 reste à confirmer sur la page.
 - Les valeurs de Wikidata peuvent avoir changé depuis la consultation.
@@ -160,3 +161,20 @@ Références :
 ## Usage d'un agent de code
 
 Une partie du code, des tests et de la documentation de ce projet a été produite avec l'aide de Claude Code (Anthropic), sous la direction du groupe.
+
+### Déroulement
+
+1. Un fichier de contexte (sujet, règles du dépôt, contraintes de débit) a été donné à l'agent.
+2. Avant de coder : des affirmations de test et un plan en étapes, puis un développement étape par étape avec validation des choix.
+3. La plateforme a ensuite été soumise à un **agent auditeur** (lecture seule), puis corrigée par un **agent développeur**, en trois tours de relecture et de correction.
+
+### Ce que l'audit a trouvé
+
+La saisie libre rendait des verdicts faux avec assurance : « La tour Eiffel ne mesure pas 330 m » était confirmé, « au moins 300 m » était infirmé, « 68.6 millions » était lu 68. Une liste de mots interdits ne suffisant pas, l'analyseur n'accepte plus que des phrases conformes en entier à un gabarit.
+
+### Précautions et limites de cette méthode
+
+- Les mêmes outils ont écrit le code, le vérificateur et les phrases d'évaluation : leur accord ne prouve pas la justesse.
+- L'auditeur n'a pas pu exécuter les tests ni la démo (permissions refusées) ; ses derniers avis portent sur l'analyse des phrases et la lecture du code.
+- Les citations ont été relevées par un outil de lecture automatique.
+- Un essai d'interface avec Angular a été abandonné au profit d'une page HTML simple.

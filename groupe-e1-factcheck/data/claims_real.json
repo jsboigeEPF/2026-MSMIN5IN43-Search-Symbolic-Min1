@@ -196,5 +196,26 @@
    "marge": 1,
    "symbole": "m"
   }
+ },
+ {
+  "id": "A10",
+  "texte": "Le mont Blanc a été mesuré à 4 805,59 m en septembre 2023.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "La Libre (Belga)",
+  "url": "https://www.lalibre.be/international/europe/2023/10/05/le-mont-blanc-mesure-222-metres-de-moins-quen-2021-F755KUCYNJB2DB7JZRC4JEF64Y/",
+  "date_source": "2023-10-05",
+  "citation": "a été mesuré en septembre 2023 à 4.805,59 mètres",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q583",
+   "propriete": "P2044",
+   "libelle": "mont Blanc",
+   "unite": "Q11573",
+   "valeur": 4805.59,
+   "symbole": "m",
+   "annee": 2023,
+   "tolerance": 0.0001
+  }
  }
 ]
