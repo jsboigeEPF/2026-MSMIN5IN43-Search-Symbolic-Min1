@@ -167,11 +167,19 @@ PYTHONPATH=src .venv/bin/python -m factcheck.chain_run   # rejeu hors ligne depu
 - La date de référence de la règle d'ancienneté est celle de la réponse en cache, pas celle du jour.
 - A1 à A10 n'ont pas de verdict de référence annoté à l'aveugle.
 - Les huit cas de test notés et le vérificateur ont le même auteur que le pipeline, et l'historique Git ne prouve pas que les comportements attendus ont été écrits avant les requêtes.
-- Les citations ont été relevées par un outil de lecture automatique : à contrôler sur les pages d'origine. A8 n'a pas de recoupement officiel : le lien Insee initial renvoyait une erreur 404 et les pages essayées à sa place n'ont pas pu être lues.
+- Les citations d'A1 à A10 ont été relevées puis recontrôlées le 2026-12-04 par un outil de lecture automatique : les dix figurent mot pour mot sur leur page. Aucune relecture humaine n'est consignée ; les citations du lot C n'ont pas été recontrôlées. A8 n'a pas de recoupement officiel : le lien Insee initial renvoyait une erreur 404 et les pages essayées à sa place n'ont pas pu être lues.
 - Les valeurs de Wikidata peuvent avoir changé depuis la consultation.
 - Le serveur est prévu pour un usage local uniquement.
 
 **Dépendances externes et coût :** Wikidata Query Service et API de wikidata.org, gratuits, soumis à des limites de débit.
+
+## Répartition du travail
+
+D'après l'historique Git, tous les commits du dossier sont de `@pierre-ingrachen`, qui a dirigé le travail avec Claude Code : cadrage, choix des affirmations et des règles, lancement des étapes, arbitrages, slides. L'historique ne contient pas de contribution de `@Martin18l`.
+
+## Slides de soutenance
+
+`slides/soutenance-e1.pdf` (préparées avec Claude Code).
 
 ## Licences et références
 
@@ -204,5 +212,5 @@ La saisie libre rendait des verdicts faux avec assurance : « La tour Eiffel ne 
 
 - Les mêmes outils ont écrit le code, le vérificateur et les phrases d'évaluation : leur accord ne prouve pas la justesse.
 - L'auditeur n'a pas pu exécuter les tests ni la démo (permissions refusées) ; ses derniers avis portent sur l'analyse des phrases et la lecture du code.
-- Les citations ont été relevées par un outil de lecture automatique.
+- Les citations ont été relevées et recontrôlées par un outil de lecture automatique.
 - Un essai d'interface avec Angular a été abandonné au profit d'une page HTML simple.

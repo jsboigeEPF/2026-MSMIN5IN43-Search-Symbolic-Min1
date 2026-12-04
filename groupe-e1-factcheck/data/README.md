@@ -31,14 +31,14 @@ Phrases rejouables sans réseau (choisir la première entité proposée) :
 - Recoupements officiels : chiffres de l'Insee (https://www.insee.fr), saisis à la main avec lien. A8 (Lyon, 2020) n'en a pas : le lien initial renvoyait 404 et aucune page de remplacement n'a pu être lue.
 - `results.json` : verdicts produits par `factcheck.verify`.
 
-## Lot C (en préparation)
+## Lot C (exécuté le 2026-12-04)
 
 - `protocole.md` : règles de sélection et de verdict écrites avant la collecte, et écarts.
-- `candidates_lot_c.md` : candidates et rejets, aucune encore vérifiée.
-- `resolution.json` : désignation, écrite d'avance, des entités à résoudre par `factcheck.chain` (pas encore exécutée).
+- `candidates_lot_c.md` : candidates et rejets ; quatre ont été retenues et exécutées (A13, A14, A16, A18).
+- `resolution.json` : désignation, écrite d'avance, des entités à résoudre par `factcheck.chain`. Résultats : `chain_results.json`.
 - `classes.json` : libellés attendus des classes, écrits de mémoire et contrôlés par le premier envoi de `factcheck.chain_run`.
 - `annotation_consignes.md` : comment annoter.
-- `annotation_vierge.csv` : fiche à remplir par un membre avant de lire les résultats (non remplie).
+- `annotation_vierge.csv` : fiche à remplir par un membre avant de lire les résultats (non remplie : aucune annotation n’a été faite).
 
 ## `raw/` — jeux téléchargés (non commités)
 
