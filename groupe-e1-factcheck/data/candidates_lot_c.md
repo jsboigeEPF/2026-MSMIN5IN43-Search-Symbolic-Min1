@@ -60,3 +60,5 @@ F5, requête « fleuve long de kilomètres article » :
 1. ryo.co : E2 (guide commercial), non ouvert.
 2. Le Petit Rat Porteur : retenu puis rejeté à la relecture (ex-A19, I1). La première phrase chiffrée sur un autre fleuve que le Nil et l'Amazone (Yangzi Jiang et Mississippi-Missouri) donne deux valeurs : I3. La suivante est retenue.
 3. Résultats suivants non examinés (connaissance.org ; Quartz, ouvert avant que la case soit remplie ; tameteo, easycamper, buzay, afrique.africa, cotesetmers).
+
+**Décision finale (2026-12-04, avant requête)** : A11 et A12 écartées (I1). Retenues : A13, A14, A16, A18, soit 4, sous le minimum de 6. Pas d'annotation.

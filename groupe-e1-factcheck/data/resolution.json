@@ -124,36 +124,6 @@
   "annee": 2023,
   "tolerance": 0.0001
  },
- "A11": {
-  "roles": {
-   "principal": {
-    "libelle": "Railleu",
-    "classe": "Q484170",
-    "departement": "Pyrénées-Orientales"
-   }
-  },
-  "propriete": "P1082",
-  "unite": "Q199",
-  "valeur": 23,
-  "symbole": "habitants",
-  "annee": 2023,
-  "ecrit": "23"
- },
- "A12": {
-  "roles": {
-   "principal": {
-    "libelle": "Planès",
-    "classe": "Q484170",
-    "departement": "Pyrénées-Orientales"
-   }
-  },
-  "propriete": "P1082",
-  "unite": "Q199",
-  "valeur": 57,
-  "symbole": "habitants",
-  "annee": 2023,
-  "ecrit": "57"
- },
  "A13": {
   "roles": {
    "principal": {
