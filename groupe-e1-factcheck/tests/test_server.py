@@ -237,3 +237,22 @@ def test_correct_sentences_are_not_refused(sentence, subject, prop):
 ])
 def test_new_wordings_open_no_hole(sentence):
     assert parse(sentence)["refus"]
+
+
+def test_metropolitan_perimeter_is_kept_and_never_refutes():
+    sentence = "Jakarta compte près de 42 millions d'habitants dans son aire métropolitaine."
+    found = parse(sentence)
+    assert (found["sujet"], found["perimetre"]) == ("Jakarta", "dans son aire métropolitaine")
+
+    class City:
+        def query(self, query):
+            cell = lambda value: {"value": value}
+            return {"fetched_at": "2026-12-04", "rows": [{
+                "entity": cell("Q3630"), "prop": cell("P1082"), "label": cell("Jakarta"),
+                "statement": cell("s"), "rank": cell("NormalRank"), "raw": cell("10000000"),
+                "rawUnit": cell("Q199")}]}
+
+    answer = verify(City(), {"phrase": sentence, "entite": "Q3630", "libelle": "Jakarta",
+                             "propriete": "population", "valeur": 42_000_000, "approximatif": True})
+    assert answer["verdict"] == "inverifiable"
+    assert "périmètre" in answer["incertitudes"][0]

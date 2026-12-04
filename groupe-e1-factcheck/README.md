@@ -97,14 +97,14 @@ Aucun test n'appelle le réseau. Au 2026-12-04 : 149 tests réussis. Modes d'éc
 | A2 | France, 69,1 millions d'habitants en 2026 | invérifiable |
 | A3 | Louvre, 8,7 millions de visiteurs en 2024 | invérifiable |
 | A4 | Inde, 1,429 milliard d'habitants mi-2023 | invérifiable |
-| A5 | Jakarta, près de 42 millions d'habitants | invérifiable |
-| A6 | L'Amazone devance de peu le Nil | à nuancer |
+| A5 | Jakarta, près de 42 millions d'habitants dans son aire métropolitaine | invérifiable |
+| A6 | L'Amazone « semble » le plus long fleuve, « devançant de peu le Nil » | à nuancer |
 | A7 | Burj Khalifa, 828 m | confirmé |
 | A8 | Lyon, 522 228 habitants en 2020 | confirmé |
 | A9 | Le viaduc de Millau dépasse la tour Eiffel de 19 m | infirmé |
 | A10 | Mont Blanc, 4 805,59 m en septembre 2023 | confirmé |
 
-Sources et citations : `data/claims_real.json`. La source d'A9 est un site touristique, pas un média, et A6 ne contient pas de chiffre : les huit affirmations chiffrées de médias sont A1 à A5, A7, A8 et A10. A10 a été ajoutée en sachant que Wikidata contient cette mesure, pour la comparer à A1 : même montagne, le verdict dépend de la fraîcheur des données. Requêtes et incertitudes de chaque verdict : `data/results.json`, le notebook et la page web. Les cinq verdicts « invérifiable » viennent de l'absence, dans Wikidata, d'une valeur pour l'année visée.
+Sources et citations : `data/claims_real.json`. La source d'A9 est un site touristique, pas un média, et A6 ne contient pas de chiffre (son verdict porte sur le seul rang : ni « de peu » ni « semble » ne sont testés) : les huit affirmations chiffrées de médias sont A1 à A5, A7, A8 et A10. A10 a été ajoutée en sachant que Wikidata contient cette mesure, pour la comparer à A1 : même montagne, le verdict dépend de la fraîcheur des données. Requêtes et incertitudes de chaque verdict : `data/results.json`, le notebook et la page web. Les cinq verdicts « invérifiable » viennent de l'absence, dans Wikidata, d'une valeur pour l'année visée.
 
 Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'historique des révisions (`data/contradiction.md`).
 

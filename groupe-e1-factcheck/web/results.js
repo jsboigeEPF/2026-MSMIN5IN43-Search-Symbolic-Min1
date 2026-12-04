@@ -131,7 +131,7 @@ window.RESULTS = [
   ],
   "consulte_le": "2026-12-04",
   "id": "A5",
-  "texte": "Jakarta compte près de 42 millions d'habitants.",
+  "texte": "Jakarta compte près de 42 millions d'habitants dans son aire métropolitaine.",
   "origine": "media",
   "statut": "Retenue",
   "source": "lepetitjournal.com",
@@ -155,6 +155,7 @@ window.RESULTS = [
   "valeur": "1. Nil (6 650 km) ; 2. Amazone (6 400 km) ; 3. Yangzi Jiang (6 300 km)",
   "requete": "SELECT ?item ?label ?statement ?rank ?value WHERE {\n  { ?item wdt:P31 wd:Q4022 . } UNION { VALUES ?item { wd:Q3392 wd:Q3783 } }\n  ?item p:P2043 ?statement .\n  ?statement wikibase:rank ?rank ; psn:P2043 [ wikibase:quantityAmount ?value ] .\n  FILTER(?value > 5000000 && ?rank != wikibase:DeprecatedRank)\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
   "incertitudes": [
+   "La vérification ne porte que sur le rang de l'Amazone : elle ne teste ni « de peu » ni la réserve « semble ».",
    "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone.",
    "Les valeurs comparées peuvent dater d'années différentes.",
    "Classement sensible à la valeur retenue face à : Nil.",
@@ -163,7 +164,7 @@ window.RESULTS = [
   ],
   "consulte_le": "2026-12-04",
   "id": "A6",
-  "texte": "L'Amazone devance de peu le Nil en longueur.",
+  "texte": "L'Amazone semble être le plus long fleuve au monde, devançant de peu le Nil.",
   "origine": "media",
   "statut": "Retenue",
   "source": "Futura-Sciences",
@@ -178,7 +179,8 @@ window.RESULTS = [
    "position": 1,
    "facteur": 0.001,
    "symbole": "km",
-   "perimetre": "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone."
+   "perimetre": "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone.",
+   "reserve": "La vérification ne porte que sur le rang de l'Amazone : elle ne teste ni « de peu » ni la réserve « semble »."
   }
  },
  {

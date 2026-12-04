@@ -76,9 +76,9 @@ def verify(client, body):
     if year is not None and (not isinstance(year, int) or not 1000 <= year <= 2100):
         raise BadRequest("Année invalide.")
     # Le refus est revérifié ici : la page n'est pas la seule à pouvoir appeler l'API.
-    refusal = parse(_sentence(body))["refus"]
-    if refusal:
-        raise BadRequest(refusal)
+    read = parse(_sentence(body))
+    if read["refus"]:
+        raise BadRequest(read["refus"])
     # Ce qui est réellement vérifié, pour l'afficher à côté de la phrase saisie.
     checked = {"entite": entity, "libelle": label, "nom_propriete": key, "valeur": value,
                "annee": year, "approximatif": bool(body.get("approximatif")) and key not in KINDS,
@@ -104,6 +104,12 @@ def verify(client, body):
         outcome = judge_value(spec, answer["rows"])
     except LookupError as exc:
         outcome = {"verdict": "inverifiable", "valeur": None, "incertitudes": [str(exc)]}
+    if read["perimetre"]:
+        # Rien ne prouve que l'entité choisie couvre ce périmètre : on n'infirme pas.
+        if outcome["verdict"] == "infirme":
+            outcome["verdict"] = "inverifiable"
+        outcome["incertitudes"].insert(0, f"La phrase précise « {read['perimetre']} » : ce périmètre "
+                                       "n'est pas contrôlé, vérifiez l'entité choisie.")
     return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10],
             "verifie": checked}
 

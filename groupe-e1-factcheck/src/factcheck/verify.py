@@ -271,6 +271,8 @@ def judge_ranking(spec, rows):
     top = " ; ".join(f"{n}. {i['label']} ({_number(round(i['best'] * scale))} {symbol})"
                      for n, i in enumerate(ordered[:3], 1))
     notes = [spec["perimetre"], "Les valeurs comparées peuvent dater d'années différentes."]
+    if "reserve" in spec:
+        notes.insert(0, spec["reserve"])
     expected = spec["position"]
     verdict = "confirme" if position == expected else "infirme"
     mine = ordered[position - 1]

@@ -87,7 +87,7 @@
  },
  {
   "id": "A5",
-  "texte": "Jakarta compte près de 42 millions d'habitants.",
+  "texte": "Jakarta compte près de 42 millions d'habitants dans son aire métropolitaine.",
   "origine": "media",
   "statut": "Retenue",
   "source": "lepetitjournal.com",
@@ -108,7 +108,7 @@
  },
  {
   "id": "A6",
-  "texte": "L'Amazone devance de peu le Nil en longueur.",
+  "texte": "L'Amazone semble être le plus long fleuve au monde, devançant de peu le Nil.",
   "origine": "media",
   "statut": "Retenue",
   "source": "Futura-Sciences",
@@ -123,7 +123,8 @@
    "position": 1,
    "facteur": 0.001,
    "symbole": "km",
-   "perimetre": "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone."
+   "perimetre": "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone.",
+   "reserve": "La vérification ne porte que sur le rang de l'Amazone : elle ne teste ni « de peu » ni la réserve « semble »."
   }
  },
  {

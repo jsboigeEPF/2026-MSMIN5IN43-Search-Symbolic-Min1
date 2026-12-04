@@ -75,6 +75,7 @@ _LENGTH = r" ?(?P<unit>km|kilomètres?|cm|centimètres?|mètres?|m)"
 _AREA = r" ?(?P<unit>km²|km2|kilomètres? carrés?|m²|m2|mètres? carrés?|hectares?|ha)"
 _OF = r"(?:de la |de l'|de |du |des |d')"
 _S = r"(?P<subject>.+?)"
+_PERIMETER = " dans son aire métropolitaine"
 _SIDE = r"(?: (?P<side>de haut|de hauteur|d'altitude|de long|de longueur))?"
 _SIDES = {"de haut": "hauteur", "de hauteur": "hauteur", "d'altitude": "altitude",
           "de long": "longueur", "de longueur": "longueur"}
@@ -252,13 +253,19 @@ def _reason(text):
 
 def parse(sentence):
     text = " ".join(sentence.replace("’", "'").split()).removesuffix(".").rstrip()
+    perimeter = None
+    if text.lower().endswith(_PERIMETER):
+        text, perimeter = text[:-len(_PERIMETER)], _PERIMETER.strip()
     try:
         read = _date(text) or _quantity(text)
+        if read and perimeter and read[1] != "population":
+            raise _Refusal("« dans son aire métropolitaine » n'est gérée que pour une population.")
         if not read:
             raise _Refusal(_reason(text))
     except _Refusal as refusal:
         return {"sujet": "", "propriete": None, "valeur": None, "annee": None,
-                "approximatif": False, "refus": f"{refusal} {EXAMPLES}"}
+                "approximatif": False, "perimetre": None,
+                "refus": f"{refusal} {EXAMPLES}"}
     subject, prop, value, year, approximate = read
     return {"sujet": subject, "propriete": prop, "valeur": value, "annee": year,
-            "approximatif": approximate, "refus": None}
+            "approximatif": approximate, "perimetre": perimeter, "refus": None}
