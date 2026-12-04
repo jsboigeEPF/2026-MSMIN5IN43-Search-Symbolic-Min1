@@ -6,14 +6,15 @@ Usage :
 """
 
 import argparse
+import copy
 import json
-import math
 import re
 import threading
+import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from factcheck import queries
-from factcheck.client import DATA_DIR, SparqlClient, SparqlError
+from factcheck.client import DATA_DIR, CacheMiss, SparqlClient, SparqlError
 from factcheck.dates import KINDS, date_query, judge_date
 from factcheck.export_web import ROOT
 from factcheck.history import API
@@ -24,6 +25,7 @@ from factcheck.verify import judge_value
 PAGES = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
          "/results.js": ("results.js", "text/javascript")}
 MAX_BODY = 4096
+MAX_VALUE = 1e15
 APPROX_TOLERANCE = 0.03
 
 
@@ -62,11 +64,13 @@ def verify(client, body):
     entity, label = str(body.get("entite", "")), str(body.get("libelle", ""))
     key, value, year = body.get("propriete"), body.get("valeur"), body.get("annee")
     # Seuls ces champs contrôlés entrent dans la requête SPARQL.
-    if not re.fullmatch(r"Q[1-9]\d{0,11}", entity) or key not in {**PROPERTIES, **KINDS} or not label:
+    if (not re.fullmatch(r"Q[1-9]\d{0,11}", entity) or not isinstance(key, str)
+            or key not in {**PROPERTIES, **KINDS} or not label):
         raise BadRequest("Entité ou propriété invalide.")
+    # La comparaison écarte aussi NaN, l'infini et les entiers trop grands pour un flottant.
     if (isinstance(value, bool) or not isinstance(value, (int, float))
-            or not math.isfinite(value) or value <= 0):
-        raise BadRequest("La valeur doit être un nombre positif.")
+            or not 0 < value <= MAX_VALUE):
+        raise BadRequest("La valeur doit être un nombre positif (au plus 10^15).")
     if year is not None and (not isinstance(year, int) or not 1000 <= year <= 2100):
         raise BadRequest("Année invalide.")
     # Le refus est revérifié ici : la page n'est pas la seule à pouvoir appeler l'API.
@@ -104,6 +108,7 @@ def verify(client, body):
 
 class Handler(BaseHTTPRequestHandler):
     client = None
+    timeout = 10  # délai de lecture d'une connexion, en secondes
     lock = threading.Lock()  # une seule requête vers Wikidata à la fois
 
     def _send(self, status, body, kind="application/json; charset=utf-8"):
@@ -136,6 +141,18 @@ class Handler(BaseHTTPRequestHandler):
         name, kind = PAGES[path]
         self._send(200, (ROOT / "web" / name).read_bytes(), f"{kind}; charset=utf-8")
 
+    def _answer(self, route, body):
+        """Répond depuis le cache sans attendre ; le verrou ne sert que pour le réseau."""
+        cached = copy.copy(self.client)
+        cached.online = False
+        try:
+            return route(cached, body)
+        except CacheMiss:
+            if not self.client.online:
+                raise
+        with self.lock:
+            return route(self.client, body)
+
     def do_POST(self):
         route = {"/api/comprendre": understand, "/api/verifier": verify}.get(self.path)
         # Exiger du JSON empêche un autre site de déclencher des appels (CSRF).
@@ -146,15 +163,22 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", 0))
             if not 0 < length <= MAX_BODY:
                 raise BadRequest("Taille de requête invalide.")
-            body = json.loads(self.rfile.read(length))
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(body, dict):
                 raise BadRequest("Objet JSON attendu.")
-            with self.lock:
-                self._json(200, route(self.client, body))
-        except (BadRequest, json.JSONDecodeError) as exc:
+            self._json(200, self._answer(route, body))
+        except BadRequest as exc:
             self._json(400, {"erreur": str(exc)})
+        except (ValueError, RecursionError):  # longueur, encodage ou JSON illisibles
+            self._json(400, {"erreur": "Requête illisible."})
+        except TimeoutError:
+            self.close_connection = True
+            self._json(400, {"erreur": "Corps de requête incomplet : délai dépassé."})
         except SparqlError as exc:
             self._json(503, {"erreur": str(exc)})
+        except Exception:  # ne jamais couper la connexion sans réponse
+            traceback.print_exc()
+            self._json(500, {"erreur": "Erreur interne."})
 
 
 def make_server(client, port=8000):

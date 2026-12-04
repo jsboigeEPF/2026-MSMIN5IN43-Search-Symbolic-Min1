@@ -1,15 +1,17 @@
 """Analyse des phrases et API locale (aucun appel à Wikidata)."""
 
 import json
+import socket
 import threading
 import urllib.error
 import urllib.request
 
 import pytest
 
+from factcheck import queries
 from factcheck.client import SparqlClient
 from factcheck.parse import parse
-from factcheck.server import BadRequest, make_server, understand, verify
+from factcheck.server import BadRequest, Handler, make_server, understand, verify
 
 
 @pytest.mark.parametrize("sentence,subject,prop,value,year", [
@@ -129,3 +131,51 @@ def test_answer_states_what_was_checked():
     checked = verify(Empty(), body)["verifie"]
     assert (checked["entite"], checked["pid"], checked["valeur"], checked["unite"], checked["annee"]) == (
         "Q243", ["P2048"], 330, "m", None)
+
+
+VALID = {"phrase": "La tour Eiffel mesure 330 m.", "entite": "Q243", "libelle": "tour Eiffel",
+         "propriete": "hauteur", "valeur": 330}
+
+
+@pytest.mark.parametrize("body", [
+    json.dumps({**VALID, "valeur": 10 ** 400}).encode(),
+    json.dumps({**VALID, "propriete": []}).encode(),
+    '{"phrase": "été"}'.encode("latin-1"),
+    b"[" * 3000,
+    b"pas du json",
+])
+def test_malformed_input_gets_a_400(url, body):
+    assert status(url + "/api/verifier", body, {"Content-Type": "application/json"}) == 400
+
+
+def raw(url, request):
+    with socket.create_connection(("127.0.0.1", int(url.rsplit(":", 1)[1])), timeout=5) as link:
+        link.sendall(request)
+        return link.recv(4096)
+
+
+HEAD = b"POST /api/verifier HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n"
+
+
+def test_non_numeric_content_length(url):
+    assert b"400" in raw(url, HEAD + b"Content-Length: abc\r\n\r\n").split(b"\r\n")[0]
+
+
+def test_incomplete_body_times_out(url, monkeypatch):
+    monkeypatch.setattr(Handler, "timeout", 0.2)
+    assert b"400" in raw(url, HEAD + b"Content-Length: 50\r\n\r\n{").split(b"\r\n")[0]
+
+
+def test_cached_answer_does_not_wait_for_the_network_lock(tmp_path):
+    client = SparqlClient(cache_dir=tmp_path, state_dir=tmp_path, online=True)
+    query = queries.entity_query([("Q243", "P2048")])
+    client._write_json(client.cache_path(query), {"rows": [], "fetched_at": "2026-12-04"})
+    server = make_server(client, port=0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with Handler.lock:  # une requête réseau est « en cours »
+            assert status(f"http://127.0.0.1:{server.server_port}/api/verifier",
+                          json.dumps(VALID).encode(), {"Content-Type": "application/json"}) == 200
+    finally:
+        server.shutdown()
+        server.server_close()
