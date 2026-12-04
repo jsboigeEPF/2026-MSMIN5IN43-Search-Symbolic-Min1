@@ -1,0 +1,115 @@
+<h1>Vérification d'affirmations avec Wikidata</h1>
+<p class="muted">
+  Les verdicts comparent une affirmation à ce que contient Wikidata : ils n'établissent pas à eux
+  seuls la vérité.
+</p>
+
+<section>
+  <h2>Vérifier une affirmation</h2>
+  @if (home(); as data) {
+    @if (!data.enLigne) {
+      <p class="muted">Mode hors ligne : seules les recherches déjà en cache fonctionnent.</p>
+    }
+  }
+  <form (ngSubmit)="analyse()">
+    <input name="sentence" [(ngModel)]="sentence" (ngModelChange)="reset()" maxlength="300" required
+           aria-label="Affirmation" placeholder="La tour Eiffel mesure 330 m." />
+    <button [disabled]="busy() || sentence.trim().length < 5">Analyser</button>
+  </form>
+
+  @if (understanding(); as found) {
+    @if (!found.candidats.length) {
+      <p>Aucune entité Wikidata trouvée pour « {{ found.sujet }} ». Reformulez la phrase.</p>
+    } @else {
+      <form class="confirm" (ngSubmit)="verify()">
+        <p>Vérifiez ce qui a été compris, et corrigez si nécessaire.</p>
+        <label>Entité
+          <select name="entite" [(ngModel)]="form.entite" (ngModelChange)="result.set(null)">
+            @for (c of found.candidats; track c.id) {
+              <option [value]="c.id">{{ c.libelle }} — {{ c.description }} ({{ c.id }})</option>
+            }
+          </select>
+        </label>
+        <label>Propriété
+          <select name="propriete" [(ngModel)]="form.propriete" (ngModelChange)="result.set(null)" required>
+            <option value="" disabled>À choisir</option>
+            @for (p of properties(); track p[0]) {
+              <option [value]="p[0]">{{ p[0] }} ({{ p[1] }})</option>
+            }
+          </select>
+        </label>
+        <label>Valeur annoncée
+          <input type="number" step="any" min="0" name="valeur" [(ngModel)]="form.valeur"
+                 (ngModelChange)="result.set(null)" required />
+        </label>
+        <label>Année (facultative)
+          <input type="number" name="annee" [(ngModel)]="form.annee" (ngModelChange)="result.set(null)" />
+        </label>
+        <label class="inline">
+          <input type="checkbox" name="approximatif" [(ngModel)]="form.approximatif"
+                 (ngModelChange)="result.set(null)" />
+          Valeur approximative (tolérance de 3 %)
+        </label>
+        <button [disabled]="busy() || !form.propriete || !form.valeur">Vérifier</button>
+      </form>
+    }
+  }
+
+  @if (busy()) { <p role="status">Recherche en cours…</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  @if (result(); as r) {
+    <app-result-card [result]="r"><p>{{ sentence }}</p></app-result-card>
+  }
+</section>
+
+@if (home(); as data) {
+  <section>
+    <h2>Affirmations étudiées</h2>
+    <nav>
+      <button type="button" [attr.aria-pressed]="!filter()" (click)="filter.set('')">Toutes</button>
+      @for (v of verdicts(); track v) {
+        <button type="button" [attr.aria-pressed]="filter() === v" (click)="filter.set(v)">{{ labels[v] }}</button>
+      }
+    </nav>
+    @for (claim of claims(); track claim.id) {
+      <app-result-card [result]="claim">
+        <p>{{ claim.id }} · {{ claim.texte }}</p>
+        @if (claim.origine === 'test') {
+          <p class="muted">Cas de test (sans source)</p>
+        } @else {
+          <blockquote>« {{ claim.citation }} »</blockquote>
+          <p class="muted">
+            Source : <a [href]="claim.url" target="_blank" rel="noopener noreferrer">{{ claim.source }}</a>
+            · {{ claim.date_source }}
+          </p>
+          @if (claim.recoupement; as check) {
+            <p>Source officielle — {{ check.texte }}
+              <a [href]="check.url" target="_blank" rel="noopener noreferrer">Voir</a></p>
+          }
+        }
+      </app-result-card>
+    }
+  </section>
+
+  <section>
+    <h2>Étude de cas : le Nil ou l'Amazone ?</h2>
+    <p>La réponse de Wikidata dépend de la déclaration lue.</p>
+    <table>
+      <tr><th>Fleuve</th><th>Longueur (km)</th><th>Rang</th></tr>
+      @for (v of data.etude.actuel; track $index) {
+        <tr><td>{{ v.fleuve }}</td><td>{{ v.km }}</td><td>{{ v.prefere ? 'préféré' : 'normal' }}</td></tr>
+      }
+    </table>
+    <h3>Première apparition de chaque valeur</h3>
+    <table>
+      <tr><th>Date</th><th>Fleuve</th><th>Longueur (km)</th><th>Révision</th></tr>
+      @for (e of data.etude.historique; track e.revid) {
+        <tr>
+          <td>{{ e.date }}</td><td>{{ e.fleuve }}</td><td>{{ e.km }}</td>
+          <td><a [href]="'https://www.wikidata.org/w/index.php?oldid=' + e.revid" target="_blank"
+                 rel="noopener noreferrer">{{ e.revid }}</a></td>
+        </tr>
+      }
+    </table>
+  </section>
+}

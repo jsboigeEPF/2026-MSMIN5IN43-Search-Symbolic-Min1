@@ -1,0 +1,159 @@
+"""Serveur local de la plateforme : API JSON et fichiers Angular.
+
+Usage :
+    PYTHONPATH=src python -m factcheck.server            # hors ligne (cache seul)
+    PYTHONPATH=src python -m factcheck.server --online   # autorise Wikidata
+"""
+
+import argparse
+import json
+import math
+import mimetypes
+import re
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from factcheck import queries
+from factcheck.client import DATA_DIR, SparqlClient, SparqlError
+from factcheck.contradiction import summary
+from factcheck.export_web import ROOT, build
+from factcheck.history import API
+from factcheck.parse import PROPERTIES, parse
+from factcheck.verify import judge_value
+
+DIST = ROOT / "web-app" / "dist" / "web-app" / "browser"
+MAX_BODY = 4096
+APPROX_TOLERANCE = 0.03
+
+
+class BadRequest(ValueError):
+    pass
+
+
+def _entities(payload):
+    return [{"id": e["id"], "libelle": e.get("label", e["id"]),
+             "description": e.get("description", "")} for e in payload.get("search", [])]
+
+
+def search(client, text):
+    if not text:
+        return []
+    return client.get_json(API, {"action": "wbsearchentities", "search": text, "language": "fr",
+                                 "uselang": "fr", "type": "item", "limit": "7",
+                                 "format": "json", "maxlag": "5"}, _entities)
+
+
+def understand(client, body):
+    sentence = str(body.get("phrase", "")).strip()
+    if not 5 <= len(sentence) <= 300:
+        raise BadRequest("Saisissez une phrase de 5 à 300 caractères.")
+    found = parse(sentence)
+    return {**found, "candidats": search(client, found["sujet"])}
+
+
+def verify(client, body):
+    entity, label = str(body.get("entite", "")), str(body.get("libelle", ""))
+    key, value, year = body.get("propriete"), body.get("valeur"), body.get("annee")
+    # Seuls ces champs contrôlés entrent dans la requête SPARQL.
+    if not re.fullmatch(r"Q[1-9]\d{0,11}", entity) or key not in PROPERTIES or not label:
+        raise BadRequest("Entité ou propriété invalide.")
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or not math.isfinite(value) or value <= 0):
+        raise BadRequest("La valeur doit être un nombre positif.")
+    if year is not None and (not isinstance(year, int) or not 1000 <= year <= 2100):
+        raise BadRequest("Année invalide.")
+    prop, unit, symbol, factor, _ = PROPERTIES[key]
+    spec = {"entite": entity, "propriete": prop, "libelle": label, "unite": unit,
+            "valeur": value * factor, "symbole": "m²" if unit == "Q25343" else
+            "m" if unit == "Q11573" else symbol, "annee": year}
+    if body.get("approximatif"):
+        spec["tolerance"] = APPROX_TOLERANCE
+    query = queries.entity_query([(entity, prop)])
+    answer = client.query(query)
+    try:
+        outcome = judge_value(spec, answer["rows"])
+    except LookupError as exc:
+        outcome = {"verdict": "inverifiable", "valeur": None, "incertitudes": [str(exc)]}
+    return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10]}
+
+
+def stored():
+    results = json.loads((DATA_DIR / "results.json").read_text(encoding="utf-8"))
+    claims = []
+    for name in ("claims_real.json", "claims_test.json"):
+        claims += json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
+    return {"affirmations": build(claims, results), "etude": summary()}
+
+
+class Handler(BaseHTTPRequestHandler):
+    client = None
+    lock = threading.Lock()  # une seule requête vers Wikidata à la fois
+
+    def _send(self, status, body, kind="application/json; charset=utf-8"):
+        self.send_response(status)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, status, data):
+        self._send(status, json.dumps(data, ensure_ascii=False).encode())
+
+    def _local(self):
+        # Refuse les noms d'hôte étrangers (attaque par « DNS rebinding »).
+        return self.headers.get("Host", "").split(":")[0] in ("127.0.0.1", "localhost")
+
+    def do_GET(self):
+        if not self._local():
+            return self._json(403, {"erreur": "Hôte refusé."})
+        path = self.path.split("?")[0]
+        if path == "/api/affirmations":
+            return self._json(200, {**stored(), "enLigne": self.client.online,
+                                    "proprietes": {k: v[2] for k, v in PROPERTIES.items()}})
+        file = (DIST / path.lstrip("/")).resolve()
+        if path == "/":
+            file = DIST / "index.html"
+        if not file.is_relative_to(DIST.resolve()) or not file.is_file():
+            return self._json(404, {"erreur": "Introuvable. Avez-vous construit l'application ?"})
+        self._send(200, file.read_bytes(), mimetypes.guess_type(file.name)[0] or "text/plain")
+
+    def do_POST(self):
+        route = {"/api/comprendre": understand, "/api/verifier": verify}.get(self.path)
+        # Exiger du JSON empêche un autre site de déclencher des appels (CSRF).
+        if (not self._local() or not route
+                or not self.headers.get("Content-Type", "").startswith("application/json")):
+            return self._json(403, {"erreur": "Requête refusée."})
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            if not 0 < length <= MAX_BODY:
+                raise BadRequest("Taille de requête invalide.")
+            body = json.loads(self.rfile.read(length))
+            if not isinstance(body, dict):
+                raise BadRequest("Objet JSON attendu.")
+            with self.lock:
+                self._json(200, route(self.client, body))
+        except (BadRequest, json.JSONDecodeError) as exc:
+            self._json(400, {"erreur": str(exc)})
+        except SparqlError as exc:
+            self._json(503, {"erreur": str(exc)})
+
+
+def make_server(client, port=8000):
+    handler = type("BoundHandler", (Handler,), {"client": client})
+    return ThreadingHTTPServer(("127.0.0.1", port), handler)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--online", action="store_true", help="autorise les appels à Wikidata")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    client = SparqlClient(online=args.online, cache_dir=DATA_DIR / "state" / "web_cache")
+    server = make_server(client, args.port)
+    print(f"http://127.0.0.1:{args.port} ({'en ligne' if args.online else 'hors ligne'})")
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
