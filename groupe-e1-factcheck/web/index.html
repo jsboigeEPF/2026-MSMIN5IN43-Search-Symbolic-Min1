@@ -96,7 +96,8 @@
     function card(row) {
       const verdict = LABELS[row.verdict] ? row.verdict : "non_verifie";
       const changed = row.ecarts?.length > 0;
-      const node = el("article", "", changed ? "ecart" : verdict);
+      const doubt = Boolean(row.avertissement_entite);
+      const node = el("article", "", changed || doubt ? "ecart" : verdict);
       if (changed) {
         // Les champs ont été modifiés : le verdict ne doit pas passer pour celui de la phrase.
         node.append(el("span", "ATTENTION : la phrase saisie n'est pas jugée", "badge"),
@@ -106,7 +107,10 @@
         for (const difference of row.ecarts) box.append(el("p", `• ${difference}`));
         box.append(el("p", `Résultat pour les champs modifiés seulement : ${LABELS[verdict]}`));
         node.append(box);
-      } else node.append(el("span", row.id ? `${row.id} · ${LABELS[verdict]}` : LABELS[verdict], "badge"), el("p", row.texte));
+      } else {
+        const label = doubt ? `${LABELS[verdict]} — SOUS RÉSERVE : entité à confirmer` : LABELS[verdict];
+        node.append(el("span", row.id ? `${row.id} · ${label}` : label, "badge"), el("p", row.texte));
+      }
       if (row.avertissement_entite) node.append(el("p", row.avertissement_entite, "alert"));
       if (!row.origine) {
         // Vérification saisie à l'instant : pas de source à afficher.

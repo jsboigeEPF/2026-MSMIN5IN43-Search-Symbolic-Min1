@@ -68,11 +68,29 @@ def _name_words(text):
     return {w for w in words if w and w not in ("le", "la", "les", "l", "de", "du", "des", "d")}
 
 
+# Noms de type : les partager ne dit rien sur l'identité (« tour », « mont »…).
+GENERIC = set("tour mont pic volcan colline aiguille col musée château pont viaduc tunnel barrage "
+              "canal ville commune région département pays fleuve rivière lac mer île cathédrale "
+              "basilique église palais arc statue mur université gare parc place abbaye phare "
+              "opéra centre".split())
+
+
+def _partial_match(subject, label):
+    """L'un des deux noms contient l'autre, hors noms de type non contradictoires."""
+    own, other = subject - GENERIC, label - GENERIC
+    if not own or not other:
+        return subject <= label or label <= subject
+    kinds, other_kinds = subject & GENERIC, label & GENERIC
+    if kinds and other_kinds and not kinds & other_kinds:
+        return False
+    return own <= other or other <= own
+
+
 def differences(read, checked):
     """Compare les champs envoyés à la lecture de la phrase.
 
     Renvoie les écarts (le verdict ne porte alors pas sur la phrase) et un avertissement
-    quand le nom de l'entité diffère seulement en partie du sujet. Deux homonymes de même
+    quand un des deux noms (entité, sujet) ne fait que contenir l'autre. Deux homonymes de même
     libellé ne sont pas détectables ici.
     """
     year = None if checked["nom_propriete"] in KINDS else checked["annee"]
@@ -92,7 +110,7 @@ def differences(read, checked):
     subject, label = _name_words(read["sujet"]), _name_words(checked["libelle"])
     if subject != label:
         message = f"« {read['sujet']} » dans la phrase, « {checked['libelle']} » vérifiée"
-        if subject & label:
+        if _partial_match(subject, label):
             warning = f"Entité à confirmer : {message}."
         else:
             found.append(f"entité : {message}")

@@ -324,3 +324,24 @@ def test_unchecked_perimeter_gives_no_verdict_at_all(value):
     answer = verify(City(), {"phrase": sentence, "entite": "Q90", "libelle": "Paris",
                              "propriete": "population", "valeur": value})
     assert answer["verdict"] == "inverifiable"
+
+
+@pytest.mark.parametrize("sentence,prop,value,label", [
+    ("La tour Montparnasse mesure 330 m.", "hauteur", 330, "tour Eiffel"),
+    ("Le mont Blanc culmine à 4478 m.", "altitude", 4478, "mont Cervin"),
+    ("La tour Eiffel mesure 330 m.", "hauteur", 330, "pont Eiffel"),
+])
+def test_another_entity_sharing_a_generic_noun_is_not_judged(sentence, prop, value, label):
+    answer = verify(NoData(), {"phrase": sentence, "entite": "Q1", "libelle": label,
+                               "propriete": prop, "valeur": value})
+    assert any(gap.startswith("entité") for gap in answer["ecarts"])
+
+
+@pytest.mark.parametrize("sentence,label", [
+    ("La Corée compte 51 millions d'habitants.", "Corée du Nord"),
+    ("Le Louvre compte 51 millions d'habitants.", "musée du Louvre"),
+])
+def test_partial_entity_name_is_flagged(sentence, label):
+    answer = verify(NoData(), {"phrase": sentence, "entite": "Q1", "libelle": label,
+                               "propriete": "population", "valeur": 51_000_000})
+    assert answer["ecarts"] == [] and answer["avertissement_entite"]
