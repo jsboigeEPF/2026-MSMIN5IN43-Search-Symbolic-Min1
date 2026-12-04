@@ -1,58 +1,159 @@
-# Nom du projet
+# Vérifier des affirmations chiffrées avec Wikidata
 
-## Groupe
+## Membres
 
-| Membre | Contribution principale |
-|---|---|
-| À compléter | À compléter |
+- `@pierre-ingrachen`
+- `@Martin18l`
 
 ## Sujet
 
-- **Identifiant du catalogue :** à compléter
-- **Problématique :** à compléter
-- **MVP :** à compléter
+- **Identifiant du catalogue :** E1, Data journalism sémantique.
+- **Problématique :** jusqu'où peut-on confirmer ou infirmer une affirmation chiffrée de média avec Wikidata, quand les valeurs sont datées, partielles, absentes ou concurrentes ?
+- **MVP :** neuf affirmations réelles sourcées (A1 à A9) vérifiées par SPARQL, un notebook rejouable sans réseau, une étude de contradiction (Nil et Amazone) et une page web locale pour vérifier une phrase.
 
 ## Architecture
 
-Décrivez les composants, les flux de données, les modèles et services externes. Ajoutez un schéma si utile.
+```
+phrase ──> parse.py (lecture ou refus) ──> recherche d'entité (API wbsearchentities)
+                                             │ choix et correction par l'utilisateur
+claims_*.json ──> queries.py / dates.py ──> client.py (cache, débit) ──> WDQS
+                                             │
+                            verify.py / dates.py (verdict, incertitudes)
+                                             │
+                 data/results.json ──> web/results.js ──> web/index.html
+```
+
+| Élément | Rôle |
+|---|---|
+| `src/factcheck/` | client SPARQL avec cache, requêtes, verdicts, analyse de phrase, serveur local, historique |
+| `web/index.html` | page unique : saisie d'une phrase, affirmations étudiées, étude de cas |
+| `notebooks/factcheck.ipynb` | rejoue l'étude à partir du cache |
+| `evaluation/` | vérificateur indépendant, baseline, jeux de phrases, résultats |
+| `data/` | affirmations, résultats et caches (voir `data/README.md`) |
+
+Les vérifications sont des requêtes **multi-étapes** (recherche d'entité, puis déclarations avec rang, date `P585` et partie `P518`) ; aucune n'est fédérée.
+
+### Verdicts
+
+`confirme`, `nuance`, `infirme`, `inverifiable`, et `non_verifie` quand le service ou le cache manque. Les seuils sont des choix du groupe.
+
+- Valeur : confirmée jusqu'à 0,5 % d'écart (ou tolérance propre à l'affirmation, 3 % si « environ »), infirmée au-delà de 5 %.
+- Rang obsolète ignoré ; rang préféré prioritaire, sauf pour une année citée.
+- Année citée sans valeur correspondante : invérifiable.
+- **Sans année citée** : si la valeur retenue appartient à une série (au moins deux dates) et que son année précède de plus de 3 ans l'année de consultation, elle ne peut pas infirmer : le verdict devient invérifiable et la date est affichée. « Confirmé » et « à nuancer » restent, avec un avertissement. Le délai de 3 ans correspond au décalage de publication des populations légales de l'Insee. Ce choix compte : avec 2 ans, le cas de test T3 (Paris, valeur de 2023) deviendrait invérifiable. La règle ne s'applique qu'aux valeurs simples, pas aux comparaisons, densités et classements.
+- Dates : « inauguré » ou « ouvert » consulte `P1619` ; « construit », « fondé » ou « créé » consulte `P571`, sans repli de l'une sur l'autre.
+
+### Phrases acceptées par la saisie libre
+
+Une seule affirmation positive à la fois : population, visiteurs, effectif, superficie (km², m², hectares), hauteur, altitude, longueur (km, m, cm), ou une année (événement, début, fin, construction, inauguration, naissance, mort). Négations, comparaisons, variations, durées, dates relatives ou avant J.-C., valeurs multiples ou négatives, unités non gérées et grandeurs non reconnues sont **refusées avec une raison**, côté serveur. La carte de résultat indique l'entité, la propriété, la valeur et l'année réellement vérifiées.
 
 ## Installation
 
+Python 3.12, depuis `groupe-e1-factcheck/` :
+
 ```bash
-# Commandes reproductibles à compléter
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-Figez les versions dans un fichier de dépendances ou un lockfile adapté à votre écosystème. Copiez `.env.example` vers `.env`, puis renseignez localement les valeurs. Ne commitez jamais `.env`.
+Aucune clé d'API ni variable d'environnement n'est nécessaire.
 
 ## Utilisation
 
 ```bash
-# Commande de lancement à compléter
+# Interface web, hors ligne (cache seul) puis http://127.0.0.1:8000
+PYTHONPATH=src .venv/bin/python -m factcheck.server
+# Ajouter --online pour autoriser les appels à Wikidata, --port pour changer de port.
+
+# Recalculer les verdicts des affirmations (hors ligne)
+PYTHONPATH=src .venv/bin/python -m factcheck.verify
+
+# Rejouer le notebook (hors ligne)
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/factcheck.ipynb
 ```
+
+En ligne, le client envoie une requête à la fois, espacée d'au moins 5 s, et respecte `Retry-After`. Ne pas lancer deux processus en ligne en même temps.
 
 ## Tests
 
 ```bash
-# Commande de test non interactive à compléter
+.venv/bin/pytest -q
+.venv/bin/python evaluation/independent_check.py
+.venv/bin/python evaluation/measure.py
+PYTHONPATH=src .venv/bin/python -m factcheck.parser_eval   # nécessite l'historique Git
 ```
 
-Indiquez les résultats obtenus et les cas d'échec couverts.
+Aucun test n'appelle le réseau. Au 2026-12-04 : 126 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
 
 ## Résultats et évaluation
 
-Présentez la baseline, le protocole, les métriques, les résultats et leur interprétation. Ne sélectionnez pas uniquement les exemples favorables.
+### Affirmations réelles (données consultées le 2026-12-04)
+
+| Id | Affirmation | Verdict |
+|---|---|---|
+| A1 | Mont Blanc, 4 807,47 m en septembre 2026 | invérifiable |
+| A2 | France, 69,1 millions d'habitants en 2026 | invérifiable |
+| A3 | Louvre, 8,7 millions de visiteurs en 2024 | invérifiable |
+| A4 | Inde, 1,429 milliard d'habitants mi-2023 | invérifiable |
+| A5 | Jakarta, près de 42 millions d'habitants | invérifiable |
+| A6 | L'Amazone devance de peu le Nil | à nuancer |
+| A7 | Burj Khalifa, 828 m | confirmé |
+| A8 | Lyon, 522 228 habitants en 2020 | confirmé |
+| A9 | Le viaduc de Millau dépasse la tour Eiffel de 19 m | infirmé |
+
+Sources et citations : `data/claims_real.json`. La source d'A9 est un site touristique, pas un média. Requêtes et incertitudes de chaque verdict : `data/results.json`, le notebook et la page web. Les cinq verdicts « invérifiable » viennent de l'absence, dans Wikidata, d'une valeur pour l'année visée.
+
+Contradiction étudiée : la longueur de l'Amazone face à celle du Nil, avec l'historique des révisions (`data/contradiction.md`).
+
+### Vérificateur et baseline (`evaluation/results.md`)
+
+- Le vérificateur, qui n'importe pas le pipeline, retrouve 19 verdicts sur 19.
+- Sur 8 cas de test notés : pipeline 8/8, baseline (première valeur de meilleur rang) 6/8.
+- 8 verdicts sur 19 diffèrent entre pipeline et baseline.
+
+La règle « série ancienne » n'a changé aucun de ces 19 verdicts publiés. En saisie libre, elle change des cas comme une affirmation sans année sur la fréquentation du Louvre, dont la valeur retenue date de 2021.
+
+### Analyseur de phrases (`evaluation/parser_results.md`)
+
+Fausse lecture : phrase proposée à la vérification alors qu'un refus ou une autre lecture était attendu.
+
+| Jeu | Avant les règles de refus | Règles figées |
+|---|---|---|
+| Mise au point (34 phrases) | 22/34 | 0/34 |
+| Contrôle (30 phrases) | 14/30 | 5/30 |
+
+Les phrases et les attentes ont été **rédigées par un agent (Claude Code), qui a aussi écrit les règles**. Le 0/34 n'est pas une preuve de qualité : ce jeu a guidé les règles. Le 5/30 est la mesure la plus informative, sans être indépendante. Ces cinq trous ont ensuite été corrigés ; d'autres existent certainement.
 
 ## Limites et plan B
 
-Documentez les limites connues, le coût, les dépendances externes et le mode de démonstration de secours.
+**Plan B sans réseau.** La page affiche les affirmations étudiées même ouverte directement (`web/index.html`). Le serveur hors ligne sait rejouer en saisie libre les phrases listées dans `data/README.md`, grâce à `data/demo_cache/`. Une autre phrase échoue avec un message explicite, sauf si elle est déjà dans le cache local.
 
-## Répartition du travail
+**Limites.**
 
-Expliquez la contribution de chaque membre et le mode de collaboration.
+- La saisie libre repose sur des règles : elle peut accepter à tort une tournure non prévue ou refuser une phrase correcte. Relire la ligne « Vérifié » de la carte. Les réserves comme « hors antennes » ne sont pas comprises.
+- L'entité est choisie par l'utilisateur ; une recherche peut proposer des homonymes.
+- Seule la date `P585` est lue pour les quantités ; une valeur datée par une période est manquée.
+- La date de référence de la règle d'ancienneté est celle de la réponse en cache, pas celle du jour.
+- A1 à A9 n'ont pas de verdict de référence annoté à l'aveugle.
+- Les huit cas de test notés et le vérificateur ont le même auteur que le pipeline.
+- Les citations ont été relevées par un outil de lecture automatique : à contrôler sur les pages d'origine. Le recoupement Insee d'A8 reste à confirmer sur la page.
+- Les valeurs de Wikidata peuvent avoir changé depuis la consultation.
+- Le serveur est prévu pour un usage local uniquement.
 
-## Licence et références
+**Dépendances externes et coût :** Wikidata Query Service et API de wikidata.org, gratuits, soumis à des limites de débit.
 
-Listez les licences du code, des modèles et des données, puis les ressources utilisées.
+## Licences et références
+
+- Code : MIT (licence du dépôt).
+- Données Wikidata : [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Citations de médias : courts extraits avec lien et date, propriété de leurs éditeurs.
+- Dépendances : versions figées dans `requirements.txt`, chacune sous sa propre licence.
+
+Références :
+
+- [Wikidata Query Service](https://query.wikidata.org)
+- Erxleben et al., *Introducing Wikidata to the Linked Data Web*, ISWC 2014.
+- Notebooks CoursIA, série SemanticWeb : `SW-04-SPARQL-Python.ipynb` et `SW-05-LinkedData-Python.ipynb`.
 
 ## Usage d'un agent de code
 
