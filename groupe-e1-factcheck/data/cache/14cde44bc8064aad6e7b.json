@@ -1,0 +1,314 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT ?item ?label ?statement ?rank ?value WHERE {\n  { ?item wdt:P31 wd:Q4022 . } UNION { VALUES ?item { wd:Q3392 wd:Q3783 } }\n  ?item p:P2043 ?statement .\n  ?statement wikibase:rank ?rank ; psn:P2043 [ wikibase:quantityAmount ?value ] .\n  FILTER(?value > 5000000 && ?rank != wikibase:DeprecatedRank)\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
+ "fetched_at": "2026-12-04T09:04:25+00:00",
+ "rows": [
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-e685ad8e-4fd9-0e6d-d0a5-86d319f710f1"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6992150"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-e685ad8e-4fd9-0e6d-d0a5-86d319f710f1"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6992150"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-9e18d71c-49f5-76f2-d810-819e3dd616c8"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6800000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-9e18d71c-49f5-76f2-d810-819e3dd616c8"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6800000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3392"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Nil"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3392-2a0f0e27-4d98-2522-d7eb-5c3f64797e26"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6650000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3392"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Nil"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3392-2a0f0e27-4d98-2522-d7eb-5c3f64797e26"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6650000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6436000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6436000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-868009a4-4217-7aa5-da1b-3b57856372dd"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6400000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3783"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Amazone"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q3783-868009a4-4217-7aa5-da1b-3b57856372dd"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6400000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5413"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Yangzi Jiang"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q5413-042ef160-4b61-5e10-a9cb-bed5ab697d7b"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6300000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q855309"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q855309-266665ca-45bc-c3bc-a5a7-16e1a7d81243"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "5806000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7355"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "fleuve Jaune"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q7355-23E75445-79C3-4B18-81E1-D070A9B7A2FA"
+   },
+   "value": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "5464000"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   }
+  }
+ ]
+}

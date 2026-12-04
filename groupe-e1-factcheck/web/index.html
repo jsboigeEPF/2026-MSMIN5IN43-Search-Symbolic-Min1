@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérification d'affirmations avec Wikidata</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8884; --muted: #777; }
+    body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    nav button { font: inherit; margin: 0 .4rem .4rem 0; padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 1rem; background: none; color: inherit; cursor: pointer; }
+    nav button[aria-pressed="true"] { border-color: currentColor; font-weight: 600; }
+    article { border: 1px solid var(--line); border-left: .4rem solid var(--tone); border-radius: .5rem; padding: .8rem 1rem; margin: .8rem 0; }
+    article p { margin: .3rem 0; }
+    .badge { color: var(--tone); font-weight: 600; font-size: .9rem; }
+    blockquote { margin: .4rem 0; padding-left: .8rem; border-left: 2px solid var(--line); }
+    a { color: inherit; }
+    pre { overflow-x: auto; border: 1px solid var(--line); padding: .6rem; }
+    .confirme { --tone: #1a7f37; }
+    .infirme { --tone: #cf222e; }
+    .nuance { --tone: #bf8700; }
+    .inverifiable { --tone: #8250df; }
+    .non_verifie { --tone: #8b949e; }
+  </style>
+</head>
+<body>
+  <h1>Vérification d'affirmations avec Wikidata</h1>
+  <p class="muted">Projet E1 — Data journalism sémantique. Les entrées « cas de test » sont rédigées pour éprouver le pipeline : ce ne sont pas des citations de médias.</p>
+  <p id="summary"></p>
+  <nav id="filters"></nav>
+  <main id="claims"></main>
+  <script src="results.js"></script>
+  <script>
+    const LABELS = { confirme: "Confirmé", infirme: "Infirmé", nuance: "À nuancer",
+                     inverifiable: "Invérifiable", non_verifie: "Pas encore vérifié" };
+    const rows = window.RESULTS || [];
+    // textContent uniquement : les données externes ne sont jamais interprétées en HTML.
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function card(row) {
+      const verdict = LABELS[row.verdict] ? row.verdict : "non_verifie";
+      const node = el("article", "", verdict);
+      node.append(el("span", `${row.id} · ${LABELS[verdict]}`, "badge"), el("p", row.texte));
+      if (row.origine === "test") {
+        node.append(el("p", `Cas de test (sans source) · ${row.teste}`, "muted"));
+      } else {
+        if (row.citation) node.append(el("blockquote", `« ${row.citation} »`));
+        const source = el("p", "Source : ", "muted");
+        // Seules les adresses http(s) deviennent des liens.
+        if (/^https?:\/\//.test(row.url || "")) {
+          const link = el("a", row.source || row.url);
+          link.href = row.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          source.append(link);
+        } else source.append(row.source || "non renseignée");
+        if (row.date_source) source.append(` · ${row.date_source}`);
+        if (row.statut) source.append(` · ${row.statut}`);
+        node.append(source);
+      }
+      if (row.valeur !== null) node.append(el("p", `Valeur trouvée : ${row.valeur}`));
+      for (const note of row.incertitudes) node.append(el("p", `Incertitude : ${note}`, "muted"));
+      if (row.recoupement && /^https?:\/\//.test(row.recoupement.url)) {
+        const check = el("p", `Source officielle — ${row.recoupement.texte} `);
+        const link = el("a", "Voir");
+        link.href = row.recoupement.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        check.append(link);
+        node.append(check);
+      }
+      if (row.consulte_le) node.append(el("p", `Données consultées le ${row.consulte_le}`, "muted"));
+      if (row.requete) {
+        const details = el("details");
+        details.append(el("summary", "Requête SPARQL"), el("pre", row.requete));
+        node.append(details);
+      }
+      return node;
+    }
+    function show(filter) {
+      const list = rows.filter(r => !filter || r.verdict === filter);
+      document.getElementById("claims").replaceChildren(...list.map(card));
+      for (const b of document.querySelectorAll("#filters button"))
+        b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+    }
+    const done = rows.filter(r => r.verdict !== "non_verifie").length;
+    document.getElementById("summary").textContent = rows.length
+      ? `${done} affirmation(s) vérifiée(s) sur ${rows.length}.`
+      : "Aucune donnée : générez results.js.";
+    for (const filter of ["", ...new Set(rows.map(r => r.verdict))]) {
+      const button = el("button", filter ? LABELS[filter] || filter : "Toutes");
+      button.dataset.filter = filter;
+      button.onclick = () => show(filter);
+      document.getElementById("filters").append(button);
+    }
+    show("");
+  </script>
+</body>
+</html>
