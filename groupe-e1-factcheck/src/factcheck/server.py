@@ -73,13 +73,18 @@ def verify(client, body):
     refusal = parse(_sentence(body))["refus"]
     if refusal:
         raise BadRequest(refusal)
+    # Ce qui est réellement vérifié, pour l'afficher à côté de la phrase saisie.
+    checked = {"entite": entity, "libelle": label, "nom_propriete": key, "valeur": value,
+               "annee": year, "approximatif": bool(body.get("approximatif")) and key not in KINDS,
+               "pid": list(KINDS[key][0]) if key in KINDS else [PROPERTIES[key][0]],
+               "unite": "(année)" if key in KINDS else PROPERTIES[key][2]}
     if key in KINDS:
         if value != int(value):
             raise BadRequest("Une année est un nombre entier.")
         query = date_query(entity, key)
         answer = client.query(query)
         return {**judge_date(key, label, int(value), answer["rows"]), "requete": query,
-                "consulte_le": answer["fetched_at"][:10]}
+                "consulte_le": answer["fetched_at"][:10], "verifie": {**checked, "annee": None}}
     prop, unit, symbol, factor, _ = PROPERTIES[key]
     spec = {"entite": entity, "propriete": prop, "libelle": label, "unite": unit,
             "valeur": value * factor, "symbole": "m²" if unit == "Q25343" else
@@ -92,7 +97,8 @@ def verify(client, body):
         outcome = judge_value(spec, answer["rows"])
     except LookupError as exc:
         outcome = {"verdict": "inverifiable", "valeur": None, "incertitudes": [str(exc)]}
-    return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10]}
+    return {**outcome, "requete": query, "consulte_le": answer["fetched_at"][:10],
+            "verifie": checked}
 
 
 class Handler(BaseHTTPRequestHandler):

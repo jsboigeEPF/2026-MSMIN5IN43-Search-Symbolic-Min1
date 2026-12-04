@@ -117,3 +117,15 @@ def test_refusal_is_applied_by_the_server():
     for change in ({}, {"phrase": ""}):
         with pytest.raises(BadRequest):
             verify(None, {**body, **change})
+
+
+def test_answer_states_what_was_checked():
+    class Empty:
+        def query(self, query):
+            return {"rows": [], "fetched_at": "2026-12-04", "from_cache": True}
+
+    body = {"phrase": "La tour Eiffel mesure 330 m.", "entite": "Q243", "libelle": "tour Eiffel",
+            "propriete": "hauteur", "valeur": 330, "annee": None}
+    checked = verify(Empty(), body)["verifie"]
+    assert (checked["entite"], checked["pid"], checked["valeur"], checked["unite"], checked["annee"]) == (
+        "Q243", ["P2048"], 330, "m", None)

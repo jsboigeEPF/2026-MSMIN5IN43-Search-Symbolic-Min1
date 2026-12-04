@@ -80,6 +80,16 @@
       if (className) node.className = className;
       return node;
     }
+    function checked(v) {
+      const line = el("p", `Vérifié : ${v.libelle} (`);
+      const link = el("a", v.entite);
+      link.href = `https://www.wikidata.org/wiki/${encodeURIComponent(v.entite)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      line.append(link, `) · ${v.nom_propriete} (${v.pid.join(", ")}) · valeur annoncée : ${v.valeur} ${v.unite}`
+        + ` · année : ${v.annee ?? "non précisée"}${v.approximatif ? " · approximatif (3 %)" : ""}`);
+      return line;
+    }
     function card(row) {
       const verdict = LABELS[row.verdict] ? row.verdict : "non_verifie";
       const node = el("article", "", verdict);
@@ -103,6 +113,7 @@
         if (row.statut) source.append(` · ${row.statut}`);
         node.append(source);
       }
+      if (row.verifie) node.append(checked(row.verifie));
       if (row.valeur !== null) node.append(el("p", `Valeur trouvée : ${row.valeur}`));
       for (const note of row.incertitudes) node.append(el("p", `Incertitude : ${note}`, "muted"));
       if (row.recoupement && /^https?:\/\//.test(row.recoupement.url)) {
