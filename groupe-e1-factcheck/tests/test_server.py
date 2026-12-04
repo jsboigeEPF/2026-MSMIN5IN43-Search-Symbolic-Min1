@@ -272,3 +272,17 @@ def test_past_or_future_without_year_is_refused(sentence):
 
 def test_past_with_year_is_still_read():
     assert parse("En 2020, Lyon comptait 522 228 habitants.")["annee"] == 2020
+
+
+@pytest.mark.parametrize("sentence", [
+    "Peut-être Lyon compte 500 000 habitants.",
+    "Le Figaro Dément Que Lyon compte 500 000 habitants.",
+    "La Femme de Paris compte 5 habitants.",
+    "Les Jeunes comptent 5 000 habitants.",
+    "Paris Hors Banlieue compte 2 millions d'habitants.",
+    "Le Nord de la France compte 6 millions d'habitants.",
+    "L'Everest mesure 8 849 m.",
+    "Le Kilimandjaro mesure 5 895 m.",
+])
+def test_qualifiers_and_ambiguous_heights_are_refused(sentence):
+    assert parse(sentence)["refus"]

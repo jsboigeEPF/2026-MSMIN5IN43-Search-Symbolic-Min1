@@ -3,7 +3,7 @@
 Principe : refuser plutôt que deviner. Une phrase n'est lue que si elle correspond en
 entier à un gabarit (sujet, verbe, valeur, unité, date facultative) ; tout mot restant
 provoque un refus. Ce n'est pas une garantie : le sujet reste un texte libre, filtré par
-une liste de mots admis. La lecture est une proposition que l'utilisateur confirme.
+des listes de mots admis et refusés. La lecture est une proposition que l'utilisateur confirme.
 """
 
 import re
@@ -101,8 +101,9 @@ def _templates():
     """(grandeur ou None si l'unité décide, expression sans date)."""
     people = _people("habitants")
     yield "population", rf"{_S} (?:compte(?: aujourd'hui)?|comptait|comptera|a) {_N}{people}"
-    # Pluriel réservé à « Les <Nom> » : « Les étudiants de Lyon » ne doit pas passer.
-    yield "population", (rf"(?P<subject>les [^ ]+) (?:comptent(?: aujourd'hui)?|comptaient) "
+    # Pluriel réservé à quelques pays : « Les Jeunes comptent » ne doit pas passer.
+    yield "population", (rf"(?P<subject>les (?:États-Unis|Pays-Bas|Philippines|Maldives|Seychelles|"
+                         rf"Comores|Bahamas)) (?:comptent(?: aujourd'hui)?|comptaient) "
                          rf"{_N}{people}")
     yield "population", rf"{_S} a une population de {_N}{people}"
     yield "population", rf"la population {_OF}{_S} (?:est|était) de {_N}(?:{people})?"
@@ -138,7 +139,7 @@ _LINKS = {"de", "du", "des", "d", "la", "le", "les", "l", "sur", "sous"}
 _NOUNS = set("tour mont pic volcan colline aiguille col musée château pont viaduc tunnel barrage "
              "canal ville commune région département pays fleuve rivière lac mer île cathédrale "
              "basilique église palais arc triomphe révolution guerre bataille mondiale française "
-             "première seconde statue mur université".split())
+             "première seconde statue mur université gare parc place abbaye phare opéra".split())
 # « La chute du mur » est un événement ; hors des dates, « chute » reste refusé.
 _EVENT_NOUNS = {"chute"}
 # Refusés même avec une majuscule (début de phrase).
@@ -146,7 +147,18 @@ _BANNED = set("il elle on ce cet cette ces certains certaines aucun aucune nul n
               "seuls seules selon environ presque quasiment près plus moins pas non ni jamais faux "
               "vrai si quand depuis avant après hier demain aujourd désormais bientôt chaque tous "
               "toutes mais ou et or impossible intox rumeur même surtout enfin ainsi donc car notamment "
-              "uniquement déjà encore toujours voici voilà info mythe légende".split())
+              "uniquement déjà encore toujours voici voilà info mythe légende "
+              # modalités et discours rapporté
+              "peut-être sans probablement sûrement certainement vraiment officiellement "
+              "apparemment visiblement soi-disant prétendu prétendue dément démentent affirme "
+              "affirment prétend croit pense estime dit nie que qui qu "
+              # périmètres et catégories de personnes
+              "hors banlieue agglomération périphérie quartier centre nord sud est ouest intra "
+              "intra-muros métropolitain métropolitaine femme femmes homme hommes jeune jeunes "
+              "enfant enfants habitant habitants étudiant étudiants retraités touristes".split())
+# « mesure N m » sans précision : hauteur seulement pour une construction reconnue.
+_BUILT = re.compile(r"\b(?:tour|burj|statue|arc|cathédrale|église|basilique|château|phare|"
+                    r"obélisque|gratte-ciel)\b", re.I)
 _MOUNTAIN = re.compile(r"^(?:mont|pic|volcan|aiguille|colline|col)\b", re.I)
 _LINEAR = re.compile(r"\b(?:mur|pont|viaduc|tunnel|barrage|canal|muraille|autoroute|route|rue|"
                      r"avenue|piste|plage)\b", re.I)
@@ -173,10 +185,14 @@ def _subject(raw, nouns=_NOUNS):
             return None
     if words[0].lower().endswith("ment"):
         return None
-    # « Étudiants de Lyon » : sans article, un premier mot suivi de « de » qualifie le nom.
-    if len(words) > 1 and words[1].lower() in ("de", "du", "des", "d") and words[0].lower() not in (
-            _LINKS | nouns):
-        return None
+    # « Étudiants de Lyon », « La Femme de Paris » : ce qui précède « de » doit être un nom
+    # commun reconnu, sinon il qualifie le nom qui suit.
+    start = 1 if words[0].lower() in ("le", "la", "les", "l") else 0
+    for index in range(start, len(words)):
+        if words[index].lower() in ("de", "du", "des", "d"):
+            if any(w.lower() not in (nouns | _LINKS) for w in words[start:index]):
+                return None
+            break
     name = re.sub(r"^(?:(?:le|la|les) |l')", "", raw, flags=re.I)
     # Un nom commun seul (« la ville ») ne désigne aucune entité.
     if name.lower() in nouns or name.lower() in _LINKS:
@@ -212,7 +228,11 @@ def _decide(match, subject):
         return "longueur"
     if _LINEAR.search(subject):
         raise _Refusal("Précisez « de haut » ou « de long » : les deux sont possibles.")
-    return "altitude" if _MOUNTAIN.search(subject) else "hauteur"
+    if _MOUNTAIN.search(subject):
+        return "altitude"
+    if _BUILT.search(subject):
+        return "hauteur"
+    raise _Refusal("Précisez « de haut » ou « d'altitude » : la grandeur ne peut pas être devinée.")
 
 
 def _quantity(text):
