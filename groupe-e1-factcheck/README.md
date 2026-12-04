@@ -85,7 +85,7 @@ En ligne, le client envoie une requête à la fois, espacée d'au moins 5 s, et 
 PYTHONPATH=src .venv/bin/python -m factcheck.parser_eval   # nécessite l'historique Git
 ```
 
-Aucun test n'appelle le réseau. Au 2026-12-04 : 149 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
+Aucun test n'appelle le réseau. Au 2026-12-04 : 174 tests réussis. Modes d'échec couverts : donnée absente, valeur aberrante, valeurs concurrentes, mauvaise unité, délai ou panne du service, limitation de débit, cache illisible, entrées malformées, corps de requête incomplet.
 
 ## Résultats et évaluation
 
