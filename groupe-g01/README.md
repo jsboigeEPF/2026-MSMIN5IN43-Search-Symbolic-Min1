@@ -15,7 +15,7 @@
 - **Identifiant du catalogue :** D3
 - **Axe :** D — Logique SAT/SMT
 - **Difficulté :** 3/5
-- **Technologies principales :** Python, Z3 Strings, expressions régulières (`re`), pytest.
+- **Technologies principales :** Python, Z3 Strings, expressions régulières (`re`), pytest et Matplotlib.
 
 ## 1. Problématique
 
@@ -67,9 +67,9 @@ Le projet vise à :
 
 ## 3. MVP (Minimum Viable Product)
 
-La première version fonctionnelle du projet devra permettre de :
+La première version fonctionnelle du projet permet de :
 
-1. Définir au moins quatre formats de chaînes à valider.
+1. Définir quatre formats de chaînes à valider.
 2. Décrire leurs contraintes à l'aide de Z3.
 3. Générer automatiquement des exemples valides et invalides.
 4. Exécuter les validateurs Python sur les exemples générés.
@@ -77,24 +77,24 @@ La première version fonctionnelle du projet devra permettre de :
 6. Identifier et compter les divergences.
 7. Afficher un résumé des tests et des résultats expérimentaux.
 
-Les formats étudiés seront définis par le groupe. Les exemples envisagés sont :
+Les formats étudiés sont :
 
 - Adresses e-mail.
 - Identifiants.
 - Plaques d'immatriculation françaises.
 - Numéros de sécurité sociale synthétiques, uniquement pour l'étude de leur format.
 
-Aucune donnée personnelle réelle ne sera utilisée.
+Aucune donnée personnelle réelle n'est utilisée.
 
 ## 4. Architecture
 
-Le projet sera organisé autour de quatre composants principaux.
+Le projet est organisé autour de quatre composants principaux.
 
 ### 4.1. Spécifications SMT
 
-Chaque format sera décrit à l'aide de contraintes sur les chaînes de caractères dans Z3.
+Chaque format est décrit à l'aide de contraintes sur les chaînes de caractères dans Z3.
 
-Les contraintes pourront notamment porter sur :
+Les contraintes portent notamment sur :
 
 - La longueur minimale et maximale.
 - Les caractères autorisés.
@@ -104,24 +104,24 @@ Les contraintes pourront notamment porter sur :
 
 ### 4.2. Génération automatique
 
-À partir des spécifications, Z3 sera utilisé pour rechercher des chaînes satisfaisant ou violant certaines contraintes.
+À partir des spécifications, Z3 est utilisé pour rechercher des chaînes satisfaisant ou violant certaines contraintes.
 
-La génération des exemples invalides pourra notamment s'appuyer sur une mutation ciblée des chaînes valides :
+La génération des exemples invalides s'appuie notamment sur une mutation ciblée des chaînes valides :
 
 - Modification de la longueur.
 - Introduction de caractères interdits.
 - Suppression d'un caractère obligatoire.
 - Modification de la structure attendue.
 
-Chaque exemple généré sera associé à son format et à son résultat attendu.
+Chaque exemple généré est associé à son format et à son résultat attendu.
 
 ### 4.3. Validateurs Python et tests différentiels
 
-Des validateurs indépendants seront implémentés en Python, principalement à l'aide du module `re`.
+Des validateurs indépendants sont implémentés en Python, principalement à l'aide du module `re`.
 
-Un harness de test automatisé exécutera ces validateurs sur les données générées.
+Un harness de test automatisé exécute ces validateurs sur les données générées.
 
-Les résultats seront comparés aux attentes définies par les spécifications SMT afin d'identifier :
+Les résultats sont comparés aux attentes définies par les spécifications SMT afin d'identifier :
 
 - Les faux positifs.
 - Les faux négatifs.
@@ -130,49 +130,49 @@ Les résultats seront comparés aux attentes définies par les spécifications S
 
 ### 4.4. Analyse des résultats
 
-Les résultats seront regroupés afin de mesurer le comportement des validateurs.
+Les résultats sont regroupés afin de mesurer le comportement des validateurs.
 
-L'analyse portera notamment sur :
+L'analyse porte notamment sur :
 
 - Le nombre total de chaînes générées.
 - Le nombre de cas valides et invalides.
 - Le nombre de faux positifs et de faux négatifs.
 - Le taux de divergence.
-- Les temps de génération, de résolution et de validation.
+- Les temps de génération, de résolution et d'évaluation.
 - Les limites et difficultés rencontrées lors de l'utilisation de Z3 Strings.
 
 ### 4.5. Architecture globale
 
-Le processus général du projet suivra le flux suivant :
+Le processus général du projet suit le flux suivant :
 
 ```text
         Spécifications SMT (Z3)
                   |
                   v
-       Génération automatique
-          de chaînes de test
+        Génération automatique
+           de chaînes de test
                   |
-          +-------+-------+
-          |               |
-          v               v
-    Résultat attendu   Chaînes générées
-       par SMT               |
+           +------+------+
+           |             |
+           v             v
+     Résultat attendu   Chaînes générées
+        par SMT              |
                              v
-                   Validateurs Python
+                    Validateurs Python
                              |
                              v
-                    Tests différentiels
+                     Tests différentiels
                              |
                              v
-                    Analyse des résultats
+                     Analyse des résultats
                              |
                              v
-                  Rapports et visualisations
+                   Rapports et visualisations
 ```
 
 ### 4.6. Format des données échangées
 
-Afin de faciliter l'intégration des différents composants, les données de test utiliseront un format commun, par exemple JSON ou JSONL.
+Afin de faciliter l'intégration des différents composants, les données de test utilisent un format commun JSON.
 
 Exemple :
 
@@ -196,7 +196,7 @@ Exemple de chaîne invalide :
 }
 ```
 
-Chaque composant devra respecter cette structure commune afin de permettre une communication cohérente entre le générateur, les validateurs et le module d'analyse.
+Chaque composant respecte cette structure commune afin de permettre une communication cohérente entre le générateur, les validateurs et le module d'analyse.
 
 ## 5. Installation
 
@@ -234,84 +234,118 @@ source .venv/bin/activate
 ### 5.4. Installer les dépendances
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Les principales dépendances prévues sont :
+Les principales dépendances utilisées sont :
 
 - `z3-solver` : résolution des contraintes SMT sur les chaînes.
 - `pytest` : exécution des tests automatisés.
-- `pandas` : traitement et analyse des résultats.
-- `matplotlib` : visualisation des résultats.
+- `matplotlib` : visualisation des résultats expérimentaux.
 
-Le fichier `requirements.txt` sera maintenu à jour avec les dépendances effectivement utilisées.
+Le fichier `requirements.txt` contient les versions des dépendances du projet.
 
 ## 6. Utilisation
 
-Le point d'entrée principal prévu pour lancer le projet est :
+### 6.1. Exécution complète du pipeline
+
+Le point d'entrée principal est :
 
 ```bash
 python src/main.py
 ```
 
-Il permettra d'exécuter l'ensemble du processus :
+Cette commande exécute automatiquement l'ensemble du processus :
 
-1. Chargement des spécifications SMT.
-2. Génération des chaînes de caractères.
+1. Génération des chaînes de test avec Z3.
+2. Exportation des données au format JSON.
 3. Exécution des validateurs Python.
-4. Comparaison des résultats.
-5. Analyse des divergences.
-6. Génération du rapport expérimental.
+4. Comparaison des résultats SMT et Python.
+5. Calcul des métriques expérimentales.
+6. Mesure des temps d'exécution.
+7. Génération des rapports CSV et JSON.
+8. Création des graphiques expérimentaux.
 
-Les instructions définitives d'exécution seront mises à jour au fur et à mesure de l'implémentation.
+### 6.2. Modifier le nombre de cas générés
 
-### Génération SMT et tests différentiels disponibles
+Par défaut, le programme génère 10 cas valides par format.
 
-Les spécifications SMT couvrent l'identifiant ASCII (6 à 10 caractères, première lettre),
-le sous-ensemble e-mail ASCII du validateur, la plaque `AA-000-AA` et une chaîne
-synthétique de 15 chiffres. Le format e-mail n'implémente pas toute la RFC 5322 ;
-le numéro synthétique ne comporte pas de vérification de clé et ne représente pas
-un numéro personnel réel.
+Pour augmenter ce nombre à 50 :
 
-Générer le jeu JSON des quatre formats (10 cas valides SMT par format et des
-mutations invalides ciblées) :
+```bash
+python src/main.py --count-per-format 50
+```
+
+Le nombre de cas invalides dépend également des mutations ciblées appliquées pendant la génération.
+
+### 6.3. Exécuter sans graphiques
+
+Pour désactiver la génération des graphiques :
+
+```bash
+python src/main.py --no-plots
+```
+
+### 6.4. Génération des données uniquement
+
+Pour générer directement le jeu de données des quatre formats :
 
 ```bash
 python -m src.generators.export_all_formats
 ```
 
-Le fichier est écrit dans `results/all_formats_dataset.json`. Pour comparer ce
-jeu avec les validateurs Python depuis un script :
+Le fichier est écrit dans :
+
+```text
+results/all_formats_dataset.json
+```
+
+### 6.5. Exécuter les tests différentiels séparément
 
 ```python
 from pathlib import Path
 from src.differential_test import run_differential_tests
 
-report = run_differential_tests(Path("results/all_formats_dataset.json"))
+report = run_differential_tests(
+    Path("results/all_formats_dataset.json")
+)
+
 print(report["summary"])
 ```
 
-Les cas `unknown`, mal formés et les formats sans validateur sont exclus du taux
-de divergence et comptés séparément. Les tests unitaires s'exécutent avec
-`python -m pytest`.
+Les cas `unknown`, mal formés et les formats sans validateur sont comptabilisés séparément et exclus du taux de divergence.
+
+### 6.6. Fichiers générés
+
+Le pipeline produit automatiquement les fichiers suivants dans le dossier `results/` :
+
+| Fichier | Description |
+|---|---|
+| `all_formats_dataset.json` | Jeu de données généré par Z3. |
+| `experiment_report.json` | Rapport global des métriques et des performances. |
+| `test_results.csv` | Résultats détaillés des tests différentiels. |
+| `divergences.csv` | Cas présentant une divergence. |
+| `outcomes_by_format.png` | Comparaison des résultats par format. |
+| `divergence_rate_by_format.png` | Comparaison des taux de divergence par format. |
 
 ## 7. Tests
 
-Les tests automatisés seront développés avec `pytest`.
-
-Pour installer l'outil :
-
-```bash
-pip install pytest
-```
+Les tests automatisés sont développés avec `pytest`.
 
 Pour exécuter l'ensemble des tests :
 
 ```bash
-pytest
+python -m pytest
 ```
 
-Les tests couvriront notamment :
+Pour afficher les détails de chaque test :
+
+```bash
+python -m pytest -v
+```
+
+Les tests couvrent notamment :
 
 - La cohérence des spécifications SMT.
 - La génération de chaînes valides et invalides.
@@ -319,35 +353,105 @@ Les tests couvriront notamment :
 - La comparaison entre les résultats attendus et obtenus.
 - Les cas limites et les divergences potentielles.
 - L'intégration des différents composants.
+- Le calcul des métriques expérimentales.
+- La génération des rapports.
 
-Chaque module devra disposer de tests adaptés à ses responsabilités.
+Chaque module dispose de tests adaptés à ses responsabilités.
 
 ## 8. Résultats et évaluation
 
-Les expériences permettront d'évaluer la capacité de Z3 à générer des exemples utiles pour tester des validateurs de chaînes de caractères.
+### 8.1. Résultats des tests différentiels
 
-Les résultats seront analysés selon les critères suivants :
+Une première expérience a été réalisée sur un jeu de données de 49 cas répartis entre quatre formats : e-mail, identifiant, plaque d'immatriculation et numéro de sécurité sociale synthétique.
 
-| Critère | Description |
-|---|---|
-| Couverture | Nombre et diversité des cas de test générés. |
-| Validité | Conformité des exemples aux spécifications SMT. |
-| Détection | Nombre de faux positifs et de faux négatifs identifiés. |
-| Taux de divergence | Proportion de résultats différents entre SMT et Python. |
-| Performance | Temps de génération, de résolution et de validation. |
-| Robustesse | Comportement sur les cas limites et les entrées inhabituelles. |
+Les résultats globaux obtenus sont les suivants :
 
-Le taux de divergence sera notamment calculé selon la formule :
+| Métrique | Résultat |
+|---|---:|
+| Nombre total de cas | 49 |
+| Cas comparables | 49 |
+| True Positive | 40 |
+| True Negative | 9 |
+| False Positive | 0 |
+| False Negative | 0 |
+| Unknown | 0 |
+| Unknown Format | 0 |
+| Malformed | 0 |
+| Nombre de divergences | 0 |
+| Taux de divergence | 0 % |
 
-\[
-Taux\ de\ divergence =
-\frac{Nombre\ de\ divergences}{Nombre\ de\ tests\ comparables}
-\times 100
-\]
+Aucune divergence n'a été détectée entre les résultats attendus par les spécifications SMT et les résultats obtenus par les validateurs Python sur ce jeu de données.
 
-Les résultats `unknown` de Z3 seront comptabilisés séparément et ne seront pas considérés comme des entrées valides ou invalides.
+### 8.2. Comparaison par format
 
-Les résultats expérimentaux, les exemples intéressants et les éventuelles erreurs détectées seront présentés dans un rapport et/ou un notebook explicatif.
+Les quatre formats présentent un taux de divergence de 0 % dans cette expérience.
+
+Cela signifie que, pour les exemples testés, les validateurs Python ont donné les mêmes décisions que les spécifications SMT.
+
+Le graphique `divergence_rate_by_format.png` présente les taux de divergence des quatre formats.
+
+Le graphique `outcomes_by_format.png` permet de comparer les nombres de vrais positifs, vrais négatifs, faux positifs et faux négatifs.
+
+Les résultats détaillés sont disponibles dans le fichier `results/test_results.csv`.
+
+### 8.3. Analyse des performances
+
+Lors d'une exécution de référence, les temps mesurés étaient les suivants :
+
+| Étape | Temps |
+|---|---:|
+| Génération et exportation | 0.221371 s |
+| Évaluation différentielle | 0.000557 s |
+| Vérifications `Solver.check()` | 0.191521 s |
+| Temps total | 0.221928 s |
+
+Les appels au solveur Z3 représentent une partie importante du temps de génération.
+
+Le temps d'évaluation différentielle est très faible par rapport au temps de génération.
+
+Le temps de résolution Z3 est inclus dans le temps de génération et ne doit donc pas être additionné une deuxième fois au temps total.
+
+Ces mesures correspondent à une exécution particulière et peuvent varier selon la machine et le nombre de cas générés.
+
+### 8.4. Interprétation des résultats
+
+Les résultats montrent que les spécifications SMT et les validateurs Python sont cohérents sur le jeu de données testé.
+
+L'absence de faux positifs et de faux négatifs indique qu'aucune erreur de validation n'a été détectée pendant cette expérience.
+
+Cependant, un taux de divergence de 0 % ne garantit pas que les validateurs sont exempts de bugs.
+
+La qualité des résultats dépend notamment de la précision des spécifications SMT, de la diversité des exemples générés et de la couverture des cas limites.
+
+### 8.5. Limites expérimentales
+
+Ces résultats doivent être interprétés avec prudence :
+
+- Le jeu de données initial contient seulement 49 cas.
+- Les exemples invalides sont principalement obtenus par mutations ciblées.
+- Les quatre formats représentent des sous-ensembles simplifiés des formats réels.
+- Le format e-mail ne couvre pas toutes les règles de la RFC 5322.
+- Le numéro de sécurité sociale est synthétique et ne comporte pas de vérification de clé.
+- Un taux de divergence nul ne garantit pas l'absence de bugs dans les validateurs.
+- Les résultats dépendent de la qualité des spécifications SMT.
+
+Des expériences supplémentaires avec davantage de cas permettraient d'améliorer la diversité des tests et la confiance dans les résultats.
+
+### 8.6. Reproductibilité
+
+Les expériences peuvent être reproduites en exécutant :
+
+```bash
+python src/main.py
+```
+
+Pour augmenter le nombre de cas valides générés par format :
+
+```bash
+python src/main.py --count-per-format 50
+```
+
+Les rapports et les graphiques sont automatiquement mis à jour dans le dossier `results/`.
 
 ## 9. Limites et plan B
 
@@ -361,7 +465,7 @@ L'utilisation de Z3 Strings présente plusieurs difficultés :
 - Les contraintes SMT doivent représenter correctement les formats étudiés pour que les résultats soient pertinents.
 - Les différences de sémantique entre les expressions régulières de Z3 et Python peuvent produire des divergences qui ne correspondent pas nécessairement à des bugs des validateurs.
 
-Il sera donc nécessaire de définir un sous-ensemble commun d'expressions régulières et de distinguer les limites du solveur des erreurs présentes dans les validateurs testés.
+Il est donc nécessaire de définir un sous-ensemble commun d'expressions régulières et de distinguer les limites du solveur des erreurs présentes dans les validateurs testés.
 
 ### 9.2. Plan B
 
@@ -408,20 +512,30 @@ Le projet est réparti entre trois membres, chacun étant responsable d'un compo
 - Intégrer les spécifications SMT, le générateur et les validateurs.
 - Développer le point d'entrée principal et le processus global d'exécution.
 - Définir et calculer les métriques expérimentales.
-- Mesurer les temps de génération, de résolution et de validation.
-- Produire des rapports et des visualisations des résultats.
+- Mesurer les temps de génération, de résolution et d'évaluation.
+- Produire des rapports JSON et CSV ainsi que des visualisations.
 - Étudier les limites pratiques de Z3 Strings, notamment les résultats `unknown`, la complexité et les temps de résolution.
+- Analyser les résultats des différentes expériences.
 - Rédiger la synthèse des résultats expérimentaux.
 
-**Livrables :** application intégrée, point d'entrée principal, rapports expérimentaux, visualisations et synthèse des résultats.
+**Livrables réalisés :**
+
+- `src/main.py` : point d'entrée du pipeline expérimental.
+- `src/experiment.py` : calcul des métriques et analyse expérimentale.
+- `tests/test_experiment.py` : tests du module expérimental.
+- `results/experiment_report.json` : rapport des métriques et des performances.
+- `results/test_results.csv` : résultats détaillés des tests.
+- `results/divergences.csv` : enregistrement des divergences.
+- `results/outcomes_by_format.png` : visualisation des résultats.
+- `results/divergence_rate_by_format.png` : visualisation des taux de divergence.
 
 ### Collaboration
 
-Les trois membres participeront aux tests d'intégration, aux revues de code, à la validation des résultats expérimentaux et à la préparation de la soutenance.
+Les trois membres participent aux tests d'intégration, aux revues de code, à la validation des résultats expérimentaux et à la préparation de la soutenance.
 
-Les interfaces entre les composants et le format des données échangées seront définis dès le début du développement afin de faciliter l'intégration.
+Les interfaces entre les composants et le format des données échangées sont définis afin de faciliter l'intégration.
 
-Les contributions individuelles seront suivies à travers les commits Git et les Pull Requests.
+Les contributions individuelles sont suivies à travers les commits Git et les Pull Requests.
 
 ## 11. Licence et références
 
@@ -437,4 +551,4 @@ Les contributions individuelles seront suivies à travers les commits Git et les
 
 Le projet est réalisé dans le cadre du cours MSMIN5IN43 — Intelligence Artificielle II à l'EPF.
 
-Les conditions de réutilisation du code seront précisées en fonction de la licence applicable au dépôt pédagogique principal.
+Les conditions de réutilisation du code sont précisées en fonction de la licence applicable au dépôt pédagogique principal.
