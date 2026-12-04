@@ -1,0 +1,27 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&revids=1679914666&rvprop=ids|timestamp|content&rvslots=main",
+ "fetched_at": "2026-12-04T12:34:22+00:00",
+ "data": {
+  "1679914666": {
+   "element": "Q3392",
+   "parent": 1679507856,
+   "date": "2022-07-17T03:30:08Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

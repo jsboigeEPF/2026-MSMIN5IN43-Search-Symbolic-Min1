@@ -1,0 +1,218 @@
+[
+ {
+  "id": "A1",
+  "texte": "Le mont Blanc a été mesuré à 4 807,47 m en septembre 2026.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "L'Info Durable (AFP)",
+  "url": "https://www.linfodurable.fr/le-mont-blanc-mesure-480747-metres-188-metre-de-plus-quen-2023-selon-des-geometres-experts-59361",
+  "date_source": "2026-10-14",
+  "citation": "a été mesuré en septembre 2026 à 4.807,47 mètres",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q583",
+   "propriete": "P2044",
+   "libelle": "mont Blanc",
+   "unite": "Q11573",
+   "valeur": 4807.47,
+   "symbole": "m",
+   "annee": 2026,
+   "tolerance": 0.0001
+  }
+ },
+ {
+  "id": "A2",
+  "texte": "La France compte 69,1 millions d'habitants au 1er janvier 2026.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "CB News",
+  "url": "https://www.cbnews.fr/cb/demographie-premier-solde-naturel-negatif-seconde-guerre-mondiale",
+  "date_source": "2026-01-20",
+  "citation": "La population de la France est estimée, par l’Insee, à 69,1 millions d’habitants au 1ᵉʳ janvier 2026",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q142",
+   "propriete": "P1082",
+   "libelle": "France",
+   "unite": "Q199",
+   "valeur": 69100000,
+   "symbole": "habitants",
+   "annee": 2026
+  },
+  "recoupement": {
+   "texte": "Insee : 69 082 000 habitants au 1er janvier 2026 (donnée provisoire), compatible avec 69,1 millions.",
+   "url": "https://www.insee.fr/fr/statistiques/5225246"
+  }
+ },
+ {
+  "id": "A3",
+  "texte": "Le Louvre a reçu 8,7 millions de visiteurs en 2024.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "La Libre (AFP)",
+  "url": "https://www.lalibre.be/culture/arts/2025/01/06/presque-autant-de-visiteurs-au-louvre-en-2024-malgre-la-parenthese-jo-PM52HABDTFAF5DWDVJL3UF4DJQ/",
+  "date_source": "2025-01-06",
+  "citation": "La fréquentation du musée du Louvre s'est quasiment maintenue en 2024, à 8,7 millions de visiteurs",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q19675",
+   "propriete": "P1174",
+   "libelle": "musée du Louvre",
+   "unite": "Q199",
+   "valeur": 8700000,
+   "symbole": "visiteurs",
+   "annee": 2024,
+   "tolerance": 0.01
+  }
+ },
+ {
+  "id": "A4",
+  "texte": "L'Inde comptera 1,429 milliard d'habitants mi-2023.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "La Libre (AFP)",
+  "url": "https://www.lalibre.be/economie/conjoncture/2023/04/19/linde-sera-bientot-le-pays-le-plus-peuple-du-monde-devant-la-chine-6VJQ7BTLLJEIZOSMH3AGUFGRNQ/",
+  "date_source": "2023-04-19",
+  "citation": "Selon les estimations de l'ONU, l'Inde comptera 1,429 milliard d'habitants au milieu de cette année",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q668",
+   "propriete": "P1082",
+   "libelle": "Inde",
+   "unite": "Q199",
+   "valeur": 1429000000,
+   "symbole": "habitants",
+   "annee": 2023
+  }
+ },
+ {
+  "id": "A5",
+  "texte": "Jakarta compte près de 42 millions d'habitants dans son aire métropolitaine.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "lepetitjournal.com",
+  "url": "https://lepetitjournal.com/jakarta/actualites/avec-42-millions-dhabitants-jakarta-devient-la-premiere-megalopole-mondiale-428357",
+  "date_source": "2025-11-25",
+  "citation": "avec près de 42 millions d’habitants dans son aire métropolitaine",
+  "verification": {
+   "type": "valeur",
+   "nom": "Jabodetabek",
+   "propriete": "P1082",
+   "libelle": "Jabodetabek",
+   "unite": "Q199",
+   "valeur": 42000000,
+   "symbole": "habitants",
+   "annee": 2025,
+   "tolerance": 0.03
+  }
+ },
+ {
+  "id": "A6",
+  "texte": "L'Amazone semble être le plus long fleuve au monde, devançant de peu le Nil.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "Futura-Sciences",
+  "url": "https://www.futura-sciences.com/planete/questions-reponses/environnement-plus-long-fleuve-monde-8396/",
+  "date_source": "2018-03-10",
+  "citation": "L’Amazone semble être le plus long fleuve au monde, devançant de peu le Nil.",
+  "verification": {
+   "type": "classement",
+   "requete": "fleuves",
+   "entite": "Q3783",
+   "libelle": "Amazone",
+   "position": 1,
+   "facteur": 0.001,
+   "symbole": "km",
+   "perimetre": "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone.",
+   "reserve": "La vérification ne porte que sur le rang de l'Amazone : elle ne teste ni « de peu » ni la réserve « semble »."
+  }
+ },
+ {
+  "id": "A7",
+  "texte": "La Burj Khalifa mesure 828 m.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "TourMaG",
+  "url": "https://www.tourmag.com/Burj-Khalifa-la-tour-de-tous-les-records-_a116625.html",
+  "date_source": "2022-12-16",
+  "citation": "Elle fait 828 mètres de haut après 6 ans de labeur",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q12495",
+   "propriete": "P2048",
+   "libelle": "Burj Khalifa",
+   "unite": "Q11573",
+   "valeur": 828,
+   "symbole": "m"
+  }
+ },
+ {
+  "id": "A8",
+  "texte": "En 2020, Lyon comptait 522 228 habitants.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "Le Bonbon",
+  "url": "https://www.lebonbon.fr/lyon/news/lyon-perdre-place-troisieme-ville-france/",
+  "date_source": "2023-01-04",
+  "citation": "Le dernier rapport avance une population de 522 228 habitants en 2020 à Lyon.",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q456",
+   "propriete": "P1082",
+   "libelle": "Lyon",
+   "unite": "Q199",
+   "valeur": 522228,
+   "symbole": "habitants",
+   "annee": 2020
+  }
+ },
+ {
+  "id": "A9",
+  "texte": "Le viaduc de Millau (343 m) dépasse la tour Eiffel de 19 m.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "France.fr (site touristique, pas un média)",
+  "url": "https://www.france.fr/en/article/viaduc-millau/",
+  "date_source": "mis à jour 2024-03-13",
+  "citation": "Maximum height: 343 m, 19 m higher than the Eiffel Tower",
+  "verification": {
+   "type": "ecart",
+   "gauche": {
+    "nom": "viaduc de Millau",
+    "propriete": "P2048",
+    "libelle": "viaduc de Millau",
+    "unite": "Q11573"
+   },
+   "droite": {
+    "entite": "Q243",
+    "propriete": "P2048",
+    "libelle": "tour Eiffel",
+    "unite": "Q11573"
+   },
+   "valeur": 19,
+   "marge": 1,
+   "symbole": "m"
+  }
+ },
+ {
+  "id": "A10",
+  "texte": "Le mont Blanc a été mesuré à 4 805,59 m en septembre 2023.",
+  "origine": "media",
+  "statut": "Retenue",
+  "source": "La Libre (Belga)",
+  "url": "https://www.lalibre.be/international/europe/2023/10/05/le-mont-blanc-mesure-222-metres-de-moins-quen-2021-F755KUCYNJB2DB7JZRC4JEF64Y/",
+  "date_source": "2023-10-05",
+  "citation": "a été mesuré en septembre 2023 à 4.805,59 mètres",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q583",
+   "propriete": "P2044",
+   "libelle": "mont Blanc",
+   "unite": "Q11573",
+   "valeur": 4805.59,
+   "symbole": "m",
+   "annee": 2023,
+   "tolerance": 0.0001
+  }
+ }
+]

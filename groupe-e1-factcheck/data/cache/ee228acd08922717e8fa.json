@@ -1,0 +1,140 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&revids=1681383524|1710075052|1710075222&rvprop=ids|timestamp|content&rvslots=main",
+ "fetched_at": "2026-12-04T12:34:14+00:00",
+ "data": {
+  "1681383524": {
+   "element": "Q3392",
+   "parent": 1679914666,
+   "date": "2022-07-18T14:30:11Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P8371": [
+       "Q455"
+      ],
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ]
+     },
+     "references": []
+    }
+   ]
+  },
+  "1710075052": {
+   "element": "Q3392",
+   "parent": 1710075030,
+   "date": "2022-08-22T06:12:22Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P8371": [
+       "Q455"
+      ],
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ],
+      "P518": [
+       "Q58778"
+      ]
+     },
+     "references": []
+    },
+    {
+     "id": "q3392$73ab6652-4dda-3fc0-86f7-5024e400f6c2",
+     "valeur": "2850",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  },
+  "1710075222": {
+   "element": "Q3392",
+   "parent": 1710075052,
+   "date": "2022-08-22T06:12:31Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q58778"
+      ]
+     },
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P8371": [
+       "Q455"
+      ],
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ],
+      "P518": [
+       "Q58778"
+      ]
+     },
+     "references": []
+    },
+    {
+     "id": "q3392$73ab6652-4dda-3fc0-86f7-5024e400f6c2",
+     "valeur": "2850",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  }
+ }
+}

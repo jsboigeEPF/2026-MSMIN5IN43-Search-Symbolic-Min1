@@ -1,0 +1,246 @@
+{
+ "resultats": {
+  "A1": {
+   "verdict_publie": "inverifiable",
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": null,
+    "incertitudes": [
+     "Résolution non unique. principal : 8 élément(s) Q108870571, Q114798851, Q114798852, Q114798853, Q31605638, Q3321697, Q499158, Q583"
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A3": {
+   "verdict_publie": "inverifiable",
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": null,
+    "incertitudes": [
+     "Résolution non unique. principal : 0 élément(s)"
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A10": {
+   "verdict_publie": "confirme",
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": null,
+    "incertitudes": [
+     "Résolution non unique. principal : 8 élément(s) Q108870571, Q114798851, Q114798852, Q114798853, Q31605638, Q3321697, Q499158, Q583"
+    ],
+    "croisement": null
+   },
+   "divergence": true
+  },
+  "A14": {
+   "verdict_publie": null,
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": null,
+    "incertitudes": [
+     "Résolution non unique. principal : 0 élément(s)"
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A2": {
+   "verdict_publie": "inverifiable",
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": "68 605 616 habitants (autre période)",
+    "incertitudes": [
+     "Wikidata n'a aucune valeur pour 2026 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+     "Valeur datée du 2025-01-01.",
+     "66 déclarations dans Wikidata, 1 retenue(s)."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A4": {
+   "verdict_publie": "inverifiable",
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": "1 326 093 247 habitants (autre période)",
+    "incertitudes": [
+     "Wikidata n'a aucune valeur pour 2023 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+     "Valeur datée du 2020-07-01.",
+     "60 déclarations dans Wikidata, 1 retenue(s)."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A5": {
+   "verdict_publie": "inverifiable",
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": "31 760 000 habitants (autre période)",
+    "incertitudes": [
+     "Wikidata n'a aucune valeur pour 2025 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+     "Valeur datée du 2016-01-01."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A7": {
+   "verdict_publie": "confirme",
+   "chaine": {
+    "verdict": "confirme",
+    "valeur": "828 m",
+    "incertitudes": [
+     "La valeur retenue n'est pas datée dans Wikidata.",
+     "3 déclarations dans Wikidata, 1 retenue(s).",
+     "Écart relatif minimal : 0,00 % (tolérance : 0,5 %)."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A8": {
+   "verdict_publie": "confirme",
+   "chaine": {
+    "verdict": "confirme",
+    "valeur": "522 228 habitants",
+    "incertitudes": [
+     "Valeur datée du 2020-01-01.",
+     "9 déclarations dans Wikidata, 1 retenue(s).",
+     "Écart relatif minimal : 0,00 % (tolérance : 0,5 %)."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A9": {
+   "verdict_publie": "infirme",
+   "chaine": {
+    "verdict": "infirme",
+    "valeur": "viaduc de Millau : 343 m ; tour Eiffel : 330 m ; écart : 13 m",
+    "incertitudes": [
+     "viaduc de Millau — La valeur retenue n'est pas datée dans Wikidata.",
+     "tour Eiffel — La valeur retenue n'est pas datée dans Wikidata.",
+     "tour Eiffel — Périmètre à vérifier : la valeur retenue s'applique à la partie « hauteur au sommet (Q26970842) ».",
+     "tour Eiffel — 3 déclarations dans Wikidata, 1 retenue(s).",
+     "Le dépassement lui-même est exact ; c'est l'écart annoncé qui ne l'est pas."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A13": {
+   "verdict_publie": null,
+   "chaine": {
+    "verdict": "confirme",
+    "valeur": "1 452 399 habitants",
+    "incertitudes": [
+     "Valeur datée du 2022-01-01.",
+     "9 déclarations dans Wikidata, 1 retenue(s).",
+     "Écart relatif minimal : 0,00 % (tolérance : 0 %)."
+    ],
+    "croisement": {
+     "statut": "absent : le croisement n'est pas réalisé pour les départements"
+    }
+   },
+   "divergence": false
+  },
+  "A16": {
+   "verdict_publie": null,
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": "1 612 530 visiteurs (autre période)",
+    "incertitudes": [
+     "Wikidata n'a aucune valeur pour 2024 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+     "Valeur datée du 2021-01-01.",
+     "4 déclarations dans Wikidata, 1 retenue(s)."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  },
+  "A18": {
+   "verdict_publie": null,
+   "chaine": {
+    "verdict": "inverifiable",
+    "valeur": "9 m (autre période)",
+    "incertitudes": [
+     "Wikidata n'a aucune valeur pour 2023 : la valeur affichée ne permet ni de confirmer ni d'infirmer.",
+     "La valeur retenue n'est pas datée dans Wikidata."
+    ],
+    "croisement": null
+   },
+   "divergence": false
+  }
+ },
+ "etapes": {
+  "classes": "SELECT ?class ?label WHERE {\n  VALUES ?class { wd:Q12280 wd:Q1907114 wd:Q33506 wd:Q484170 wd:Q6256 wd:Q6465 wd:Q811979 wd:Q8502 }\n  ?class rdfs:label ?label .\n  FILTER(LANG(?label) IN (\"fr\", \"en\", \"mul\"))\n}",
+  "resolutions": [
+   "SELECT DISTINCT ?key ?item ?insee WHERE {\n  hint:Query hint:optimizer \"None\" .\n  {\n    BIND(\"A1/principal\" AS ?key)\n    VALUES ?label { \"mont Blanc\"@fr \"mont Blanc\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q8502 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A2/principal\" AS ?key)\n    VALUES ?label { \"France\"@fr \"France\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q6256 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A3/principal\" AS ?key)\n    VALUES ?label { \"musée du Louvre\"@fr \"musée du Louvre\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q33506 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A4/principal\" AS ?key)\n    VALUES ?label { \"Inde\"@fr \"Inde\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q6256 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A5/principal\" AS ?key)\n    VALUES ?label { \"Jabodetabek\"@fr \"Jabodetabek\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q1907114 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A7/principal\" AS ?key)\n    VALUES ?label { \"Burj Khalifa\"@fr \"Burj Khalifa\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A8/principal\" AS ?key)\n    VALUES ?label { \"Lyon\"@fr \"Lyon\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q484170 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  }\n}",
+   "SELECT DISTINCT ?key ?item ?insee WHERE {\n  hint:Query hint:optimizer \"None\" .\n  {\n    BIND(\"A9/gauche\" AS ?key)\n    VALUES ?label { \"viaduc de Millau\"@fr \"viaduc de Millau\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q12280 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A9/droite\" AS ?key)\n    VALUES ?label { \"tour Eiffel\"@fr \"tour Eiffel\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A10/principal\" AS ?key)\n    VALUES ?label { \"mont Blanc\"@fr \"mont Blanc\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q8502 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A13/principal\" AS ?key)\n    VALUES ?label { \"Seine-et-Marne\"@fr \"Seine-et-Marne\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q6465 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A14/principal\" AS ?key)\n    VALUES ?label { \"tour Pictet\"@fr \"tour Pictet\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A16/principal\" AS ?key)\n    VALUES ?label { \"musées du Vatican\"@fr \"musées du Vatican\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q33506 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A18/principal\" AS ?key)\n    VALUES ?label { \"flèche de Notre-Dame de Paris\"@fr \"flèche de Notre-Dame de Paris\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  }\n}"
+  ],
+  "declarations": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q1015978 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q12753 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q182955 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q63170328 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q99236 p:P2048 psv:P2048 psn:P2048)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+  "elements": {
+   "A1/principal": [
+    "Q108870571",
+    "Q114798851",
+    "Q114798852",
+    "Q114798853",
+    "Q31605638",
+    "Q3321697",
+    "Q499158",
+    "Q583"
+   ],
+   "A2/principal": [
+    "Q142"
+   ],
+   "A3/principal": [],
+   "A4/principal": [
+    "Q668"
+   ],
+   "A5/principal": [
+    "Q1015978"
+   ],
+   "A7/principal": [
+    "Q12495"
+   ],
+   "A8/principal": [
+    "Q456"
+   ],
+   "A9/gauche": [
+    "Q99236"
+   ],
+   "A9/droite": [
+    "Q243"
+   ],
+   "A10/principal": [
+    "Q108870571",
+    "Q114798851",
+    "Q114798852",
+    "Q114798853",
+    "Q31605638",
+    "Q3321697",
+    "Q499158",
+    "Q583"
+   ],
+   "A13/principal": [
+    "Q12753"
+   ],
+   "A14/principal": [],
+   "A16/principal": [
+    "Q182955"
+   ],
+   "A18/principal": [
+    "Q63170328"
+   ]
+  },
+  "federation": "pas de fédération",
+  "classes_fausses": [],
+  "couverture": [],
+  "requete_federee": "PREFIX idemo: <http://rdf.insee.fr/def/demo#>\nPREFIX igeo: <http://rdf.insee.fr/def/geo#>\nSELECT ?code ?year ?value WHERE {\n  SERVICE <http://rdf.insee.fr/sparql> {\n    VALUES (?code ?year) { (\"69123\"^^xsd:token 2020) }\n    ?commune igeo:codeCommune ?code ; idemo:population ?population .\n    ?population idemo:date ?date ; idemo:populationMunicipale ?value .\n    FILTER(YEAR(?date) = ?year)\n  }\n}"
+ }
+}

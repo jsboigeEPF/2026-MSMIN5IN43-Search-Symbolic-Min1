@@ -1,0 +1,68 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT ?label ?prop ?rank ?time ?precision WHERE {\n  VALUES (?entity ?prop ?psv) { (wd:Q6534 p:P585 psv:P585) (wd:Q6534 p:P580 psv:P580) (wd:Q6534 p:P582 psv:P582) }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:timeValue ?time ; wikibase:timePrecision ?precision ] .\n  }\n}",
+ "fetched_at": "2026-12-04T10:37:32+00:00",
+ "rows": [
+  {
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P582"
+   },
+   "time": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1799-11-09T00:00:00Z"
+   },
+   "precision": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "type": "literal",
+    "value": "11"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Révolution française"
+   }
+  },
+  {
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P580"
+   },
+   "time": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1789-07-14T00:00:00Z"
+   },
+   "precision": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+    "type": "literal",
+    "value": "11"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Révolution française"
+   }
+  },
+  {
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Révolution française"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P585"
+   }
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&revids=249850277|724254494|889067328|1294886085|1712045581|2319274748|2465974747|2540314911&rvprop=ids|timestamp|content&rvslots=main",
+ "fetched_at": "2026-12-04T12:33:57+00:00",
+ "data": {
+  "249850277": {
+   "element": "Q3392",
+   "parent": 249849213,
+   "date": "2015-09-09T20:07:05Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6853",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "724254494": {
+   "element": "Q3392",
+   "parent": 712790135,
+   "date": "2018-08-11T11:46:02Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6853",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "889067328": {
+   "element": "Q3392",
+   "parent": 877009631,
+   "date": "2019-03-20T17:34:34Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1294886085": {
+   "element": "Q3392",
+   "parent": 1292228150,
+   "date": "2020-10-20T19:58:39Z",
+   "declarations": []
+  },
+  "1712045581": {
+   "element": "Q3392",
+   "parent": 1712045416,
+   "date": "2022-08-24T11:39:55Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P8371": [
+       "Q455"
+      ],
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ],
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": []
+    },
+    {
+     "id": "q3392$73ab6652-4dda-3fc0-86f7-5024e400f6c2",
+     "valeur": "2850",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  },
+  "2319274748": {
+   "element": "Q3392",
+   "parent": 2319273650,
+   "date": "2025-03-03T08:18:54Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P8371": [
+       "Q455"
+      ],
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ],
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": []
+    },
+    {
+     "id": "q3392$73ab6652-4dda-3fc0-86f7-5024e400f6c2",
+     "valeur": "2850",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  },
+  "2465974747": {
+   "element": "Q3392",
+   "parent": 2463959088,
+   "date": "2026-02-23T12:10:31Z",
+   "declarations": [
+    {
+     "id": "q3392$50110dc8-4b1f-05ec-445e-1605e6f54154",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P143": [
+        "Q328"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ],
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$73ab6652-4dda-3fc0-86f7-5024e400f6c2",
+     "valeur": "2850",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  },
+  "2540314911": {
+   "element": "Q3392",
+   "parent": 2538081829,
+   "date": "2026-09-05T00:16:14Z",
+   "declarations": [
+    {
+     "id": "q3392$2a0f0e27-4d98-2522-d7eb-5c3f64797e26",
+     "valeur": "6650",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P585": [
+       "2015-00-00T00:00:00Z"
+      ],
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3392$73ab6652-4dda-3fc0-86f7-5024e400f6c2",
+     "valeur": "2850",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "Q3783": {
+  "scanned": 989,
+  "reverts": 29,
+  "matches": [
+   {
+    "revid": 1712046864,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,436 kilometre"
+   },
+   {
+    "revid": 1712046592,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 1712046363,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,800 kilometre"
+   },
+   {
+    "revid": 1712046237,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,400 kilometre"
+   },
+   {
+    "revid": 1710351784,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 3,690±10 kilometre"
+   },
+   {
+    "revid": 1710076976,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 1,445 kilometre"
+   },
+   {
+    "revid": 1710076911,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 1710076459,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,800 kilometre"
+   },
+   {
+    "revid": 1710076259,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,400 kilometre"
+   },
+   {
+    "revid": 1710075806,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,436 kilometre"
+   },
+   {
+    "revid": 1709527815,
+    "date": "2022-08-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 1,445 kilometre"
+   },
+   {
+    "revid": 962581756,
+    "date": "2019-06-14",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,400 kilometre"
+   },
+   {
+    "revid": 454044059,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,436 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 454044052,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,992.15 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 454044044,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,800 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 454044038,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,400 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 339021443,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1|4 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 339020264,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,436 kilometre"
+   },
+   {
+    "revid": 339020228,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,436±1 kilometre"
+   },
+   {
+    "revid": 339019386,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 339016276,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 339016253,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,992.15±0.01 kilometre"
+   },
+   {
+    "revid": 339015479,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,800 kilometre"
+   },
+   {
+    "revid": 338861942,
+    "date": "2016-05-20",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,800 kilometre"
+   },
+   {
+    "revid": 338861872,
+    "date": "2016-05-20",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,800±1 kilometre"
+   },
+   {
+    "revid": 334759162,
+    "date": "2016-05-10",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,992 kilometre"
+   },
+   {
+    "revid": 334758964,
+    "date": "2016-05-10",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,992 kilometre"
+   },
+   {
+    "revid": 334758809,
+    "date": "2016-05-10",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,400 kilometre"
+   },
+   {
+    "revid": 260687079,
+    "date": "2015-10-21",
+    "comment": "/* wbsetreference-add:2| */ [[Property:P2043]]: 6,992 kilometre"
+   },
+   {
+    "revid": 260686539,
+    "date": "2015-10-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,992 kilometre"
+   }
+  ],
+  "complete": true
+ },
+ "Q3392": {
+  "scanned": 1091,
+  "reverts": 40,
+  "matches": [
+   {
+    "revid": 2540314911,
+    "date": "2026-09-05",
+    "comment": "/* wbremoveclaims-remove:1| */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 2465974747,
+    "date": "2026-02-23",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 2319274748,
+    "date": "2025-03-03",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1712045581,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1712045416,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,690±1 kilometre"
+   },
+   {
+    "revid": 1710075222,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,690±1 kilometre"
+   },
+   {
+    "revid": 1710075052,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1710075030,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 2,850±10 kilometre"
+   },
+   {
+    "revid": 1681383524,
+    "date": "2022-07-18",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1294886085,
+    "date": "2020-10-20",
+    "comment": "/* wbremoveclaims-remove:1| */ [[Property:P2043]]: 6,690±1 kilometre"
+   },
+   {
+    "revid": 889067328,
+    "date": "2019-03-20",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,690±1 kilometre"
+   },
+   {
+    "revid": 724254494,
+    "date": "2018-08-11",
+    "comment": "/* wbremoveclaims-remove:1| */ [[Property:P2043]]: 6,853 kilometre"
+   },
+   {
+    "revid": 563932998,
+    "date": "2017-09-22",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,853 kilometre"
+   },
+   {
+    "revid": 318993398,
+    "date": "2016-04-05",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,853±1 kilometre"
+   },
+   {
+    "revid": 251766200,
+    "date": "2015-09-13",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,853 kilometre"
+   },
+   {
+    "revid": 249850277,
+    "date": "2015-09-09",
+    "comment": "/* wbsetreference-add:2| */ [[Property:P2043]]: 6,853±1 kilometre"
+   },
+   {
+    "revid": 249849213,
+    "date": "2015-09-09",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,853±1 kilometre"
+   }
+  ],
+  "complete": true
+ }
+}

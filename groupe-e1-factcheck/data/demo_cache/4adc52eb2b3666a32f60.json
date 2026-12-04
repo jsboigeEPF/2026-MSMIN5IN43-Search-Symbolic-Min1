@@ -1,0 +1,41 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=fr&limit=7&maxlag=5&search=Bruxelles&type=item&uselang=fr",
+ "fetched_at": "2026-12-04T10:25:13+00:00",
+ "data": [
+  {
+   "id": "Q239",
+   "libelle": "Bruxelles",
+   "description": "commune dans la Région de Bruxelles-Capitale et capitale de la Belgique"
+  },
+  {
+   "id": "Q9005",
+   "libelle": "Bruxelles",
+   "description": "aire urbaine de Belgique"
+  },
+  {
+   "id": "Q98216605",
+   "libelle": "Bruxelles",
+   "description": "nom de famille"
+  },
+  {
+   "id": "Q149965",
+   "libelle": "(2689) Bruxelles",
+   "description": "astéroïde de la ceinture principale d'astéroïdes"
+  },
+  {
+   "id": "Q240",
+   "libelle": "Région de Bruxelles-Capitale",
+   "description": "région fédérale de Belgique incluant la ville de Bruxelles"
+  },
+  {
+   "id": "Q25066939",
+   "libelle": "Bruxelles",
+   "description": "chanson de Boulevard des airs, sortie en 2015"
+  },
+  {
+   "id": "Q27709796",
+   "libelle": "Bruxelles médical",
+   "description": "revue scientifique"
+  }
+ ]
+}

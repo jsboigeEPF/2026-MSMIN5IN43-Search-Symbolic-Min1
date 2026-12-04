@@ -1,0 +1,6254 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q1015978 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q12495 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q12753 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q142 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q182955 p:P1174 psv:P1174 psn:P1174)\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q456 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q63170328 p:P2048 psv:P2048 psn:P2048)\n    (wd:Q668 p:P1082 psv:P1082 psn:P1082)\n    (wd:Q99236 p:P2048 psv:P2048 psn:P2048)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+ "fetched_at": "2026-12-04T12:59:18+00:00",
+ "rows": [
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-46ebeac8-415a-3d44-a2fe-32b83bc1423c"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "324"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q24192182"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur architecturale"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-63a5bca7-4889-b919-972a-b29099b290fb"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "300"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-ef1110fa-455b-c8cc-d3a3-556e213d04a3"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "330"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-46ebeac8-415a-3d44-a2fe-32b83bc1423c"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "324"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q24192182"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur architecturale"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-63a5bca7-4889-b919-972a-b29099b290fb"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "300"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-ef1110fa-455b-c8cc-d3a3-556e213d04a3"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "330"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Tour Eiffel"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q182955"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1174"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q182955-6f2eab8a-464c-eeb5-59c0-39d45bdad415"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1612530"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2021-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "musées du Vatican"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q182955"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1174"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q182955-80ee3603-4595-dc9b-a1d8-fc3e263e4253"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6756186"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2018-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "musées du Vatican"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q182955"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1174"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q182955-af9356bd-4587-7cdc-3ea2-3dce0811cc7f"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "6882931"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2019-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "musées du Vatican"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q182955"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1174"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q182955-cebf3e01-430b-f3c3-073e-2ebb76124cb4"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "5500000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2013-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "musées du Vatican"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q63170328"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q63170328-d1752892-42f4-60b8-8ca7-66689feb64d6"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "9"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "flèche de Notre-Dame de Paris"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1015978"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q1015978-d39ae263-4f82-1208-2ddf-013b60e8d89c"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "31760000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2016-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Jabodetabek"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-12638316-476d-a89e-0ba8-57750c6554ff"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "516092"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2017-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-6240e1e4-4219-a635-81c7-7cf7e452c264"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "522228"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2020-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-9310a10b-4558-1c53-dda6-4e25df228a88"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "522250"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2021-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-a3d96626-4bda-fa00-53b4-5283a8e1bcf2"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "518635"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2018-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-b14031db-46c4-c1a9-d4ee-35c7c4a7fb7a"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "520774"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2022-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-b826d043-4019-02e9-ace8-55c6f5f7d94f"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "500716"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2013-12-31T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-cf0685fe-4cf4-d533-4c1e-edeef8a2719b"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "506615"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2014-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-d919c32b-4f0a-6cf9-a7b2-d06c650e57e4"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "522969"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2019-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-12638316-476d-a89e-0ba8-57750c6554ff"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "516092"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2017-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-6240e1e4-4219-a635-81c7-7cf7e452c264"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "522228"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2020-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-9310a10b-4558-1c53-dda6-4e25df228a88"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "522250"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2021-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-a3d96626-4bda-fa00-53b4-5283a8e1bcf2"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "518635"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2018-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-b14031db-46c4-c1a9-d4ee-35c7c4a7fb7a"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "520774"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2022-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-b826d043-4019-02e9-ace8-55c6f5f7d94f"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "500716"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2013-12-31T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-cf0685fe-4cf4-d533-4c1e-edeef8a2719b"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "506615"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2014-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-d919c32b-4f0a-6cf9-a7b2-d06c650e57e4"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "522969"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2019-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-0044FD01-615E-4C18-BF1E-1505F0DF31DC"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1236686732"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2012-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-03C191EB-EF18-40AB-BB93-62E717BA4215"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "955804355"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1995-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-071E4BF9-AB8A-4FEB-AC3F-CBE62433B11F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1059500888"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2001-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-087A300F-8E24-4AA9-B309-31DABD5138BF"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1221156319"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2011-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-09FC3122-FA47-4F64-89D7-4D9995590D2A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "487607406"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1964-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-0f7f4ef5-42df-1349-de63-e1538e80e689"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1324171354"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2016-07-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-1161E55D-C5A4-4EBA-8219-4DE7BDB3924F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "467962144"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1962-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-1C985E2F-2BD4-4252-929A-C1903589B5AA"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "816328792"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1987-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-264B7FAD-0060-40B0-A5A2-E8B7E79D450E"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "715105168"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1981-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12495"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12495-160d6720-4a68-58d9-3073-524c3113e7d7"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "829.8"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Burj Khalifa"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12495"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12495-76366bfe-44b2-a746-72f0-c7fe05037b4b"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "828"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Burj Khalifa"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12495"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12495-e21b1a52-4f47-d8f5-ff9e-24e53b54e728"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "584.5"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Burj Khalifa"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-100513B0-F293-4564-A912-D34FEA98BC06"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1338427"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-327A561C-CE85-4A26-825B-50C879D4CF59"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1438100"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2021-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-433B9C01-43E2-4AD2-9000-235C34860764"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1421197"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2019-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-60B150CA-7845-4782-B293-B96E5C442283"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1412516"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2018-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-C7FD31FB-6F3C-482F-A48B-D06D7B3BF40F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1390121"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2015-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-D0DD023D-A356-47CF-B25B-B3C981F1657C"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1403997"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2017-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-F2069B38-6AA8-4D55-AE34-73D5EDB796E9"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1452399"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2022-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-FC736090-4F96-48C4-BFBC-ED6D641FD9A2"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1428636"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2020-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-0749BB01-1F9D-4D2B-80D9-BD02C09251E6"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "55816654"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1982-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-0B4E65C3-F8CB-4A95-9050-AC448841FAFB"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "47293811"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1961-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-114EF635-7784-4F44-94A6-0A15B511633B"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "58113622"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1989-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-20B3E66E-5CC7-4FA0-9FE7-AE70AABC8AEF"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "51175036"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1968-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-2513E3EE-4338-4F22-A3B9-1435180D88B1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "51518731"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1969-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-2821D081-09C3-4A26-B6EB-AFBD2D97129B"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "54565943"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1977-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-371C34AC-42C8-4C2B-88F7-D148BFE0234E"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "54033095"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1975-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-37b1c205-4fba-31fc-da02-16cb68759a26"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "67063703"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2020-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-37F550E6-4238-4505-8BC0-8ED12A78D3C5"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "64702921"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2009-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-3C755B98-A3D2-4F5A-BCFA-E3385279D547"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "46647521"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1960-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-41052BD4-585D-49FF-8CD5-2776D8B8A98D"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "59105073"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1993-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-413CD3AF-2397-4E8B-BEFA-00058F7E109A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "65023142"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2010-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-45DB2E15-0745-4B88-ABCE-D08C3F4BA6DB"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "40681000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1901-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-4C53FE72-A3F6-4864-A28E-78C69809FA73"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "56825158"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1985-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-4CABF5B7-5AC9-4F83-A960-29A8B14B44E3"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "47990159"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1962-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-4D799ED7-E22D-414D-98D0-848BA98A70FE"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "65649570"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2012-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-4df41db0-45aa-f60e-69e0-ad239bb3996e"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "67749632"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2021-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-51B997BE-8E09-4FE5-A9A1-20AA684A3E02"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "41067000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1906-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-5495287D-C846-4B4A-9C3E-0FC7947331B1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "57803824"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1988-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-56980B7A-1536-4160-BE9A-7EF0F4D5DA40"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "54772084"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1978-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-56B8F394-ED66-433E-BC64-BEFD59B6F2E1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "57482783"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1987-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-5A6C4EE2-9E9D-430F-999D-59641EC2ED13"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "58409202"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1990-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-5A766A00-1311-49AD-9C46-1F4CF3491A37"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "59752020"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1996-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-5C9DCB06-77DC-4AD8-8F94-6E1CAF336F91"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "62702121"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2004-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-6264D24E-ED99-474B-91FF-8B4A01236CF9"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "57155165"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1986-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-6893F662-9E36-4619-BFFC-AE207BF4BFA0"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "59963792"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1997-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-6E5EEFEF-ADE6-4DD2-9909-B6B36915D5C1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "50430631"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1966-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-71BACB9D-29B2-4C31-9F14-BB9564103F6D"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "52320049"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1971-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-721D0322-42BA-47A8-9B6C-C3684EFF253F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "54328016"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1976-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-782AECE7-C5C4-4D56-B80F-738E6E362D49"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "56149874"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1983-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-7ED09629-1911-4F7D-97A5-F002C4C819C3"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "58849212"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1992-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-80e0fd35-4d4c-0976-6ea8-37ae7acde015"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "66380602"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2015-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-83A44936-A33F-4900-B2BD-984D779E3850"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "61803229"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2002-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-840C6F80-22BF-4215-B2A8-66BE9A883F92"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "50829214"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1967-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-8826DC2B-3C7C-4AFA-BB35-38CF923A14B1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "59540711"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1995-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-8e3d2619-40bb-03dc-f5ef-88798478e885"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "68373433"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2024-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-92711431-5456-4C3B-B20C-EA94DC76950E"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "41415000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1911-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-95895B2A-FCF8-4D1B-8693-432352DF21E1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "55224670"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1980-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-9B6933AD-A735-4A8C-9630-B43C4EF8E1CE"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "54982879"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1979-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-A0759F22-8E00-48EC-B170-40A474CA14A1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "63617975"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2006-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-A11284E9-DAF5-49D5-8DEF-863E2DFEF812"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "52776806"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1972-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-AA097EC1-C59D-4D5C-B916-289CF3174181"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "51895793"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1970-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-ABF25ADD-E093-4A87-848B-F330545867C7"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "53239101"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1973-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-ACC7F07F-D25C-447C-B5F5-EAACB9C41A3A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "60911057"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2000-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-AD2CC800-F7FC-4CB7-9180-EAA607206B6A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "59325793"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1994-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-AD92961A-3DC5-4487-A454-A0A4F78E10EC"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "65343588"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2011-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-AF019713-849C-4F8F-BD2B-DE54A6692350"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "64012572"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2007-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-bdc92c03-48c4-cc88-c705-8282b6e96e3e"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "66992159"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2018-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-C3BCD6BD-A91E-420D-80C0-DB20A0F59769"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "67118648"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2017-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-C3EFDF78-D188-41CF-B09E-3392D0EDBD74"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "60185178"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1998-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-c96f3190-4efb-794b-0542-6dd46acbe28a"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "66628000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2016-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-CC9C3C1E-10EF-4BE0-B6CE-9A74378461B9"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "62242474"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2003-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-CF142343-D6D7-4F66-8E63-C9BFBF14C622"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "48697015"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1963-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-d2d7e3db-4bae-fa0d-e79d-1b37b76dc6be"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "68605616"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2025-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-DA7B27B7-4DDF-4026-9BB2-10A3D0AB0242"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "63176246"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2005-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-DA87F5D0-0600-43CC-B8DF-1187A9ACB398"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "61355725"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2001-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-E0C1E93D-7B42-4633-9E7A-10C08C65296A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "53666947"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1974-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-E82B61DF-9C72-4616-AC18-E22372573125"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "65939866"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2013-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-EC903D44-88D6-4E7D-B20F-F92942072473"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "60495470"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1999-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-ed412b89-4c05-7794-c2de-68b47f0778e2"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "67257982"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2019-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-EE5BD5F3-783F-4E2F-844C-F921D61A6193"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "55505282"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1981-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-F048593B-E6A5-40E9-BE79-E438A8F8E07C"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "49945471"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1965-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-FA7EE5A1-3689-42BE-B0D4-F8D119A92928"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "58557072"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1991-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-FB6A6FF5-9A33-4D65-826C-EF20FDE209F0"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "49361165"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1964-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-FBC13837-004A-4689-BFD5-F9DE7766D94A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "64371099"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2008-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q142"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q142-FC903346-6D2F-4F09-A8F2-EF812775CB5F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "56489874"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1984-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "France"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q99236"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q99236-DD472713-CCB1-4B1D-9C51-3AB5373A278D"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "343"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "viaduc de Millau"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-8C3E3A6F-4CD0-4199-99BB-0D73FC9AF607"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "519127"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2023-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q456"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q456-8C3E3A6F-4CD0-4199-99BB-0D73FC9AF607"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "519127"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2023-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Lyon"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-29ABBAEF-472E-42CF-94C9-B52379BD2800"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "990460131"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1997-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-2A1288E0-F282-4E5D-AC1D-09D57C7E20D4"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "608002572"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1974-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-358C3411-7314-4116-92BA-FA8B4A8E7206"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "698965575"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1980-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-35DC5261-133E-47D5-8319-3F88D53D98FD"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "542983934"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1969-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-3ab88eaf-45b9-1c10-fd0f-21522962af42"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1339180127"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2017-07-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-49FA4F62-AB1B-4EAC-A4EF-D5F19EF3DE4F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "580798773"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1972-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-4CCCD114-F35F-41C3-A890-C1FAA775ACA6"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1076705723"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2002-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-536C3222-D0D2-4CFA-BB67-946BB0A63CC1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "477615992"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1963-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-550588A5-8494-4E3E-8E2F-1C02394026E1"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "508656247"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1966-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-587FC17F-8AFF-40EF-BEA4-9846F8B5D47F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1205624648"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2010-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-59F96434-870E-4F17-B83F-BC46D16D277F"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "764749394"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1984-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-5b1d6db4-4823-55f6-a83c-85ebbee62d39"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1309053980"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2015-07-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-63BF5CCC-6E82-49DD-81BF-F2D34E7E4126"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "667339022"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1978-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-6CE9A238-1A51-4A9E-8964-9232781A4B31"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "747986284"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1983-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-7329D690-030F-4EFB-8D53-7241F5CDC1A4"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1007746556"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1998-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-7EE8AE21-083B-4012-AED4-F1CA2817A86C"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "938452550"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1994-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-80C86950-66A5-45C0-B1AC-87C39FBA9DED"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "833833510"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1988-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-814E6A7D-CD67-40B6-A26C-4D81039AE193"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "555199768"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1970-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-882918BE-8589-4825-A19F-050AEBCD98A5"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1174662334"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2008-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-8AF3DABA-C386-445D-ABE2-EB5C277F64F9"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1025014711"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1999-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-9366C722-1DFE-44D1-B067-4564D6AABF91"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "903749636"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1992-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-983e5fb8-464f-3dba-d141-d68fd2ee9713"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1293859294"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2014-07-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-98CA223A-2CCA-4FC0-8567-677B09362628"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "531160986"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1968-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-9B2E52BF-5C72-4F6F-A4AC-E26B4E4DCD68"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "567805061"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1971-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-A3D20F8A-A425-43B9-BC96-5A56DF45A69E"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "798941802"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1986-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-A5C22E30-5798-4614-84E9-A1D43581D7AE"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "636883717"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1976-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-afc7e5f0-4aa2-0eb8-ccda-b409463c0d71"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1326093247"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2020-07-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-B529B51F-05EB-41AA-903C-F9C7C095AEE7"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "921107534"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1993-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-B856EA57-CA76-4B6B-994E-D13F5B8E07ED"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "519722246"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1967-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-B93CEF85-98F9-4BE1-B240-882768CF3128"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "458626687"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1961-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-C04F0FC2-06AE-4C1C-B64D-4FDA97205F1A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "868890700"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1990-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-C189B295-63D1-41F1-9DC7-F5D71ACC9176"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1042261758"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2000-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-C1E00819-683D-445B-A843-118A83B90810"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "731443752"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1982-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-C44AAC14-5441-46AC-82A7-4D85FA1D45D7"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1110626108"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2004-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-C8AC2A56-B952-4E30-AEE0-1590F8A5CC1E"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "594192969"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1973-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-CB508163-F3B7-4E96-8A0E-F2A798B75AD6"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1143289350"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2006-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-CF14699E-0900-4DD4-A5D6-420BE81A3728"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "683032539"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1979-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-D0D8132D-5BF9-4C95-B443-0D49EEEB511C"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "973147577"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1996-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-DBDC04C9-9559-431A-8801-B46E9F88EE11"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "651935141"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1977-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-DBE71057-E03F-4FE7-9BED-3936DF5FAA0E"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1190138069"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2009-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-E41C760D-2FBE-41B8-8C5A-F9E5EC57146B"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1159095250"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2007-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-E50EEA18-2396-4B6E-84FE-E7961B111282"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1252139596"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2013-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-E679E789-B77E-4EF5-88BB-F6FCF65C9C62"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1127143548"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2005-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-E6BF7B56-41A4-439B-A3A8-6A5DE310BEAA"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "497952332"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1965-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-e7b1be7d-4a7b-77c7-799e-d48c6da4dada"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1349217956"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2018-08-03T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-EAE35A11-A63A-43B0-B7D4-387D58D70FB2"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "781736502"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1985-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-EE08A459-4DB7-4FB9-8FD0-B1F74DDBEB59"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "886348712"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1991-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-F0E5EC87-A2CC-4BE2-BE60-E102FD089F43"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "851374699"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1989-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-F120CB41-70A7-425E-89A2-DF14C88DEE7B"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1093786762"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2003-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-F12EA7B5-4780-4279-9BEE-A75A86F66FEC"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "622232355"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1975-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q668"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q668-F7495B30-B31F-48F7-8885-C1558BA4B15A"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "449595489"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "1960-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Inde"
+   }
+  },
+  {
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q12753-AC038D19-B3EF-402B-B8BE-2C5988FF72C2"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "1468108"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2023-01-01T00:00:00Z"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "Seine-et-Marne"
+   }
+  }
+ ]
+}

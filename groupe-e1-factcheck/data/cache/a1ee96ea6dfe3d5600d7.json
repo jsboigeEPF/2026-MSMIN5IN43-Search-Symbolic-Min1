@@ -1,0 +1,61 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&rvlimit=500&rvprop=ids|timestamp|comment&titles=Q3392",
+ "fetched_at": "2026-12-04T09:19:33+00:00",
+ "data": {
+  "scanned": 500,
+  "reverts": 16,
+  "next": "20200513165342|1180632855",
+  "matches": [
+   {
+    "revid": 2540314911,
+    "date": "2026-09-05",
+    "comment": "/* wbremoveclaims-remove:1| */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 2465974747,
+    "date": "2026-02-23",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 2319274748,
+    "date": "2025-03-03",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1712045581,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1712045416,
+    "date": "2022-08-24",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,690±1 kilometre"
+   },
+   {
+    "revid": 1710075222,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,690±1 kilometre"
+   },
+   {
+    "revid": 1710075052,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1710075030,
+    "date": "2022-08-22",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 2,850±10 kilometre"
+   },
+   {
+    "revid": 1681383524,
+    "date": "2022-07-18",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,650 kilometre"
+   },
+   {
+    "revid": 1294886085,
+    "date": "2020-10-20",
+    "comment": "/* wbremoveclaims-remove:1| */ [[Property:P2043]]: 6,690±1 kilometre"
+   }
+  ]
+ }
+}

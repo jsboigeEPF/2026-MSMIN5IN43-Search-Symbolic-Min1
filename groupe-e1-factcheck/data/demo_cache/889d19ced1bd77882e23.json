@@ -1,0 +1,253 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?entity ?prop ?psv ?psn) {\n    (wd:Q243 p:P2048 psv:P2048 psn:P2048)\n  }\n  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n  OPTIONAL {\n    ?entity ?prop ?statement .\n    ?statement wikibase:rank ?rank ;\n               ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n    OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n    OPTIONAL { ?statement pq:P585 ?date . }\n    OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n  }\n}",
+ "fetched_at": "2026-12-04T10:18:43+00:00",
+ "rows": [
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-46ebeac8-415a-3d44-a2fe-32b83bc1423c"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "324"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q24192182"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur architecturale"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-63a5bca7-4889-b919-972a-b29099b290fb"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "300"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-ef1110fa-455b-c8cc-d3a3-556e213d04a3"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "330"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "label": {
+    "xml:lang": "mul",
+    "type": "literal",
+    "value": "Tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-46ebeac8-415a-3d44-a2fe-32b83bc1423c"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "324"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q24192182"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur architecturale"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-63a5bca7-4889-b919-972a-b29099b290fb"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "300"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "tour Eiffel"
+   }
+  },
+  {
+   "part": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26970842"
+   },
+   "partLabel": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "hauteur au sommet"
+   },
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q243-ef1110fa-455b-c8cc-d3a3-556e213d04a3"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "330"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#PreferredRank"
+   },
+   "label": {
+    "xml:lang": "fr",
+    "type": "literal",
+    "value": "tour Eiffel"
+   }
+  }
+ ]
+}

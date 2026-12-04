@@ -1,0 +1,137 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT DISTINCT ?key ?item ?insee WHERE {\n  hint:Query hint:optimizer \"None\" .\n  {\n    BIND(\"A9/gauche\" AS ?key)\n    VALUES ?label { \"viaduc de Millau\"@fr \"viaduc de Millau\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q12280 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A9/droite\" AS ?key)\n    VALUES ?label { \"tour Eiffel\"@fr \"tour Eiffel\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A10/principal\" AS ?key)\n    VALUES ?label { \"mont Blanc\"@fr \"mont Blanc\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q8502 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A13/principal\" AS ?key)\n    VALUES ?label { \"Seine-et-Marne\"@fr \"Seine-et-Marne\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q6465 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A14/principal\" AS ?key)\n    VALUES ?label { \"tour Pictet\"@fr \"tour Pictet\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A16/principal\" AS ?key)\n    VALUES ?label { \"musées du Vatican\"@fr \"musées du Vatican\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q33506 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  } UNION {\n    BIND(\"A18/principal\" AS ?key)\n    VALUES ?label { \"flèche de Notre-Dame de Paris\"@fr \"flèche de Notre-Dame de Paris\"@mul }\n    ?item rdfs:label ?label .\n    ?item wdt:P31/wdt:P279* wd:Q811979 .\n    FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    OPTIONAL { ?item wdt:P374 ?insee . }\n  }\n}",
+ "fetched_at": "2026-12-04T12:59:14+00:00",
+ "rows": [
+  {
+   "key": {
+    "type": "literal",
+    "value": "A9/gauche"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q99236"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A9/droite"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q243"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q499158"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3321697"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q31605638"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q108870571"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114798851"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114798852"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114798853"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A10/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q583"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A13/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12753"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A16/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q182955"
+   }
+  },
+  {
+   "key": {
+    "type": "literal",
+    "value": "A18/principal"
+   },
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q63170328"
+   }
+  }
+ ]
+}

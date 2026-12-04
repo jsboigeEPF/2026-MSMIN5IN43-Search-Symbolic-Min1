@@ -1,0 +1,166 @@
+[
+ {
+  "id": "T1",
+  "texte": "La tour Eiffel mesure 330 m.",
+  "teste": "Cas nominal",
+  "origine": "test",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q243",
+   "propriete": "P2048",
+   "libelle": "tour Eiffel",
+   "unite": "Q11573",
+   "valeur": 330,
+   "symbole": "m"
+  }
+ },
+ {
+  "id": "T2",
+  "texte": "Le mont Blanc culmine à 4 810 m.",
+  "teste": "Arrondi, mesures variables selon l'année",
+  "origine": "test",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q583",
+   "propriete": "P2044",
+   "libelle": "mont Blanc",
+   "unite": "Q11573",
+   "valeur": 4810,
+   "symbole": "m"
+  }
+ },
+ {
+  "id": "T3",
+  "texte": "Paris compte 5 millions d'habitants.",
+  "teste": "Périmètre : commune ou agglomération",
+  "origine": "test",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q90",
+   "propriete": "P1082",
+   "libelle": "Paris",
+   "unite": "Q199",
+   "valeur": 5000000,
+   "symbole": "habitants"
+  }
+ },
+ {
+  "id": "T4",
+  "texte": "La France comptait environ 60 millions d'habitants en 2000.",
+  "teste": "Valeur datée",
+  "origine": "test",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q142",
+   "propriete": "P1082",
+   "libelle": "France",
+   "unite": "Q199",
+   "valeur": 60000000,
+   "symbole": "habitants",
+   "annee": 2000,
+   "tolerance": 0.03
+  }
+ },
+ {
+  "id": "T5",
+  "texte": "La France est plus grande que l'Allemagne.",
+  "teste": "Comparaison, métropole ou outre-mer",
+  "origine": "test",
+  "verification": {
+   "type": "comparaison",
+   "gauche": {
+    "entite": "Q142",
+    "propriete": "P2046",
+    "libelle": "France",
+    "unite": "Q25343"
+   },
+   "droite": {
+    "entite": "Q183",
+    "propriete": "P2046",
+    "libelle": "Allemagne",
+    "unite": "Q25343"
+   },
+   "facteur": 1e-06,
+   "symbole": "km²"
+  }
+ },
+ {
+  "id": "T6",
+  "texte": "La densité du Japon dépasse 300 hab./km².",
+  "teste": "Calcul en plusieurs étapes, unités",
+  "origine": "test",
+  "verification": {
+   "type": "densite",
+   "population": {
+    "entite": "Q17",
+    "propriete": "P1082",
+    "libelle": "Japon",
+    "unite": "Q199"
+   },
+   "superficie": {
+    "entite": "Q17",
+    "propriete": "P2046",
+    "libelle": "Japon",
+    "unite": "Q25343"
+   },
+   "seuil": 300
+  }
+ },
+ {
+  "id": "T7",
+  "texte": "Lyon est la deuxième commune la plus peuplée de France.",
+  "teste": "Classement, définition de la classe",
+  "origine": "test",
+  "verification": {
+   "type": "classement",
+   "requete": "communes",
+   "entite": "Q456",
+   "libelle": "Lyon",
+   "position": 2,
+   "facteur": 1,
+   "symbole": "hab.",
+   "perimetre": "Périmètre : communes (code INSEE, non dissoutes, arrondissements municipaux de Paris, Lyon et Marseille exclus) de plus de 150 000 habitants."
+  }
+ },
+ {
+  "id": "T8",
+  "texte": "Le Nil est le plus long fleuve du monde.",
+  "teste": "Valeurs concurrentes, contradiction possible",
+  "origine": "test",
+  "verification": {
+   "type": "classement",
+   "requete": "fleuves",
+   "entite": "Q3392",
+   "libelle": "Nil",
+   "position": 1,
+   "facteur": 0.001,
+   "symbole": "km",
+   "perimetre": "Périmètre : instances directes de « rivière » (Q4022) de plus de 5 000 km, plus le Nil et l'Amazone."
+  }
+ },
+ {
+  "id": "T9",
+  "texte": "La boulangerie du coin emploie 12 personnes.",
+  "teste": "Donnée absente",
+  "origine": "test",
+  "verification": {
+   "type": "sans_entite",
+   "raison": "« La boulangerie du coin » ne désigne aucune entité identifiable : aucune requête envoyée."
+  }
+ },
+ {
+  "id": "T10",
+  "texte": "La tour Eiffel mesure 33 000 m.",
+  "teste": "Valeur aberrante, erreur d'unité",
+  "origine": "test",
+  "verification": {
+   "type": "valeur",
+   "entite": "Q243",
+   "propriete": "P2048",
+   "libelle": "tour Eiffel",
+   "unite": "Q11573",
+   "valeur": 33000,
+   "symbole": "m"
+  }
+ }
+]

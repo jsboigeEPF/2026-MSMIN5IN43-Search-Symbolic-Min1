@@ -1,0 +1,663 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&revids=329066425|334758964|339020264|454044052|948559160|1709527815|1712046592&rvprop=ids|timestamp|content&rvslots=main",
+ "fetched_at": "2026-12-04T12:34:03+00:00",
+ "data": {
+  "329066425": {
+   "element": "Q3783",
+   "parent": 319120445,
+   "date": "2016-05-02T11:35:45Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6992",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "334758964": {
+   "element": "Q3783",
+   "parent": 334758809,
+   "date": "2016-05-10T12:04:42Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6400",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$9e18d71c-49f5-76f2-d810-819e3dd616c8",
+     "valeur": "6992",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  },
+  "339020264": {
+   "element": "Q3783",
+   "parent": 339020228,
+   "date": "2016-05-21T08:19:34Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6400",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$9e18d71c-49f5-76f2-d810-819e3dd616c8",
+     "valeur": "6800",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P854": [
+        "http://news.nationalgeographic.com/news/2007/06/070619-amazon-river.html"
+       ],
+       "P577": [
+        "2007-06-18T00:00:00Z"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Amazon Longer Than Nile River, Scientists Say"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$e685ad8e-4fd9-0e6d-d0a5-86d319f710f1",
+     "valeur": "6992.15",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P1065": [
+        "https://web.archive.org/web/20110411011122/http://www.inpe.br/ingles/news/news_dest29.php"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Studies from INPE indicate that the Amazon River is 140km longer than the Nile"
+       ],
+       "P577": [
+        "2008-07-01T00:00:00Z"
+       ]
+      },
+      {
+       "P854": [
+        "http://www.ltid.inpe.br/Panamazonia/Publicacoes/2010_12/Martini_et_al_Amazonas_Nilo_SELPER_Havana_2008.doc"
+       ],
+       "P1476": [
+        "Metodologia de medição das extensões dos rios Amazonas e Nilo utilizando imagens MODIS e GEOCOVER"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P577": [
+        "2008-00-00T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1",
+     "valeur": "6436",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q11191"
+       ],
+       "P854": [
+        "https://www.cia.gov/library/publications/the-world-factbook/fields/2093.html"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "454044052": {
+   "element": "Q3783",
+   "parent": 454044044,
+   "date": "2017-02-22T03:06:40Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6400",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$9e18d71c-49f5-76f2-d810-819e3dd616c8",
+     "valeur": "6800",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P854": [
+        "http://news.nationalgeographic.com/news/2007/06/070619-amazon-river.html"
+       ],
+       "P577": [
+        "2007-06-18T00:00:00Z"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Amazon Longer Than Nile River, Scientists Say"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$e685ad8e-4fd9-0e6d-d0a5-86d319f710f1",
+     "valeur": "6992.15",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P1065": [
+        "https://web.archive.org/web/20110411011122/http://www.inpe.br/ingles/news/news_dest29.php"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Studies from INPE indicate that the Amazon River is 140km longer than the Nile"
+       ],
+       "P577": [
+        "2008-07-01T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      },
+      {
+       "P854": [
+        "http://www.ltid.inpe.br/Panamazonia/Publicacoes/2010_12/Martini_et_al_Amazonas_Nilo_SELPER_Havana_2008.doc"
+       ],
+       "P1476": [
+        "Metodologia de medição das extensões dos rios Amazonas e Nilo utilizando imagens MODIS e GEOCOVER"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P577": [
+        "2008-00-00T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1",
+     "valeur": "6436",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q11191"
+       ],
+       "P854": [
+        "https://www.cia.gov/library/publications/the-world-factbook/fields/2093.html"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "948559160": {
+   "element": "Q3783",
+   "parent": 948554076,
+   "date": "2019-05-25T04:10:16Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6400",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$9e18d71c-49f5-76f2-d810-819e3dd616c8",
+     "valeur": "6800",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P854": [
+        "http://news.nationalgeographic.com/news/2007/06/070619-amazon-river.html"
+       ],
+       "P577": [
+        "2007-06-18T00:00:00Z"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Amazon Longer Than Nile River, Scientists Say"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$e685ad8e-4fd9-0e6d-d0a5-86d319f710f1",
+     "valeur": "6992.15",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P1065": [
+        "https://web.archive.org/web/20110411011122/http://www.inpe.br/ingles/news/news_dest29.php"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Studies from INPE indicate that the Amazon River is 140km longer than the Nile"
+       ],
+       "P577": [
+        "2008-07-01T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      },
+      {
+       "P854": [
+        "http://www.ltid.inpe.br/Panamazonia/Publicacoes/2010_12/Martini_et_al_Amazonas_Nilo_SELPER_Havana_2008.doc"
+       ],
+       "P1476": [
+        "Metodologia de medição das extensões dos rios Amazonas e Nilo utilizando imagens MODIS e GEOCOVER"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P577": [
+        "2008-00-00T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1",
+     "valeur": "6436",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q11191"
+       ],
+       "P854": [
+        "https://www.cia.gov/library/publications/the-world-factbook/fields/2093.html"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1709527815": {
+   "element": "Q3783",
+   "parent": 1709523993,
+   "date": "2022-08-21T14:19:32Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6400",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$9e18d71c-49f5-76f2-d810-819e3dd616c8",
+     "valeur": "6800",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P854": [
+        "http://news.nationalgeographic.com/news/2007/06/070619-amazon-river.html"
+       ],
+       "P577": [
+        "2007-06-18T00:00:00Z"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Amazon Longer Than Nile River, Scientists Say"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$e685ad8e-4fd9-0e6d-d0a5-86d319f710f1",
+     "valeur": "6992.15",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P1065": [
+        "https://web.archive.org/web/20110411011122/http://www.inpe.br/ingles/news/news_dest29.php"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Studies from INPE indicate that the Amazon River is 140km longer than the Nile"
+       ],
+       "P577": [
+        "2008-07-01T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      },
+      {
+       "P854": [
+        "http://www.ltid.inpe.br/Panamazonia/Publicacoes/2010_12/Martini_et_al_Amazonas_Nilo_SELPER_Havana_2008.doc"
+       ],
+       "P1476": [
+        "Metodologia de medição das extensões dos rios Amazonas e Nilo utilizando imagens MODIS e GEOCOVER"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P577": [
+        "2008-00-00T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1",
+     "valeur": "6436",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": [
+      {
+       "P248": [
+        "Q11191"
+       ],
+       "P854": [
+        "https://www.cia.gov/library/publications/the-world-factbook/fields/2093.html"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$c7541942-40d7-1a36-baf5-d8dc28784c48",
+     "valeur": "1445",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q7376362"
+      ]
+     },
+     "references": []
+    }
+   ]
+  },
+  "1712046592": {
+   "element": "Q3783",
+   "parent": 1712046363,
+   "date": "2022-08-24T11:41:17Z",
+   "declarations": [
+    {
+     "id": "q3783$868009a4-4217-7aa5-da1b-3b57856372dd",
+     "valeur": "6400",
+     "unite": "Q828224",
+     "rang": "preferred",
+     "qualificatifs": {
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P248": [
+        "Q455"
+       ],
+       "P854": [
+        "http://global.britannica.com/place/Amazon-River"
+       ],
+       "P813": [
+        "2015-10-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$9e18d71c-49f5-76f2-d810-819e3dd616c8",
+     "valeur": "6800",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P854": [
+        "http://news.nationalgeographic.com/news/2007/06/070619-amazon-river.html"
+       ],
+       "P577": [
+        "2007-06-18T00:00:00Z"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Amazon Longer Than Nile River, Scientists Say"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$e685ad8e-4fd9-0e6d-d0a5-86d319f710f1",
+     "valeur": "6992.15",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q285451"
+      ]
+     },
+     "references": [
+      {
+       "P1065": [
+        "https://web.archive.org/web/20110411011122/http://www.inpe.br/ingles/news/news_dest29.php"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P1476": [
+        "Studies from INPE indicate that the Amazon River is 140km longer than the Nile"
+       ],
+       "P577": [
+        "2008-07-01T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      },
+      {
+       "P854": [
+        "http://www.ltid.inpe.br/Panamazonia/Publicacoes/2010_12/Martini_et_al_Amazonas_Nilo_SELPER_Havana_2008.doc"
+       ],
+       "P1476": [
+        "Metodologia de medição das extensões dos rios Amazonas e Nilo utilizando imagens MODIS e GEOCOVER"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ],
+       "P577": [
+        "2008-00-00T00:00:00Z"
+       ],
+       "P123": [
+        "Q1108347"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$59c9b2ba-4fe8-7fda-d77d-49a7cc8a2ee1",
+     "valeur": "6436",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {
+      "P518": [
+       "Q58778"
+      ]
+     },
+     "references": [
+      {
+       "P248": [
+        "Q11191"
+       ],
+       "P854": [
+        "https://www.cia.gov/library/publications/the-world-factbook/fields/2093.html"
+       ],
+       "P813": [
+        "2016-05-21T00:00:00Z"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "q3783$c7541942-40d7-1a36-baf5-d8dc28784c48",
+     "valeur": "3690",
+     "unite": "Q828224",
+     "rang": "normal",
+     "qualificatifs": {},
+     "references": []
+    }
+   ]
+  }
+ }
+}

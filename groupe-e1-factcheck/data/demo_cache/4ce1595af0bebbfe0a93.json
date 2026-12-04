@@ -1,0 +1,41 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=fr&limit=7&maxlag=5&search=révolution française&type=item&uselang=fr",
+ "fetched_at": "2026-12-04T10:34:41+00:00",
+ "data": [
+  {
+   "id": "Q6534",
+   "libelle": "Révolution française",
+   "description": "période de l'histoire de France et de ses colonies, du 5 mai 1789 au 9 novembre 1799"
+  },
+  {
+   "id": "Q912557",
+   "libelle": "La Révolution française",
+   "description": "film de Robert Enrico et Richard T. Heffron, sorti en 1989"
+  },
+  {
+   "id": "Q99438857",
+   "libelle": "Révolution française",
+   "description": "série de livres par Max Gallo"
+  },
+  {
+   "id": "Q622774",
+   "libelle": "Révolution française de 1848",
+   "description": "révolution française en 1848"
+  },
+  {
+   "id": "Q22829088",
+   "libelle": "Révolution-francaise.net",
+   "description": "revue scientifique électronique"
+  },
+  {
+   "id": "Q83665207",
+   "libelle": "Rosa ’Révolution Française’",
+   "description": "cultivar de rosier"
+  },
+  {
+   "id": "Q60848413",
+   "libelle": "Révolution française au cinéma",
+   "description": ""
+  }
+ ]
+}

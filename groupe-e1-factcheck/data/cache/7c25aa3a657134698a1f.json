@@ -1,0 +1,91 @@
+{
+ "endpoint": "https://query.wikidata.org/sparql",
+ "query": "SELECT DISTINCT ?name ?entity ?label ?prop ?statement ?rank ?raw ?rawUnit ?norm ?normUnit ?date ?part ?partLabel WHERE {\n  VALUES (?searched ?name ?direct ?prop ?psv ?psn) {\n    (\"Jabodetabek\"@fr \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"Jabodetabek\"@en \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"Jabodetabek\"@mul \"Jabodetabek\" wdt:P1082 p:P1082 psv:P1082 psn:P1082)\n    (\"viaduc de Millau\"@fr \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n    (\"viaduc de Millau\"@en \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n    (\"viaduc de Millau\"@mul \"viaduc de Millau\" wdt:P2048 p:P2048 psv:P2048 psn:P2048)\n  }\n  ?entity rdfs:label ?searched ; ?direct [] .\n  BIND(STR(?searched) AS ?label)\n  ?entity ?prop ?statement .\n  ?statement wikibase:rank ?rank ;\n             ?psv [ wikibase:quantityAmount ?raw ; wikibase:quantityUnit ?rawUnit ] .\n  OPTIONAL { ?statement ?psn [ wikibase:quantityAmount ?norm ; wikibase:quantityUnit ?normUnit ] . }\n  OPTIONAL { ?statement pq:P585 ?date . }\n  OPTIONAL { ?statement pq:P518 ?part . OPTIONAL { ?part rdfs:label ?partLabel . FILTER(LANG(?partLabel) IN (\"fr\", \"mul\")) } }\n}",
+ "fetched_at": "2026-12-04T09:15:27+00:00",
+ "rows": [
+  {
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q1015978-d39ae263-4f82-1208-2ddf-013b60e8d89c"
+   },
+   "name": {
+    "type": "literal",
+    "value": "Jabodetabek"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P1082"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1015978"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "31760000"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q199"
+   },
+   "label": {
+    "type": "literal",
+    "value": "Jabodetabek"
+   },
+   "date": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+    "type": "literal",
+    "value": "2016-01-01T00:00:00Z"
+   }
+  },
+  {
+   "statement": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/statement/Q99236-DD472713-CCB1-4B1D-9C51-3AB5373A278D"
+   },
+   "name": {
+    "type": "literal",
+    "value": "viaduc de Millau"
+   },
+   "prop": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/prop/P2048"
+   },
+   "entity": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q99236"
+   },
+   "rank": {
+    "type": "uri",
+    "value": "http://wikiba.se/ontology#NormalRank"
+   },
+   "raw": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "343"
+   },
+   "rawUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   },
+   "label": {
+    "type": "literal",
+    "value": "viaduc de Millau"
+   },
+   "norm": {
+    "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+    "type": "literal",
+    "value": "343"
+   },
+   "normUnit": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11573"
+   }
+  }
+ ]
+}

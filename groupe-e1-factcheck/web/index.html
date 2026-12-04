@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérification d'affirmations avec Wikidata</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8884; --muted: #777; }
+    body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    nav button { font: inherit; margin: 0 .4rem .4rem 0; padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 1rem; background: none; color: inherit; cursor: pointer; }
+    nav button[aria-pressed="true"] { border-color: currentColor; font-weight: 600; }
+    article { border: 1px solid var(--line); border-left: .4rem solid var(--tone); border-radius: .5rem; padding: .8rem 1rem; margin: .8rem 0; }
+    article p { margin: .3rem 0; }
+    .badge { color: var(--tone); font-weight: 600; font-size: .9rem; }
+    blockquote { margin: .4rem 0; padding-left: .8rem; border-left: 2px solid var(--line); }
+    a { color: inherit; }
+    input, select, #verify button { font: inherit; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: .4rem; }
+    #ask { display: flex; gap: .5rem; }
+    #ask input { flex: 1; }
+    #confirm:not([hidden]) { display: grid; gap: .6rem; margin-top: 1rem; }
+    #confirm label { display: grid; min-width: 0; }
+    #confirm label.inline { display: flex; gap: .5rem; }
+    #confirm select { width: 100%; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid var(--line); padding: .2rem .7rem; text-align: left; }
+    pre { overflow-x: auto; border: 1px solid var(--line); padding: .6rem; }
+    .confirme { --tone: #1a7f37; }
+    .infirme { --tone: #cf222e; }
+    .nuance { --tone: #bf8700; }
+    .inverifiable { --tone: #8250df; }
+    .non_verifie { --tone: #8b949e; }
+    article.ecart { --tone: #d1570a; border: .25rem dashed var(--tone); }
+    .alert { border: 2px solid #d1570a; background: #d1570a22; border-radius: .4rem; padding: .5rem .8rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Vérification d'affirmations avec Wikidata</h1>
+  <p class="muted">Projet E1 — Data journalism sémantique. Les entrées « cas de test » sont rédigées pour éprouver le pipeline : ce ne sont pas des citations de médias.</p>
+  <section id="verify" hidden>
+    <h2>Vérifier une affirmation</h2>
+    <p class="muted" id="offline" hidden>Mode hors ligne : seules les recherches déjà en cache fonctionnent.</p>
+    <p class="muted">Sont comprises : les quantités (population, hauteur, altitude, longueur, superficie, visiteurs, effectif) et les années (événement, début, fin, création, naissance, mort). Seules quelques formulations simples sont comprises (par exemple « La tour Eiffel mesure 330 m. ») ; les autres sont refusées. Ce filtre n'est pas une garantie : vérifiez ce qui a été compris.</p>
+    <form id="ask">
+      <input id="sentence" required minlength="5" maxlength="300" aria-label="Affirmation" placeholder="La tour Eiffel mesure 330 m.">
+      <button>Analyser</button>
+    </form>
+    <form id="confirm" hidden>
+      <p>Vérifiez ce qui a été compris, et corrigez si nécessaire.</p>
+      <label>Entité <select id="entity" required></select></label>
+      <label>Propriété <select id="property" required></select></label>
+      <label>Valeur annoncée <span><input id="value" type="number" step="any" min="0" required> <span id="unit" class="muted"></span></span></label>
+      <label>Année (facultative) <input id="year" type="number"></label>
+      <label class="inline"><input id="approx" type="checkbox"> Valeur approximative (tolérance de 3 %)</label>
+      <button>Vérifier</button>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="answer"></div>
+  </section>
+  <h2>Affirmations étudiées</h2>
+  <p id="summary"></p>
+  <nav id="filters"></nav>
+  <main id="claims"></main>
+  <section id="study" hidden>
+    <h2>Étude de cas : le Nil ou l'Amazone ?</h2>
+    <p>Sur Wikidata, la réponse dépend de la déclaration lue : la valeur préférée de l'Amazone est inférieure à celle du Nil, mais d'autres valeurs de la même fiche la dépassent.</p>
+    <h3>Déclarations actuelles de plus de 5 000 km</h3>
+    <table id="current"></table>
+    <h3>Première apparition de chaque valeur dans l'historique</h3>
+    <table id="timeline"></table>
+    <p class="muted">Lu dans les résumés de modification : ils n'indiquent pas les rangs.</p>
+    <h3>Attribution des rangs préférés (contenu de révisions)</h3>
+    <table id="ranks"></table>
+    <h3>Références du dernier état lu</h3>
+    <table id="sources"></table>
+    <p class="muted">Seules des révisions choisies ont été lues : un changement temporaire entre deux d'entre elles peut échapper. La raison d'un rang n'est pas connue.</p>
+  </section>
+  <script src="results.js"></script>
+  <script>
+    const LABELS = { confirme: "Confirmé", infirme: "Infirmé", nuance: "À nuancer",
+                     inverifiable: "Invérifiable", non_verifie: "Pas encore vérifié" };
+    const rows = window.RESULTS || [];
+    // textContent uniquement : les données externes ne sont jamais interprétées en HTML.
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    const french = n => typeof n === "number" ? n.toLocaleString("fr-FR", { maximumFractionDigits: 12 }) : n;
+    function checked(v) {
+      const line = el("p", `Vérifié : ${v.libelle} (`);
+      const link = el("a", v.entite);
+      link.href = `https://www.wikidata.org/wiki/${encodeURIComponent(v.entite)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      line.append(link, `) · ${v.nom_propriete} (${v.pid.join(", ")}) · valeur annoncée : ${v.unite === "(année)" ? v.valeur : french(v.valeur)} ${v.unite}`
+        + ` · année : ${v.annee ?? "non précisée"}${v.approximatif ? " · approximatif (3 %)" : ""}`);
+      return line;
+    }
+    function card(row) {
+      const verdict = LABELS[row.verdict] ? row.verdict : "non_verifie";
+      const changed = row.ecarts?.length > 0;
+      const doubt = Boolean(row.avertissement_entite);
+      const node = el("article", "", changed || doubt ? "ecart" : verdict);
+      if (changed) {
+        // Les champs ont été modifiés : le verdict ne doit pas passer pour celui de la phrase.
+        node.append(el("span", "ATTENTION : la phrase saisie n'est pas jugée", "badge"),
+          el("p", `Phrase saisie (non jugée) : ${row.texte}`, "muted"));
+        const box = el("div", "", "alert");
+        box.append(el("p", "Ce qui a été vérifié diffère de la phrase :"));
+        for (const difference of row.ecarts) box.append(el("p", `• ${difference}`));
+        box.append(el("p", `Résultat pour les champs modifiés seulement : ${LABELS[verdict]}`));
+        node.append(box);
+      } else {
+        const label = doubt ? `${LABELS[verdict]} — SOUS RÉSERVE : entité à confirmer` : LABELS[verdict];
+        node.append(el("span", row.id ? `${row.id} · ${label}` : label, "badge"), el("p", row.texte));
+      }
+      if (row.avertissement_entite) node.append(el("p", row.avertissement_entite, "alert"));
+      if (!row.origine) {
+        // Vérification saisie à l'instant : pas de source à afficher.
+      } else if (row.origine === "test") {
+        node.append(el("p", `Cas de test (sans source) · ${row.teste}`, "muted"));
+      } else {
+        if (row.citation) node.append(el("blockquote", `« ${row.citation} »`));
+        const source = el("p", "Source : ", "muted");
+        // Seules les adresses http(s) deviennent des liens.
+        if (/^https?:\/\//.test(row.url || "")) {
+          const link = el("a", row.source || row.url);
+          link.href = row.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          source.append(link);
+        } else source.append(row.source || "non renseignée");
+        if (row.date_source) source.append(` · ${row.date_source}`);
+        if (row.statut) source.append(` · ${row.statut}`);
+        node.append(source);
+      }
+      if (row.verifie) node.append(checked(row.verifie));
+      if (row.valeur !== null) node.append(el("p", `Valeur trouvée : ${row.valeur}`));
+      for (const note of row.incertitudes) node.append(el("p", `Incertitude : ${note}`, "muted"));
+      if (row.recoupement && /^https?:\/\//.test(row.recoupement.url)) {
+        const check = el("p", `Source officielle — ${row.recoupement.texte} `);
+        const link = el("a", "Voir");
+        link.href = row.recoupement.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        check.append(link);
+        node.append(check);
+      }
+      if (row.consulte_le) node.append(el("p", `Données consultées le ${row.consulte_le}`, "muted"));
+      if (row.requete) {
+        const details = el("details");
+        details.append(el("summary", "Requête SPARQL"), el("pre", row.requete));
+        node.append(details);
+      }
+      return node;
+    }
+    function show(filter) {
+      const list = rows.filter(r => !filter || r.verdict === filter);
+      document.getElementById("claims").replaceChildren(...list.map(card));
+      for (const b of document.querySelectorAll("#filters button"))
+        b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+    }
+    const done = rows.filter(r => r.verdict !== "non_verifie").length;
+    document.getElementById("summary").textContent = rows.length
+      ? `${done} affirmation(s) vérifiée(s) sur ${rows.length}.`
+      : "Aucune donnée : générez results.js.";
+    for (const filter of ["", ...new Set(rows.map(r => r.verdict))]) {
+      const button = el("button", filter ? LABELS[filter] || filter : "Toutes");
+      button.dataset.filter = filter;
+      button.onclick = () => show(filter);
+      document.getElementById("filters").append(button);
+    }
+    show("");
+    const study = window.CONTRADICTION;
+    function fill(id, head, lines) {
+      for (const [index, cells] of [head, ...lines].entries()) {
+        const tr = el("tr");
+        for (const cell of cells) {
+          const td = el(index ? "td" : "th");
+          td.append(cell);
+          tr.append(td);
+        }
+        document.getElementById(id).append(tr);
+      }
+    }
+    function revision(id) {
+      const link = el("a", String(id));
+      link.href = `https://www.wikidata.org/w/index.php?oldid=${Number(id)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    }
+    if (study) {
+      fill("current", ["Fleuve", "Longueur (km)", "Rang"],
+           study.actuel.map(v => [v.fleuve, french(v.km), v.prefere ? "préféré" : "normal"]));
+      fill("timeline", ["Date", "Fleuve", "Longueur (km)", "Révision"],
+           study.historique.map(e => [e.date, e.fleuve, french(e.km), revision(e.revid)]));
+      fill("ranks", ["Date", "Fleuve", "Longueur (km)", "Observation", "Révision"],
+           study.rangs.map(e => [e.date, e.fleuve, french(e.km), e.evenement, revision(e.revid)]));
+      fill("sources", ["Fleuve", "Longueur (km)", "Rang", "Références", "État lu le"],
+           study.sources.map(s => [s.fleuve, french(s.km), s.rang, s.references.join(" ; ") || "aucune", s.vu_le]));
+      document.getElementById("study").hidden = false;
+    }
+
+    // Formulaire : disponible seulement quand la page est servie par factcheck.server.
+    const $ = id => document.getElementById(id);
+    async function api(path, body) {
+      const response = await fetch(path, body && { method: "POST",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data) throw new Error(data?.erreur || `Erreur ${response.status}`);
+      return data;
+    }
+    async function run(task) {
+      const buttons = document.querySelectorAll("#verify button");
+      buttons.forEach(b => b.disabled = true);
+      $("status").textContent = "Recherche en cours…";
+      try { await task(); $("status").textContent = ""; }
+      catch (error) { $("status").textContent = error.message; }
+      finally { buttons.forEach(b => b.disabled = false); }
+    }
+    let units = {};
+    const showUnit = () => $("unit").textContent = units[$("property").value] || "";
+    $("property").onchange = showUnit;
+    function reset() {
+      $("confirm").hidden = true;
+      $("answer").replaceChildren();
+      $("status").textContent = "";
+    }
+    $("sentence").oninput = reset;
+    $("confirm").oninput = () => $("answer").replaceChildren();
+    $("ask").onsubmit = event => {
+      event.preventDefault();
+      reset();
+      run(async () => {
+        const found = await api("/api/comprendre", { phrase: $("sentence").value });
+        if (found.refus) {
+          $("answer").replaceChildren(el("p", `Phrase non vérifiée. ${found.refus}`));
+          return;
+        }
+        if (!found.candidats.length)
+          throw new Error(`Aucune entité trouvée pour « ${found.sujet} ». Reformulez la phrase.`);
+        $("entity").replaceChildren(...found.candidats.map(c => {
+          const option = new Option(`${c.libelle} — ${c.description} (${c.id})`, c.id);
+          option.dataset.label = c.libelle;
+          return option;
+        }));
+        $("property").value = found.propriete || "";
+        $("value").value = found.valeur ?? "";
+        $("year").value = found.annee ?? "";
+        $("approx").checked = found.approximatif;
+        showUnit();
+        $("confirm").hidden = false;
+      });
+    };
+    $("confirm").onsubmit = event => {
+      event.preventDefault();
+      $("answer").replaceChildren();
+      run(async () => {
+        const result = await api("/api/verifier", {
+          phrase: $("sentence").value,
+          entite: $("entity").value, libelle: $("entity").selectedOptions[0].dataset.label,
+          propriete: $("property").value, valeur: Number($("value").value),
+          annee: $("year").value ? Number($("year").value) : null,
+          approximatif: $("approx").checked });
+        $("answer").replaceChildren(card({ ...result, texte: $("sentence").value }));
+      });
+    };
+    if (location.protocol.startsWith("http")) {
+      api("/api/etat").then(state => {
+        units = state.unites;
+        $("property").replaceChildren(new Option("À choisir", ""),
+          ...Object.entries(state.proprietes).map(([key, unit]) => new Option(`${key} (${unit})`, key)));
+        $("offline").hidden = state.enLigne;
+        $("verify").hidden = false;
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

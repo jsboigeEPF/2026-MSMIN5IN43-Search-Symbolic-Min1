@@ -1,0 +1,101 @@
+{
+ "request": "https://www.wikidata.org/w/api.php?action=query&format=json&formatversion=2&maxlag=5&prop=revisions&rvcontinue=20180308033423|645560150&rvlimit=500&rvprop=ids|timestamp|comment&titles=Q3783",
+ "fetched_at": "2026-12-04T09:19:28+00:00",
+ "data": {
+  "scanned": 489,
+  "reverts": 16,
+  "next": null,
+  "matches": [
+   {
+    "revid": 454044059,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,436 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 454044052,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,992.15 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 454044044,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,800 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 454044038,
+    "date": "2017-02-22",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,400 kilometre, Bot: removing manually set upper/lower bounds that equal the amount"
+   },
+   {
+    "revid": 339021443,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1|4 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 339020264,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,436 kilometre"
+   },
+   {
+    "revid": 339020228,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,436±1 kilometre"
+   },
+   {
+    "revid": 339019386,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 339016276,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,992.15 kilometre"
+   },
+   {
+    "revid": 339016253,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,992.15±0.01 kilometre"
+   },
+   {
+    "revid": 339015479,
+    "date": "2016-05-21",
+    "comment": "/* wbsetclaim-update:2||1|2 */ [[Property:P2043]]: 6,800 kilometre"
+   },
+   {
+    "revid": 338861942,
+    "date": "2016-05-20",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,800 kilometre"
+   },
+   {
+    "revid": 338861872,
+    "date": "2016-05-20",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,800±1 kilometre"
+   },
+   {
+    "revid": 334759162,
+    "date": "2016-05-10",
+    "comment": "/* wbsetclaim-update:2||1|1 */ [[Property:P2043]]: 6,992 kilometre"
+   },
+   {
+    "revid": 334758964,
+    "date": "2016-05-10",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,992 kilometre"
+   },
+   {
+    "revid": 334758809,
+    "date": "2016-05-10",
+    "comment": "/* wbsetclaim-update:2||1 */ [[Property:P2043]]: 6,400 kilometre"
+   },
+   {
+    "revid": 260687079,
+    "date": "2015-10-21",
+    "comment": "/* wbsetreference-add:2| */ [[Property:P2043]]: 6,992 kilometre"
+   },
+   {
+    "revid": 260686539,
+    "date": "2015-10-21",
+    "comment": "/* wbsetclaim-create:2||1 */ [[Property:P2043]]: 6,992 kilometre"
+   }
+  ]
+ }
+}
