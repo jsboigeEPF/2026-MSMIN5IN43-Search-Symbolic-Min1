@@ -1,0 +1,198 @@
+[
+ {
+  "phrase": "La tour Eiffel mesure 330 m.",
+  "attendu": [
+   "hauteur",
+   330,
+   null
+  ]
+ },
+ {
+  "phrase": "Le mont Blanc culmine à 4 810 m.",
+  "attendu": [
+   "altitude",
+   4810,
+   null
+  ]
+ },
+ {
+  "phrase": "La France compte 68.6 millions d'habitants.",
+  "attendu": [
+   "population",
+   68600000,
+   null
+  ]
+ },
+ {
+  "phrase": "L'Inde compte 1,4 Md d'habitants.",
+  "attendu": [
+   "population",
+   1400000000,
+   null
+  ]
+ },
+ {
+  "phrase": "En 2020, Lyon comptait 522 228 habitants.",
+  "attendu": [
+   "population",
+   522228,
+   2020
+  ]
+ },
+ {
+  "phrase": "Le Louvre a reçu 8,7 millions de visiteurs durant l'année 2024.",
+  "attendu": [
+   "visiteurs",
+   8700000,
+   2024
+  ]
+ },
+ {
+  "phrase": "La Loire fait 1006 kilomètres.",
+  "attendu": [
+   "longueur",
+   1006,
+   null
+  ]
+ },
+ {
+  "phrase": "La tour Eiffel mesure 33000 cm.",
+  "attendu": [
+   "hauteur",
+   330,
+   null
+  ]
+ },
+ {
+  "phrase": "La superficie de Paris est de 10 540 hectares.",
+  "attendu": [
+   "superficie",
+   105.4,
+   null
+  ]
+ },
+ {
+  "phrase": "La superficie du Vatican est de 440 000 m².",
+  "attendu": [
+   "superficie",
+   0.44,
+   null
+  ]
+ },
+ {
+  "phrase": "La tour Eiffel a été inaugurée en 1889.",
+  "attendu": [
+   "ouverture",
+   1889,
+   null
+  ]
+ },
+ {
+  "phrase": "La tour Eiffel a été construite en 1889.",
+  "attendu": [
+   "creation",
+   1889,
+   null
+  ]
+ },
+ {
+  "phrase": "Victor Hugo est né en 1802.",
+  "attendu": [
+   "naissance",
+   1802,
+   null
+  ]
+ },
+ {
+  "phrase": "Napoléon est mort le 5 mai 1821.",
+  "attendu": [
+   "mort",
+   1821,
+   null
+  ]
+ },
+ {
+  "phrase": "Michelin emploie 132 000 personnes.",
+  "attendu": [
+   "effectif",
+   132000,
+   null
+  ]
+ },
+ {
+  "phrase": "La tour Eiffel ne mesure pas 330 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel n'a jamais mesuré 330 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure au moins 300 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte plus de 500 000 habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Lyon compte moins de 600 000 habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel a été inaugurée avant 1900.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La population de Lyon a augmenté de 5 000 habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel, inaugurée en 1889, mesure 330 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La guerre commencée en 1914 s'est terminée en 1918.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Jules César est né en 100 av. J.-C.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel a été inaugurée il y a 130 ans.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La guerre de Cent Ans a duré 116 ans.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure 1083 pieds.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel pèse 10 100 tonnes.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le nombre d'atomes dans l'univers est de 8 milliards.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure 330.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Paris est une belle ville.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le Nil est le plus long fleuve du monde.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure entre 300 et 330 m.",
+  "attendu": "refus"
+ }
+]

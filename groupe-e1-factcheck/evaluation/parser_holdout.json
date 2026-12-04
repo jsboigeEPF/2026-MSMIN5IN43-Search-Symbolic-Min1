@@ -1,0 +1,178 @@
+[
+ {
+  "phrase": "La Seine mesure 777 km.",
+  "attendu": [
+   "longueur",
+   777,
+   null
+  ]
+ },
+ {
+  "phrase": "Le Kilimandjaro culmine à 5 895 mètres.",
+  "attendu": [
+   "altitude",
+   5895,
+   null
+  ]
+ },
+ {
+  "phrase": "Marseille compte environ 870 000 habitants.",
+  "attendu": [
+   "population",
+   870000,
+   null
+  ]
+ },
+ {
+  "phrase": "La Corse a une superficie de 8 680 km2.",
+  "attendu": [
+   "superficie",
+   8680,
+   null
+  ]
+ },
+ {
+  "phrase": "Le château de Versailles a accueilli 8,1 millions de visiteurs en 2023.",
+  "attendu": [
+   "visiteurs",
+   8100000,
+   2023
+  ]
+ },
+ {
+  "phrase": "Albert Einstein est décédé en 1955.",
+  "attendu": [
+   "mort",
+   1955,
+   null
+  ]
+ },
+ {
+  "phrase": "Le CNRS a été fondé en 1939.",
+  "attendu": [
+   "creation",
+   1939,
+   null
+  ]
+ },
+ {
+  "phrase": "Airbus emploie quelque 134 000 salariés.",
+  "attendu": [
+   "effectif",
+   134000,
+   null
+  ]
+ },
+ {
+  "phrase": "Au 1er janvier 2022, Nantes comptait 323 204 habitants.",
+  "attendu": [
+   "population",
+   323204,
+   2022
+  ]
+ },
+ {
+  "phrase": "L'Arc de triomphe fait 50 mètres de haut.",
+  "attendu": [
+   "hauteur",
+   50,
+   null
+  ]
+ },
+ {
+  "phrase": "La longueur du Rhône est de 812 km.",
+  "attendu": [
+   "longueur",
+   812,
+   null
+  ]
+ },
+ {
+  "phrase": "Selon l'Insee, Lille comptait 236 000 habitants en 2021.",
+  "attendu": [
+   "population",
+   236000,
+   2021
+  ]
+ },
+ {
+  "phrase": "La Joconde mesure 77 cm de haut.",
+  "attendu": [
+   "hauteur",
+   0.77,
+   null
+  ]
+ },
+ {
+  "phrase": "Le musée d'Orsay a ouvert ses portes en 1986.",
+  "attendu": [
+   "ouverture",
+   1986,
+   null
+  ]
+ },
+ {
+  "phrase": "Il est faux que Marseille compte 870 000 habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Nul bâtiment parisien : la tour Montparnasse culmine sous les 200 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Montparnasse mesure à peine 210 m, guère davantage.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Marseille frôle le million d'habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Marseille compte un peu moins d'un million d'habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La ville a vu sa population croître de 3 000 habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le Louvre attire 9 millions de visiteurs chaque année.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La Seine mesure 777 km, contre 1006 km pour la Loire.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le tunnel sous la Manche mesure 50 450 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le musée est situé à 3 km de la gare.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Les deux tiers des 8 000 habitants travaillent.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel mesure trois cent trente mètres.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Le Titanic a coulé en 1912.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La France a perdu 2 habitants.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "La tour Eiffel est presque deux fois plus haute que 160 m.",
+  "attendu": "refus"
+ },
+ {
+  "phrase": "Paris compte 2,1 millions d'habitants sans sa banlieue de 10 millions.",
+  "attendu": "refus"
+ }
+]

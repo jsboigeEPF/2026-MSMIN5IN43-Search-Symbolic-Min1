@@ -179,3 +179,14 @@ def test_cached_answer_does_not_wait_for_the_network_lock(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+@pytest.mark.parametrize("sentence", [
+    "La tour Montparnasse culmine sous les 200 m.",
+    "La tour Montparnasse mesure à peine 210 m.",
+    "La ville a vu sa population croître de 3 000 habitants.",
+    "Le Louvre attire 9 millions de visiteurs chaque année.",
+    "Les deux tiers des 8 000 habitants travaillent.",
+])
+def test_holes_found_by_the_control_set(sentence):
+    assert parse(sentence)["refus"]

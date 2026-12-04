@@ -33,10 +33,12 @@ _REFUSALS = [
      "Les dates exprimées par rapport à J.-C. ne sont pas gérées."),
     (r"\bil y a\b", "« il y a » : les dates relatives ne sont pas gérées."),
     (r"\b(?:augment|diminu|baiss|progress|recul|chut|gagn|perd|grandi|rétréci|doubl|tripl)\w*"
-     r"|\b(?:hausse|croissance|moitié|fois)\b|\bpass\w+ de\b|%|pour ?cent",
+     r"|\b(?:hausse|croissance|moitié|fois|tiers|quarts?)\b|\bcro(?:[iî]t|iss)\w*|\bpass\w+ de\b"
+     r"|%|pour ?cent",
      "Variation ou proportion : seule une valeur absolue peut être vérifiée."),
     (r"(?<!près de )\b(?:au moins|au plus|(?<!plus ou )moins|plus(?! ou moins)|avant|après|depuis|"
-     r"jusqu|entre|au-delà|dépass\w+|supérieure?|inférieure?|maximum|minimum|record|devance)\b",
+     r"jusqu|entre|au-delà|au-dessus|au-dessous|sous (?:les|la barre)|à peine|guère|frôle\w*|"
+     r"dépass\w+|supérieure?|inférieure?|maximum|minimum|record|devance)\b",
      "Comparaison ou borne (« plus de », « au moins », « avant »…) non gérée."),
     (r"\d\s*(?:ans?|années?|mois|jours?|heures?|minutes?|semaines?|siècles?)\b"
      r"|\b(?:dure|duré|durée|âgée?)\b", "Les durées et les âges ne sont pas gérés."),
@@ -45,7 +47,7 @@ _REFUSALS = [
      "Affirmation au conditionnel : rien à vérifier avec certitude."),
     (r"\b(?:l'an|l’an|l'année|l’année) (?:dernier|dernière|prochain|prochaine|passée?)\b"
      r"|\bcette année\b", "Date relative : donnez l'année en chiffres."),
-    (r"densité|/\s*km|\bpar (?:km|kilomètre|an|jour|mois)\b|\ben moyenne\b",
+    (r"densité|/\s*km|\bpar (?:km|kilomètre|an|jour|mois)\b|\bchaque (?:an|année|jour|mois)\b|\ben moyenne\b",
      "Les densités, moyennes et rythmes ne sont pas gérés."),
     (r"\b(?:premier|première|deuxième|second|seconde|troisième|dernière?)\b|\b\d+(?:e|ème)\b",
      "Les classements ne sont pas gérés par la saisie libre."),
