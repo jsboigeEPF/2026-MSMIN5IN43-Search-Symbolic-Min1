@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from factcheck import queries
 from factcheck.client import DATA_DIR, SparqlClient, SparqlError
+from factcheck.dates import KINDS, date_query, judge_date
 from factcheck.export_web import ROOT
 from factcheck.history import API
 from factcheck.parse import PROPERTIES, parse
@@ -55,13 +56,20 @@ def verify(client, body):
     entity, label = str(body.get("entite", "")), str(body.get("libelle", ""))
     key, value, year = body.get("propriete"), body.get("valeur"), body.get("annee")
     # Seuls ces champs contrôlés entrent dans la requête SPARQL.
-    if not re.fullmatch(r"Q[1-9]\d{0,11}", entity) or key not in PROPERTIES or not label:
+    if not re.fullmatch(r"Q[1-9]\d{0,11}", entity) or key not in {**PROPERTIES, **KINDS} or not label:
         raise BadRequest("Entité ou propriété invalide.")
     if (isinstance(value, bool) or not isinstance(value, (int, float))
             or not math.isfinite(value) or value <= 0):
         raise BadRequest("La valeur doit être un nombre positif.")
     if year is not None and (not isinstance(year, int) or not 1000 <= year <= 2100):
         raise BadRequest("Année invalide.")
+    if key in KINDS:
+        if value != int(value):
+            raise BadRequest("Une année est un nombre entier.")
+        query = date_query(entity, key)
+        answer = client.query(query)
+        return {**judge_date(key, label, int(value), answer["rows"]), "requete": query,
+                "consulte_le": answer["fetched_at"][:10]}
     prop, unit, symbol, factor, _ = PROPERTIES[key]
     spec = {"entite": entity, "propriete": prop, "libelle": label, "unite": unit,
             "valeur": value * factor, "symbole": "m²" if unit == "Q25343" else
@@ -102,7 +110,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/api/etat":
             return self._json(200, {"enLigne": self.client.online,
-                                    "proprietes": {k: v[2] for k, v in PROPERTIES.items()}})
+                                    "proprietes": {**{k: v[2] for k, v in PROPERTIES.items()},
+                                                   **{k: v[1] for k, v in KINDS.items()}}})
         if path not in PAGES:
             return self._json(404, {"erreur": "Introuvable."})
         name, kind = PAGES[path]

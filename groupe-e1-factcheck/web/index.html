@@ -38,6 +38,7 @@
   <section id="verify" hidden>
     <h2>Vérifier une affirmation</h2>
     <p class="muted" id="offline" hidden>Mode hors ligne : seules les recherches déjà en cache fonctionnent.</p>
+    <p class="muted">Sont comprises : les quantités (population, hauteur, altitude, longueur, superficie, visiteurs, effectif) et les années (événement, début, fin, création, naissance, mort). Une affirmation sans nombre ne peut pas être vérifiée.</p>
     <form id="ask">
       <input id="sentence" required minlength="5" maxlength="300" aria-label="Affirmation" placeholder="La tour Eiffel mesure 330 m.">
       <button>Analyser</button>
@@ -206,6 +207,8 @@
         $("year").value = found.annee ?? "";
         $("approx").checked = found.approximatif;
         $("confirm").hidden = false;
+        if (!found.propriete)
+          $("answer").replaceChildren(el("p", "Type d'affirmation non reconnu : choisissez la propriété à la main si elle figure dans la liste, sinon la plateforme ne sait pas la vérifier."));
       });
     };
     $("confirm").onsubmit = event => {

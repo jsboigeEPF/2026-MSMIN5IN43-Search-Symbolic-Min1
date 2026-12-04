@@ -5,6 +5,8 @@ Le résultat est une proposition : l'utilisateur la confirme ou la corrige.
 
 import re
 
+from factcheck.dates import KINDS
+
 # clé : (propriété, unité SI attendue, symbole affiché, facteur symbole -> SI, mots-clés)
 PROPERTIES = {
     "population": ("P1082", "Q199", "habitants", 1, r"habitants?|population"),
@@ -20,7 +22,7 @@ _NUMBER = re.compile(r"(?<![\w,.])(\d{1,3}(?:[   .]\d{3})+|\d+)(,\d+)?"
 _SCALES = {"milliard": 1e9, "million": 1e6, "mille": 1e3}
 _YEAR = re.compile(r"\b(?:en|janvier|mi-|fin|début)[\s-]*((?:19|20)\d{2})\b", re.I)
 _VERB = re.compile(r"\s+(?:mesure|mesurait|compte|comptait|comptera|culmine|emploie|a reçu|"
-                   r"a accueilli|a été mesurée?|s'étend|est|fait|atteint|possède|a)\b", re.I)
+                   r"a accueilli|a été \w+|s'est \w+|date de|fut|s'étend|est|fait|atteint|possède|a)\b", re.I)
 _APPROX = re.compile(r"\b(environ|près de|presque|plus ou moins|quelque)\b", re.I)
 
 
@@ -30,6 +32,9 @@ def parse(sentence):
     year = int(years[0]) if years else None
 
     prop = next((key for key, spec in PROPERTIES.items() if re.search(spec[4], text, re.I)), None)
+
+    kind = None if prop else next((k for k, spec in KINDS.items()
+                                   if re.search(spec[2], text, re.I)), None)
 
     numbers = []
     for match in _NUMBER.finditer(text):
@@ -50,5 +55,10 @@ def parse(sentence):
     subject = _VERB.split(subject, maxsplit=1)[0]
     subject = re.sub(r"^(?:le |la |les |l'|l’)", "", subject, flags=re.I).strip(" .,;:")
 
-    return {"sujet": subject, "propriete": prop, "valeur": numbers[0] if numbers else None,
+    value = numbers[0] if numbers else None
+    if kind:  # l'année est ici la valeur annoncée
+        dated = re.findall(r"(?<![\d,.])([1-9]\d{2,3})(?![,.]?\d)", text)
+        prop, value, year = kind, int(dated[-1]) if dated else None, None
+
+    return {"sujet": subject, "propriete": prop, "valeur": value,
             "annee": year, "approximatif": bool(_APPROX.search(text))}
