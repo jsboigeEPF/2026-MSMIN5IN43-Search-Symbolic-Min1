@@ -41,12 +41,15 @@ def named_query(pairs):
 }}"""
 
 
-# Périmètre : entités ayant un code commune INSEE et sans date de dissolution.
+# Périmètre : entités ayant un code INSEE (P374) et sans date de dissolution, hors
+# arrondissements municipaux, reconnus à leur code (Paris 75101-75120, Marseille
+# 13201-13216, Lyon 69381-69389).
 COMMUNES = f"""SELECT ?item ?label ?value WHERE {{
   {{
     SELECT ?item (MAX(?population) AS ?value) WHERE {{
       ?item wdt:P374 ?insee ; wdt:P1082 ?population .
       FILTER(?population > 150000)
+      FILTER(!REGEX(?insee, "^(751(0[1-9]|1[0-9]|20)|132(0[1-9]|1[0-6])|6938[1-9])$"))
       FILTER NOT EXISTS {{ ?item wdt:P576 ?end . }}
     }}
     GROUP BY ?item

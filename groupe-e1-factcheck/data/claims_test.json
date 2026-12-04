@@ -119,7 +119,7 @@
    "position": 2,
    "facteur": 1,
    "symbole": "hab.",
-   "perimetre": "Périmètre : entités avec code commune INSEE, non dissoutes, de plus de 150 000 habitants."
+   "perimetre": "Périmètre : communes (code INSEE, non dissoutes, arrondissements municipaux de Paris, Lyon et Marseille exclus) de plus de 150 000 habitants."
   }
  },
  {

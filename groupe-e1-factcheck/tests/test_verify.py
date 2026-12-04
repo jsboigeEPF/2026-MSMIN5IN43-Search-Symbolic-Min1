@@ -1,10 +1,12 @@
 """Logique de verdict sur des lignes SPARQL fictives (aucun réseau)."""
 
 import json
+import re
 
 import pytest
 
-from factcheck.client import ServiceUnavailable
+from factcheck import queries
+from factcheck.client import ServiceUnavailable, SparqlClient
 from factcheck.export_web import ROOT
 from factcheck.verify import (entity_pairs, judge_comparison, judge_density, judge_difference, judge_ranking,
                               judge_value, verify_all)
@@ -180,3 +182,18 @@ def test_numbers_and_tolerance_are_written_in_french():
     result = judge_value({**SPEC, "valeur": 4805.59, "tolerance": 0.0001}, [row(4805.59)])
     assert result["valeur"] == "4 805,59 m"
     assert "Écart relatif minimal : 0,00 % (tolérance : 0,01 %)." in result["incertitudes"]
+
+
+def test_ranking_query_excludes_municipal_arrondissements_only():
+    pattern = re.search(r'REGEX\(\?insee, "(.+?)"\)', queries.COMMUNES)[1]
+    for code in ("75101", "75115", "75120", "13201", "13216", "69381", "69389"):
+        assert re.search(pattern, code)
+    for code in ("75056", "13055", "69123", "13202X", "97411"):
+        assert not re.search(pattern, code)
+
+
+def test_cached_ranking_contains_the_three_cities_and_no_arrondissement():
+    rows = SparqlClient().query(queries.COMMUNES)["rows"]
+    labels = [row["label"]["value"] for row in rows]
+    assert {"Paris", "Marseille", "Lyon"} <= set(labels)
+    assert not any("arrondissement" in label for label in labels)

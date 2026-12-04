@@ -477,9 +477,9 @@ window.RESULTS = [
  {
   "verdict": "infirme",
   "valeur": "1. Paris (2 103 778 hab.) ; 2. Marseille (886 040 hab.) ; 3. Lyon (519 127 hab.)",
-  "requete": "SELECT ?item ?label ?value WHERE {\n  {\n    SELECT ?item (MAX(?population) AS ?value) WHERE {\n      ?item wdt:P374 ?insee ; wdt:P1082 ?population .\n      FILTER(?population > 150000)\n      FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    }\n    GROUP BY ?item\n  }\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
+  "requete": "SELECT ?item ?label ?value WHERE {\n  {\n    SELECT ?item (MAX(?population) AS ?value) WHERE {\n      ?item wdt:P374 ?insee ; wdt:P1082 ?population .\n      FILTER(?population > 150000)\n      FILTER(!REGEX(?insee, \"^(751(0[1-9]|1[0-9]|20)|132(0[1-9]|1[0-6])|6938[1-9])$\"))\n      FILTER NOT EXISTS { ?item wdt:P576 ?end . }\n    }\n    GROUP BY ?item\n  }\n  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) IN (\"fr\", \"mul\")) }\n}\nORDER BY DESC(?value)",
   "incertitudes": [
-   "Périmètre : entités avec code commune INSEE, non dissoutes, de plus de 150 000 habitants.",
+   "Périmètre : communes (code INSEE, non dissoutes, arrondissements municipaux de Paris, Lyon et Marseille exclus) de plus de 150 000 habitants.",
    "Les valeurs comparées peuvent dater d'années différentes.",
    "Position trouvée pour Lyon : 3."
   ],
@@ -496,7 +496,7 @@ window.RESULTS = [
    "position": 2,
    "facteur": 1,
    "symbole": "hab.",
-   "perimetre": "Périmètre : entités avec code commune INSEE, non dissoutes, de plus de 150 000 habitants."
+   "perimetre": "Périmètre : communes (code INSEE, non dissoutes, arrondissements municipaux de Paris, Lyon et Marseille exclus) de plus de 150 000 habitants."
   }
  },
  {
