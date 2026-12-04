@@ -6,9 +6,9 @@
 
 | Membre | Contribution principale |
 |---|---|
-| Membre 1 | Spécifications SMT et génération automatique des données |
-| Membre 2 | Implémentation des validateurs Python et tests différentiels |
-| Membre 3 | Intégration, analyse et évaluation expérimentale |
+| LIU Yao | Spécifications SMT et génération automatique des données |
+| CHENG Zihao | Implémentation des validateurs Python et tests différentiels |
+| ZHAO Ruofan | Intégration, analyse et évaluation expérimentale |
 
 ## Sujet
 
