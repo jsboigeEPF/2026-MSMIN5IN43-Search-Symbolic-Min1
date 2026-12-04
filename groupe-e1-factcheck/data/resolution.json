@@ -1,0 +1,224 @@
+{
+ "A1": {
+  "roles": {
+   "principal": {
+    "libelle": "mont Blanc",
+    "classe": "Q8502"
+   }
+  },
+  "propriete": "P2044",
+  "unite": "Q11573",
+  "valeur": 4807.47,
+  "symbole": "m",
+  "annee": 2026,
+  "tolerance": 0.0001
+ },
+ "A2": {
+  "roles": {
+   "principal": {
+    "libelle": "France",
+    "classe": "Q6256"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 69100000,
+  "symbole": "habitants",
+  "annee": 2026
+ },
+ "A3": {
+  "roles": {
+   "principal": {
+    "libelle": "musée du Louvre",
+    "classe": "Q33506"
+   }
+  },
+  "propriete": "P1174",
+  "unite": "Q199",
+  "valeur": 8700000,
+  "symbole": "visiteurs",
+  "annee": 2024,
+  "tolerance": 0.01
+ },
+ "A4": {
+  "roles": {
+   "principal": {
+    "libelle": "Inde",
+    "classe": "Q6256"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 1429000000,
+  "symbole": "habitants",
+  "annee": 2023
+ },
+ "A5": {
+  "roles": {
+   "principal": {
+    "libelle": "Jabodetabek",
+    "classe": "Q1907114"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 42000000,
+  "symbole": "habitants",
+  "annee": 2025,
+  "tolerance": 0.03
+ },
+ "A7": {
+  "roles": {
+   "principal": {
+    "libelle": "Burj Khalifa",
+    "classe": "Q811979"
+   }
+  },
+  "propriete": "P2048",
+  "unite": "Q11573",
+  "valeur": 828,
+  "symbole": "m"
+ },
+ "A8": {
+  "roles": {
+   "principal": {
+    "libelle": "Lyon",
+    "classe": "Q484170"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 522228,
+  "symbole": "habitants",
+  "annee": 2020
+ },
+ "A9": {
+  "type": "ecart",
+  "roles": {
+   "gauche": {
+    "libelle": "viaduc de Millau",
+    "classe": "Q12280"
+   },
+   "droite": {
+    "libelle": "tour Eiffel",
+    "classe": "Q811979"
+   }
+  },
+  "propriete": "P2048",
+  "unite": "Q11573",
+  "valeur": 19,
+  "marge": 1,
+  "symbole": "m"
+ },
+ "A10": {
+  "roles": {
+   "principal": {
+    "libelle": "mont Blanc",
+    "classe": "Q8502"
+   }
+  },
+  "propriete": "P2044",
+  "unite": "Q11573",
+  "valeur": 4805.59,
+  "symbole": "m",
+  "annee": 2023,
+  "tolerance": 0.0001
+ },
+ "A11": {
+  "roles": {
+   "principal": {
+    "libelle": "Railleu",
+    "classe": "Q484170",
+    "departement": "Pyrénées-Orientales"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 23,
+  "symbole": "habitants",
+  "annee": 2023,
+  "ecrit": "23"
+ },
+ "A12": {
+  "roles": {
+   "principal": {
+    "libelle": "Planès",
+    "classe": "Q484170",
+    "departement": "Pyrénées-Orientales"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 57,
+  "symbole": "habitants",
+  "annee": 2023,
+  "ecrit": "57"
+ },
+ "A13": {
+  "roles": {
+   "principal": {
+    "libelle": "Seine-et-Marne",
+    "classe": "Q6465"
+   }
+  },
+  "propriete": "P1082",
+  "unite": "Q199",
+  "valeur": 1452399,
+  "symbole": "habitants",
+  "annee": 2022,
+  "ecrit": "1 452 399"
+ },
+ "A14": {
+  "roles": {
+   "principal": {
+    "libelle": "tour Pictet",
+    "classe": "Q811979"
+   }
+  },
+  "propriete": "P2048",
+  "unite": "Q11573",
+  "valeur": 91.6,
+  "symbole": "m",
+  "ecrit": "91,60"
+ },
+ "A16": {
+  "roles": {
+   "principal": {
+    "libelle": "musées du Vatican",
+    "classe": "Q33506"
+   }
+  },
+  "propriete": "P1174",
+  "unite": "Q199",
+  "valeur": 6800000,
+  "symbole": "visiteurs",
+  "annee": 2024,
+  "ecrit": "6,8 millions"
+ },
+ "A18": {
+  "roles": {
+   "principal": {
+    "libelle": "flèche de Notre-Dame de Paris",
+    "classe": "Q811979"
+   }
+  },
+  "propriete": "P2048",
+  "unite": "Q11573",
+  "valeur": 96,
+  "symbole": "m",
+  "ecrit": "96"
+ },
+ "A19": {
+  "roles": {
+   "principal": {
+    "libelle": "Ienisseï",
+    "classe": "Q4022"
+   }
+  },
+  "propriete": "P2043",
+  "unite": "Q11573",
+  "valeur": 5539000,
+  "symbole": "m",
+  "ecrit": "5 539"
+ }
+}
