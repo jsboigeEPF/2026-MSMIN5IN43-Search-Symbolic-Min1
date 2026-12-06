@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qui affirme quoi ?</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666; --line: #e7e7e7; --edge: #9a9a9a;
+  --multi: #0aac23; --single: #fbb315; --conflict: #dc3c3d; --past: #8a8a8a;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --line: #303030; --edge: #777777; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 1040px; margin: auto; }
+h1 { font-size: 24px; margin: 0; }
+.subtitle { color: var(--ink-2); margin: 2px 0 16px; }
+label { color: var(--ink-2); }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--edge);
+  border-radius: 6px; padding: 6px 10px; margin-left: 8px; max-width: 100%; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 16px;
+  overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--ink-2); font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+svg.graph { display: block; width: 100%; min-width: 820px; margin-top: 12px; }
+svg text { fill: var(--ink); font-size: 15px; }
+svg .small { fill: var(--ink-2); font-size: 12px; }
+svg .strong { font-weight: 600; }
+.box { fill: var(--surface); stroke: var(--edge); }
+.edge { fill: none; stroke: var(--edge); stroke-width: 2; }
+.edge.conflict { stroke: var(--conflict); }
+.dashed { stroke-dasharray: 2 5; stroke-linecap: round; }
+.old { opacity: .4; }
+.kept { stroke: var(--ink); stroke-width: 3; }
+.hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+.item { outline: none; }
+.item:hover .box, .item:focus .box { stroke: var(--ink); stroke-width: 2; }
+.item:hover .edge, .item:focus .edge { stroke-width: 4; }
+.badge text { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.badge.single text { fill: #0b0b0b; }
+.faded { opacity: .15; }
+#tip { position: fixed; display: none; pointer-events: none; max-width: 320px; background: var(--surface);
+  border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; font-size: 13px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / .2); }
+#tip b { display: block; font-size: 15px; }
+#tip div { color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 500; }
+summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Qui affirme quoi ?</h1>
+  <p class="subtitle" id="subtitle"></p>
+  <label>Film<select id="film"></select></label>
+  <div class="card">
+    <div class="legend" id="legend"></div>
+    <svg class="graph" id="graph" role="group" aria-label="Valeurs du film et sources qui les affirment"></svg>
+  </div>
+  <details class="card" open>
+    <summary>Toutes les affirmations sur ce film</summary>
+    <table><thead><tr><th>Propriété</th><th>Valeur</th><th>Source</th><th>Date (UTC)</th><th>Méthode</th>
+      <th>Confiance</th><th>Révision</th></tr></thead><tbody id="rows"></tbody></table>
+  </details>
+</main>
+<div id="tip" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const PROPERTY = { runtime: "Durée", releaseYear: "Année de sortie", oscarsWon: "Oscars gagnés",
+  director: "Réalisation", award: "Récompense" };
+const METHOD = { structured_field: "champ structuré", infobox_field: "infobox", table_parsing: "tableau",
+  free_text_regex: "texte libre" };
+const STATUS = { multi: ["✓", "Plusieurs sources d'accord"], single: ["1", "Une seule source"],
+  conflict: ["!", "Contradiction"], past: ["↺", "Ancienne valeur"] };
+const date = iso => iso.replace("T", " ").replace(/(:\d\d)?Z$/, "");
+const decimal = n => n.replace(".", ",");
+
+// Le texte passe toujours par textContent : les valeurs viennent de sources externes.
+function svg(tag, attributes = {}, text, parent) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;
+  if (parent) parent.append(node);
+  return node;
+}
+
+function badge(status, x, y, parent) {
+  const group = svg("g", { class: "badge " + status, transform: `translate(${x} ${y})` }, undefined, parent);
+  svg("circle", { r: 10, style: `fill: var(--${status})` }, undefined, group);
+  svg("text", { y: 4.5 }, STATUS[status][0], group);
+}
+
+function wrap(text, width) {
+  const lines = [""];
+  for (const word of text.split(" ")) {
+    if (lines.at(-1) && (lines.at(-1) + " " + word).length > width) lines.push("");
+    lines[lines.length - 1] = (lines.at(-1) + " " + word).trim();
+  }
+  return lines;
+}
+
+function interactive(node, title, lines) {
+  node.setAttribute("tabindex", 0);
+  node.setAttribute("role", "img");
+  node.setAttribute("aria-label", [title, ...lines].join(", "));
+  const show = (x, y) => {
+    const tip = $("tip"), strong = document.createElement("b");
+    strong.textContent = title;
+    tip.replaceChildren(strong, ...lines.map(line => {
+      const row = document.createElement("div");
+      row.textContent = line;
+      return row;
+    }));
+    tip.style.display = "block";
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8)) + "px";
+  };
+  const hide = () => { $("tip").style.display = "none"; };
+  node.addEventListener("pointermove", event => show(event.clientX, event.clientY));
+  node.addEventListener("pointerleave", hide);
+  node.addEventListener("focus", () => {
+    const box = node.getBoundingClientRect();
+    show(box.left + box.width / 2, box.top + box.height / 2);
+  });
+  node.addEventListener("blur", hide);
+}
+
+// Au survol d'une valeur ou d'une source, les liens des autres s'effacent.
+function highlight(node, matches) {
+  const set = on => document.querySelectorAll("[data-fact]").forEach(edge =>
+    edge.classList.toggle("faded", on && !matches(edge.dataset)));
+  for (const event of ["pointerenter", "focus"]) node.addEventListener(event, () => set(true));
+  for (const event of ["pointerleave", "blur"]) node.addEventListener(event, () => set(false));
+}
+
+function draw(film) {
+  const FACT = { x: 290, w: 330, h: 46 }, SOURCE = { x: 830, w: 150, h: 46 };
+  let y = 8, previous;
+  const facts = film.facts.map(fact => {
+    if (previous && previous !== fact.property) y += 14;
+    previous = fact.property;
+    const top = y;
+    y += FACT.h + 8;
+    return { ...fact, top, middle: top + FACT.h / 2 };
+  });
+  const height = Math.max(y, data.sources.length * 70);
+  const graph = $("graph");
+  graph.replaceChildren();
+  graph.setAttribute("viewBox", `0 0 1000 ${height}`);
+  const edges = svg("g", {}, undefined, graph);
+  const curve = (x1, y1, x2, y2) =>
+    `M${x1} ${y1} C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+  const sourceY = name => height * (data.sources.indexOf(name) + 0.5) / data.sources.length;
+
+  const title = wrap(film.title, 17), filmHeight = title.length * 20 + 40;
+  facts.forEach((fact, index) => {
+    const status = fact.status === "multi" ? `${fact.sources} sources d'accord`
+      : fact.status === "conflict" ? `Contradiction, ${fact.sources} source${fact.sources > 1 ? "s" : ""}`
+      : STATUS[fact.status][1];
+    svg("path", { class: "edge " + (fact.retained ? "kept" : "dashed"), "data-fact": index,
+      d: curve(180, height / 2, FACT.x, fact.middle) }, undefined, edges);
+
+    fact.claims.forEach(claim => {
+      const group = svg("g", { class: "item", "data-fact": index, "data-source": claim.source }, undefined, edges);
+      const d = curve(FACT.x + FACT.w, fact.middle, SOURCE.x, sourceY(claim.source));
+      svg("path", { class: `edge ${claim.current ? fact.status : "old"}`, d }, undefined, group);
+      svg("path", { class: "hit", d }, undefined, group);
+      const lines = [`Affirmé par ${claim.source}`, `Le ${date(claim.as_of)} UTC`,
+        `Méthode : ${METHOD[claim.method] || claim.method}`, `Confiance : ${decimal(claim.confidence)}`];
+      if (claim.revision) lines.push(`Révision : ${claim.revision}`);
+      if (!claim.current) lines.push("Ancien état de la source");
+      interactive(group, `${PROPERTY[fact.property]} : ${fact.value}`, lines);
+    });
+
+    const group = svg("g", { class: "item" }, undefined, graph);
+    svg("rect", { class: "box", x: FACT.x, y: fact.top, width: FACT.w, height: FACT.h, rx: 8 }, undefined, group);
+    badge(fact.status, FACT.x + 22, fact.middle, group);
+    svg("text", { class: "small", x: FACT.x + 42, y: fact.top + 18 }, PROPERTY[fact.property], group);
+    svg("text", { class: "strong", x: FACT.x + 42, y: fact.top + 36 }, fact.value, group);
+    svg("text", { class: "small", x: FACT.x + FACT.w - 12, y: fact.top + 18, "text-anchor": "end" }, status, group);
+    if (fact.retained) svg("text", { class: "small strong", x: FACT.x + FACT.w - 12, y: fact.top + 36,
+      "text-anchor": "end" }, "Valeur retenue", group);
+    interactive(group, `${PROPERTY[fact.property]} : ${fact.value}`, [status,
+      ...(data.resolved ? [fact.retained ? "Valeur retenue (assertée)" : "Non retenue (seulement réifiée)"] : []),
+      ...fact.claims.map(c => `${c.source}, le ${date(c.as_of)}, confiance ${decimal(c.confidence)}`)]);
+    highlight(group, edge => edge.fact === String(index));
+  });
+
+  svg("rect", { class: "box", x: 10, y: height / 2 - filmHeight / 2, width: 170, height: filmHeight, rx: 8 },
+    undefined, graph);
+  title.forEach((line, i) => svg("text", { class: "strong", x: 95, y: height / 2 - filmHeight / 2 + 25 + i * 20,
+    "text-anchor": "middle" }, line, graph));
+  svg("text", { class: "small", x: 95, y: height / 2 + filmHeight / 2 - 12, "text-anchor": "middle" }, film.id, graph);
+
+  data.sources.forEach(name => {
+    const count = facts.flatMap(f => f.claims).filter(c => c.source === name).length;
+    const group = svg("g", { class: "item" }, undefined, graph), top = sourceY(name) - SOURCE.h / 2;
+    svg("rect", { class: "box", x: SOURCE.x, y: top, width: SOURCE.w, height: SOURCE.h, rx: 23 }, undefined, group);
+    svg("text", { class: "strong", x: SOURCE.x + SOURCE.w / 2, y: top + 20, "text-anchor": "middle" }, name, group);
+    const label = count ? `${count} affirmation${count > 1 ? "s" : ""}` : "ne dit rien";
+    svg("text", { class: "small", x: SOURCE.x + SOURCE.w / 2, y: top + 36, "text-anchor": "middle" }, label, group);
+    interactive(group, name, [`${label} sur ce film`]);
+    highlight(group, edge => edge.source === name);
+  });
+
+  $("rows").replaceChildren(...facts.flatMap(fact => fact.claims.map(c => {
+    const row = document.createElement("tr");
+    for (const text of [PROPERTY[fact.property], fact.value + (c.current ? "" : " (ancien état)"), c.source,
+      date(c.as_of), METHOD[c.method] || c.method, decimal(c.confidence), c.revision || "—"]) {
+      row.insertCell().textContent = text;
+    }
+    return row;
+  })));
+}
+
+$("subtitle").textContent = `Graphe ${data.graph}, ${data.films.length} films`;
+const used = new Set(data.films.flatMap(film => film.facts.map(fact => fact.status)));
+for (const [status, [, label]] of Object.entries(STATUS).filter(([status]) => used.has(status))) {
+  const item = document.createElement("span"), icon = svg("svg", { width: 20, height: 20, "aria-hidden": true });
+  badge(status, 10, 10, icon);
+  item.append(icon, label);
+  $("legend").append(item);
+}
+for (const [style, label] of [["dashed", "Affirmé, pas asserté"], ...(data.resolved ? [["kept", "Retenu (asserté)"]] : [])]) {
+  const item = document.createElement("span"), icon = svg("svg", { width: 34, height: 20, "aria-hidden": true });
+  svg("path", { class: "edge " + style, d: "M2 10H32" }, undefined, icon);
+  item.append(icon, label);
+  $("legend").append(item);
+}
+data.films.forEach((film, i) => $("film").add(new Option(
+  film.title + (film.conflicts ? ` (${film.conflicts} contradiction${film.conflicts > 1 ? "s" : ""})` : ""), i)));
+$("film").addEventListener("change", event => draw(data.films[event.target.value]));
+if (data.films.length) {
+  const first = Math.max(0, data.films.findIndex(film => film.conflicts));
+  $("film").value = first;
+  draw(data.films[first]);
+}
+</script>
+</body>
+</html>
