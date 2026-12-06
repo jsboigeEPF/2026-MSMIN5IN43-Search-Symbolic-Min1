@@ -1,9 +1,12 @@
 """Moissonneur Wikidata (lot A). Interface commune : harvest/__init__.py et CONTRATS.md §2.
 
     python -m provenance.harvest.wikidata [--films data/sample/films.csv] [--out …] [--cache …]
+        les fiches d'aujourd'hui -> data/raw/claims/wikidata.jsonl
+    python -m provenance.harvest.wikidata --as-of 2024-01-01
+        les fiches telles qu'elles étaient ce jour-là à 0 h UTC -> data/raw/claims/wikidata_2024-01-01.jsonl
 
 On lit les fiches avec l'API Wikidata (wbgetentities) et pas avec le service SPARQL, souvent saturé.
-Cache : data/raw/wikidata/<qid>.json = {"as_of": …, "response": <fiche brute>}.
+Cache : data/raw/wikidata/<qid>.json = {"as_of": …, "response": <fiche brute>}, et un sous-dossier par date passée.
 Une fiche déjà en cache n'est jamais redemandée ; pour rafraîchir les données, supprimer le dossier.
 """
 import argparse
@@ -11,6 +14,7 @@ import csv
 import json
 import sys
 import time
+from datetime import date
 from pathlib import Path
 
 import requests
@@ -57,6 +61,13 @@ def get_json(url, params):
     return data
 
 
+def save(path, as_of, response):
+    """Écrit à côté puis renomme : une coupure ne laisse jamais une fiche à moitié écrite."""
+    draft = path.with_suffix(".tmp")
+    draft.write_text(json.dumps({"as_of": as_of, "response": response}, ensure_ascii=False), encoding="utf-8")
+    draft.replace(path)
+
+
 def fetch(qids, props, cache):
     """{qid: entrée de cache} ; n'appelle Wikidata que pour les fiches absentes du cache.
 
@@ -76,15 +87,36 @@ def fetch(qids, props, cache):
             answered |= names
             if "missing" not in entity:
                 for qid in names:
-                    text = json.dumps({"as_of": as_of, "response": entity}, ensure_ascii=False)
-                    # écrire à côté puis renommer : une coupure ne laisse jamais une fiche à moitié écrite
-                    draft = cache / f"{qid}.tmp"
-                    draft.write_text(text, encoding="utf-8")
-                    draft.replace(cache / f"{qid}.json")
+                    save(cache / f"{qid}.json", as_of, entity)
         if answered != set(batch):
             raise RuntimeError(f"Wikidata : réponse incomplète, il manque {sorted(set(batch) - answered)}")
     paths = {q: cache / f"{q}.json" for q in qids}
     return {q: json.loads(p.read_text(encoding="utf-8")) for q, p in paths.items() if p.exists()}
+
+
+def fetch_past(qids, day, cache):
+    """Comme fetch(), mais chaque fiche est lue dans sa dernière révision avant `day` (AAAA-MM-JJ, 0 h UTC).
+
+    as_of est la date de cette révision (CONTRATS.md §2). Une fiche créée plus tard est absente du résultat."""
+    folder, entries = cache / day, {}
+    folder.mkdir(parents=True, exist_ok=True)
+    for qid in dict.fromkeys(qids):
+        path = folder / f"{qid}.json"
+        if not path.exists():
+            # pour une date passée, l'API n'accepte qu'une fiche par requête
+            page = get_json(API, {"action": "query", "format": "json", "formatversion": 2, "titles": qid,
+                                  "prop": "revisions", "rvprop": "ids|timestamp|content", "rvslots": "main",
+                                  "rvstart": f"{day}T00:00:00Z", "rvlimit": 1})["query"]["pages"][0]
+            if page.get("revisions"):
+                revision = page["revisions"][0]
+                entity = json.loads(revision["slots"]["main"]["content"])
+                save(path, revision["timestamp"], {**entity, "lastrevid": revision["revid"]})
+            else:
+                save(path, None, None)  # pas encore créée : on le note pour ne pas redemander
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        if entry["response"]:
+            entries[qid] = entry
+    return entries
 
 
 # --- 2. Lire une fiche ------------------------------------------------------------------------
@@ -136,10 +168,14 @@ def parse(film, entry, names, oscars):
             for prop, value in facts]
 
 
-def harvest(films, cache=None):
-    """Affirmations Wikidata pour les films donnés (lignes de films.csv)."""
+def harvest(films, cache=None, as_of=None):
+    """Affirmations Wikidata pour les films donnés (lignes de films.csv), aujourd'hui ou à une date passée (AAAA-MM-JJ).
+
+    Pour une date passée, seules les fiches des films sont anciennes. Les noms des réalisateurs et la liste des
+    Oscars restent ceux d'aujourd'hui : renommer une personne ne doit pas passer pour un changement du film."""
     cache = cache or CACHE
-    entries = fetch([f["qid"] for f in films], "info|claims", cache)
+    qids = [f["qid"] for f in films]
+    entries = fetch_past(qids, as_of, cache) if as_of else fetch(qids, "info|claims", cache)
     entities = [e["response"] for e in entries.values()]
     # Une fiche de film ne contient que les QID de ses réalisateurs et de ses prix : on va lire ces fiches aussi
     directors = fetch([q for e in entities for q in items(e, DIRECTOR)], "labels", cache)
@@ -150,7 +186,8 @@ def harvest(films, cache=None):
     for film in films:
         entry = entries.get(film["qid"])
         if entry is None or film["imdb_id"] not in values(entry["response"], IMDB_ID):
-            print(f"wikidata : film ignoré, {film['qid']} n'est pas la fiche de {film['imdb_id']}", file=sys.stderr)
+            when = f"au {as_of}, {film['qid']} n'était pas encore" if as_of else f"{film['qid']} n'est pas"
+            print(f"wikidata : film ignoré, {when} la fiche de {film['imdb_id']}", file=sys.stderr)
             continue
         claims += parse(film, entry, names, oscars)
     return claims
@@ -163,21 +200,30 @@ def coverage(claims, films):
     return {"films": share(claims), **{p: share([c for c in claims if c["property"] == p]) for p in PROPERTIES}}
 
 
+def past_day(text):
+    """Vérifie une date de la ligne de commande : AAAA-MM-JJ, pas dans le futur."""
+    if date.fromisoformat(text) > date.today():
+        raise ValueError
+    return date.fromisoformat(text).isoformat()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Moissonne Wikidata pour les films du périmètre (contrat C1).")
     parser.add_argument("--films", type=Path, default=FILMS)
-    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--as-of", type=past_day, metavar="AAAA-MM-JJ", help="lire les fiches telles qu'à cette date")
+    parser.add_argument("--out", type=Path, help=f"défaut : {OUT.name}, ou wikidata_<date>.jsonl avec --as-of")
     parser.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args(argv)
     with open(args.films, encoding="utf-8") as f:
         films = list(csv.DictReader(f))
     try:
-        claims = harvest(films, cache=args.cache)
+        claims = harvest(films, cache=args.cache, as_of=args.as_of)
     except (RuntimeError, requests.RequestException) as e:
         sys.exit(f"wikidata : arrêt, {e}. Les fiches déjà en cache sont conservées : relancer reprendra où on s'est arrêté.")
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    write_jsonl(claims, args.out)
-    print(f"wikidata : {len(claims)} affirmations -> {args.out}")
+    out = args.out or (OUT.with_name(f"wikidata_{args.as_of}.jsonl") if args.as_of else OUT)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_jsonl(claims, out)
+    print(f"wikidata : {len(claims)} affirmations -> {out}")
     print("couverture : " + ", ".join(f"{k} {v:.0%}" for k, v in coverage(claims, films).items()))
 
 

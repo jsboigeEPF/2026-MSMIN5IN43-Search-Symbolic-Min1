@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 
 import pytest
+from pyoxigraph import Store
 
+from provenance import build, queries
 from provenance.claims import EX, read_jsonl
 from provenance.harvest import wikidata
 
@@ -17,8 +19,20 @@ OPPENHEIMER = {"imdb_id": "tt15398776", "qid": "Q108839994", "title": "Oppenheim
 MINUTE, SECOND = "Q7727", "Q11574"
 
 
+def revision(qid, revid, timestamp, **claims):
+    """Ancienne révision d'une fiche, au format de l'API : la fiche d'aujourd'hui, avec d'autres valeurs."""
+    entity = {"id": qid, "claims": {**ENTITIES[qid]["claims"], **claims}}
+    return {"revid": revid, "timestamp": timestamp, "slots": {"main": {"content": json.dumps(entity)}}}
+
+
 @pytest.fixture
-def fake_api(monkeypatch):
+def past():
+    """{qid: révision} que renvoie la fausse API pour une date passée."""
+    return {}
+
+
+@pytest.fixture
+def fake_api(monkeypatch, past):
     """Remplace Wikidata par `entities` ; chaque appel est noté dans `calls` (liste de QID)."""
     entities, calls = dict(ENTITIES), []
 
@@ -35,6 +49,10 @@ def fake_api(monkeypatch):
             pass
 
     def get(url, params, headers, timeout):
+        if params["action"] == "query":  # une fiche à une date passée
+            calls.append((params["titles"], params["rvstart"]))
+            revisions = {"revisions": [past[params["titles"]]]} if params["titles"] in past else {}
+            return Response({"query": {"pages": [{"title": params["titles"], **revisions}]}})
         qids = params["ids"].split("|")
         calls.append(qids)
         return Response({"entities": {q: entities.get(q, {"id": q, "missing": ""}) for q in qids}})
@@ -188,3 +206,51 @@ def test_main_ecrit_un_jsonl_conforme(fake_api, tmp_path, capsys):
     wikidata.main(["--films", str(films), "--out", str(out), "--cache", str(tmp_path / "cache")])
     assert len(read_jsonl(out)) == 5
     assert "films 100%" in capsys.readouterr().out
+
+
+# --- Date passée (--as-of) ---
+
+def test_date_passee(fake_api, past, tmp_path, capsys):
+    """Oppenheimer avant ses Oscars ; la fiche de Parasite n'existe pas encore."""
+    past["Q108839994"] = revision("Q108839994", 2039643879, "2023-12-29T07:02:57Z", P166=[])
+    claims = wikidata.harvest([OPPENHEIMER, PARASITE], cache=tmp_path, as_of="2024-01-01")
+    assert ("oscarsWon", "0") in facts(claims) and ("director", EX + "person_christopher_nolan") in facts(claims)
+    assert {(c["entity_id"], c["as_of"], c["source_revision"]) for c in claims} == {
+        ("tt15398776", "2023-12-29T07:02:57Z", "2039643879")}
+    assert "au 2024-01-01, Q61448040 n'était pas encore la fiche de tt6751668" in capsys.readouterr().err
+
+
+def test_date_passee_relance_hors_ligne_et_cache_separe(fake_api, past, tmp_path):
+    _, calls = fake_api
+    past["Q108839994"] = revision("Q108839994", 1, "2023-12-29T07:02:57Z", P166=[])
+    first = wikidata.harvest([OPPENHEIMER, PARASITE], cache=tmp_path, as_of="2024-01-01")
+    assert ("Q108839994", "2024-01-01T00:00:00Z") in calls
+    calls.clear()
+    assert wikidata.harvest([OPPENHEIMER, PARASITE], cache=tmp_path, as_of="2024-01-01") == first
+    assert calls == []  # même la fiche inexistante n'est pas redemandée
+    assert ("oscarsWon", "4") in facts(wikidata.harvest([OPPENHEIMER], cache=tmp_path))  # l'état actuel est intact
+
+
+def test_la_requete_changements_voit_les_oscars_d_oppenheimer(fake_api, past, tmp_path):
+    past["Q108839994"] = revision("Q108839994", 1, "2023-12-29T07:02:57Z", P166=[])
+    store = Store()
+    store.extend(build.build(wikidata.harvest([OPPENHEIMER], cache=tmp_path, as_of="2024-01-01")
+                             + wikidata.harvest([OPPENHEIMER], cache=tmp_path)))
+    changes = queries.run(store, "changements", prop="oscarsWon")
+    assert [(r["change"], r["value"]) for r in changes] == [("disparue", "0"), ("apparue", "4")]
+
+
+@pytest.mark.parametrize("day", ["2999-01-01", "01/01/2024"])
+def test_date_refusee(day, capsys):
+    with pytest.raises(SystemExit):
+        wikidata.main(["--as-of", day])
+    assert "--as-of" in capsys.readouterr().err
+
+
+def test_main_date_passee_n_ecrase_pas_la_moisson_actuelle(fake_api, past, tmp_path, monkeypatch):
+    monkeypatch.setattr(wikidata, "OUT", tmp_path / "wikidata.jsonl")
+    past["Q61448040"] = revision("Q61448040", 1, "2023-12-29T07:02:57Z")
+    films = tmp_path / "films.csv"
+    films.write_text("imdb_id,qid,title,enwiki\ntt6751668,Q61448040,Parasite,Parasite (2019 film)\n", encoding="utf-8")
+    wikidata.main(["--films", str(films), "--cache", str(tmp_path / "cache"), "--as-of", "2024-01-01"])
+    assert [p.name for p in tmp_path.glob("*.jsonl")] == ["wikidata_2024-01-01.jsonl"]

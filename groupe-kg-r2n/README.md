@@ -39,6 +39,13 @@ python -m provenance --offline   # la même chose sans réseau, sur les affirmat
 
 La première moisson prend plusieurs minutes, car Wikimedia limite le nombre de requêtes ; les suivantes lisent le cache. Si une source est en panne (par exemple OMDb sans clé), le pipeline garde sa dernière moisson ou continue sans elle, et le signale à la fin. Les graphes sont écrits dans `data/raw/` et la page de visualisation dans `outputs/graphe.html`.
 
+**Ajouter un état passé** de Wikidata, pour la question « qu'est-ce qui a changé ? ». Le pipeline prend ensuite ce fichier en compte tout seul :
+
+```bash
+python -m provenance.harvest.wikidata --as-of 2024-01-01
+python -m provenance --offline
+```
+
 **Interroger le graphe** avec les quatre requêtes de [`src/provenance/queries/`](src/provenance/queries/) :
 
 ```bash
