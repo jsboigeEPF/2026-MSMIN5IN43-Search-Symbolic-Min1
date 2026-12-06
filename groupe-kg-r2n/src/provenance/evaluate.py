@@ -1,7 +1,7 @@
 """Évaluation de la résolution (lot B, T33-T34). Protocole : README, section « Résultats et évaluation ».
 
-    python -m provenance.evaluate sheet [affirmations.jsonl …] [--size 100] [--out data/sample/gold_template.csv]
-        feuille d'annotation : un échantillon des contradictions, à remplir par deux annotateurs
+    python -m provenance.evaluate sheet [affirmations.jsonl …] [--size N] [--out data/sample/gold_template.csv]
+        feuille d'annotation : les contradictions dans un ordre aléatoire, à remplir par deux annotateurs
     python -m provenance.evaluate agree feuille_a.csv feuille_b.csv [--out data/sample/gold.csv]
         accord entre annotateurs ; le jeu de référence garde les items où ils sont d'accord
     python -m provenance.evaluate score [--resolved data/raw/resolved.csv] [--gold data/sample/gold.csv]
@@ -39,12 +39,13 @@ def write_csv(rows, path, fields):
         writer.writerows(rows)
 
 
-def annotation_sheet(claims, films, size=100, seed=0):
-    """Échantillon aléatoire (graine fixe) des items en contradiction, à annoter."""
+def annotation_sheet(claims, films, size=None, seed=0):
+    """Les items en contradiction (au plus `size`), dans un ordre aléatoire à graine fixe : un annotateur
+    qui s'arrête en cours de route laisse quand même un échantillon aléatoire."""
     by_id = {f["imdb_id"]: f for f in films}
     contested = sorted((key, values) for key, values in resolve.candidates(claims).items() if len(values) > 1)
-    if len(contested) > size:
-        contested = sorted(random.Random(seed).sample(contested, size))
+    random.Random(seed).shuffle(contested)
+    contested = contested[:size]
     rows = []
     for (entity_id, prop), values in contested:
         film = by_id.get(entity_id, {})
@@ -136,7 +137,7 @@ def main(argv=None):
     p = sub.add_parser("sheet", help="feuille d'annotation des contradictions")
     p.add_argument("claims", nargs="*", type=Path)
     p.add_argument("--films", type=Path, default=FILMS)
-    p.add_argument("--size", type=int, default=100)
+    p.add_argument("--size", type=int, default=None, help="défaut : toutes les contradictions")
     p.add_argument("--out", type=Path, default=SHEET)
     p = sub.add_parser("agree", help="accord entre deux annotateurs, jeu de référence")
     p.add_argument("sheet_a", type=Path)

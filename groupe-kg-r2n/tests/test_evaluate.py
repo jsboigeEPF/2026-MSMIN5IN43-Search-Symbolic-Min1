@@ -29,7 +29,7 @@ def films():
 
 def test_feuille_d_annotation(claims, films):
     rows = evaluate.annotation_sheet(claims, films)
-    assert [(r["entity_id"], r["property"]) for r in rows] == sorted((g["entity_id"], g["property"]) for g in GOLD)
+    assert sorted((r["entity_id"], r["property"]) for r in rows) == sorted((g["entity_id"], g["property"]) for g in GOLD)
     parasite = next(r for r in rows if r["entity_id"] == "tt6751668")
     assert parasite["candidates"] == "131 (wikidata) | 132 (omdb, wikipedia)"
     assert parasite["title"] == "Parasite"
