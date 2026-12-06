@@ -20,6 +20,7 @@ def test_notebook_s_execute_de_bout_en_bout(tmp_path, monkeypatch):
     monkeypatch.setenv("PROVENANCE_DEMO", "1")
     monkeypatch.setenv("PROVENANCE_GOLD", str(gold))
     monkeypatch.delenv("PROVENANCE_GRAPH", raising=False)
+    monkeypatch.setenv("PROVENANCE_OUTPUTS", str(tmp_path))
     notebook = nbformat.read(NOTEBOOK, as_version=4)
     NotebookClient(notebook, timeout=120, kernel_name="python3",
                    resources={"metadata": {"path": str(NOTEBOOK.parent)}}).execute()
