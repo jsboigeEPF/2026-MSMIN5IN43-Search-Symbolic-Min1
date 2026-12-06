@@ -142,3 +142,26 @@ def test_main_ecrit_un_jsonl_conforme(no_network, tmp_path, capsys):
     omdb.main(["--films", str(films), "--out", str(out), "--cache", str(cache)])
     assert len(read_jsonl(out)) == 8
     assert "films 100%" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("failure", [
+    omdb.requests.ConnectionError("Max retries exceeded with url: /?i=tt6751668&apikey=CLE_SECRETE"),
+    omdb.requests.Timeout("Read timed out. (url: /?apikey=CLE_SECRETE)"),
+    ValueError("réponse HTML illisible"),  # page d'erreur au lieu de JSON
+])
+def test_coupure_reseau_n_affiche_jamais_la_cle(monkeypatch, tmp_path, capsys, failure):
+    def get(url, params, timeout):
+        if isinstance(failure, ValueError):
+            return type("Html", (), {"json": lambda self: (_ for _ in ()).throw(failure)})()
+        raise failure
+    monkeypatch.setattr(omdb.requests, "get", get)
+    monkeypatch.setattr(omdb, "api_key", lambda: "CLE_SECRETE")
+    with pytest.raises(RuntimeError) as error:
+        omdb.fetch("tt6751668", "CLE_SECRETE", tmp_path)
+    assert "CLE_SECRETE" not in str(error.value)
+    assert error.value.__cause__ is None and error.value.__suppress_context__  # rien dans la trace
+    films = tmp_path / "films.csv"
+    films.write_text("imdb_id,qid,title,enwiki\ntt6751668,Q61448040,Parasite,Parasite (2019 film)\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as stop:
+        omdb.main(["--films", str(films), "--out", str(tmp_path / "out.jsonl"), "--cache", str(tmp_path / "c")])
+    assert "CLE_SECRETE" not in str(stop.value) + capsys.readouterr().err

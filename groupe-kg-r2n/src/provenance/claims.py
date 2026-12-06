@@ -27,7 +27,7 @@ PROPERTIES = {
 
 AWARDS = {EX + "OscarBestPicture"}
 
-# Valeurs provisoires, propriétaire : lot B (Rémi). Figées au RDV 2 avec la règle C4.
+# Propriétaire : lot B (Rémi). Figées le 6 décembre avec la règle C4, avant l'annotation du jeu de référence.
 SOURCES = {  # nom -> (IRI, fiabilité a priori)
     "wikidata": (EX + "Wikidata", 0.9),
     "wikipedia": (EX + "Wikipedia", 0.85),

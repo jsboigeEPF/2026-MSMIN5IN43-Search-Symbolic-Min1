@@ -53,13 +53,14 @@ def fetch(imdb_id, key, cache):
         return json.loads(path.read_text(encoding="utf-8"))
     if not key:
         raise RuntimeError(f"{imdb_id} absent du cache et pas de clé : renseigner OMDB_API_KEY dans .env")
-    response = requests.get(API, params={"i": imdb_id, "apikey": key}, timeout=15)
-    time.sleep(PAUSE)
     try:
+        response = requests.get(API, params={"i": imdb_id, "apikey": key}, timeout=15)
         data = response.json()
-    except ValueError:
-        response.raise_for_status()
-        raise
+    except (requests.RequestException, ValueError) as e:
+        # Le message de requests contient l'URL, donc la clé : on ne le montre jamais, et `from None`
+        # l'enlève aussi de la trace d'erreur.
+        raise RuntimeError(f"{imdb_id} : OMDb injoignable ou réponse illisible ({type(e).__name__})") from None
+    time.sleep(PAUSE)
     if data.get("Response") != "True":
         error = data.get("Error", "réponse vide")
         if "key" in error.lower() or "limit" in error.lower():

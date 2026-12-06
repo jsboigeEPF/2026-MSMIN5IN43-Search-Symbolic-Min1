@@ -12,7 +12,7 @@ En bref :
 | C1 Affirmations | [`src/provenance/claims.py`](src/provenance/claims.py), §2 à §4 ci-dessous | Proposé, testé |
 | C2 Périmètre | [`data/sample/films.csv`](data/sample/films.csv), §1 | Liste complète : 201 films, produite par `harvest/films.py` |
 | C3 Jeu d'exemple | [`tests/fixtures/`](tests/fixtures/), §6 | Proposé, testé |
-| C4 Résolution | README, §7 | À rédiger par Rémi avant le RDV 1 |
+| C4 Résolution | README, section « Règle de résolution (C4) », §7 | Figée le 6 décembre, avant l'annotation |
 
 ---
 
@@ -128,7 +128,7 @@ Exemple, tiré de `tests/fixtures/mini.ttl` :
 | omdb | 0,8 | | table_parsing | 0,8 |
 | dbpedia | 0,8 | | free_text_regex | 0,6 |
 
-Ces valeurs sont **provisoires**. Elles appartiennent au lot B (Rémi), qui les justifie et les fige avec la règle C4 au RDV 2. Les changer impose de régénérer `mini.ttl`.
+Ces valeurs sont **figées depuis le 6 décembre**, avec la règle C4, avant l'annotation du jeu de référence : les ajuster après avoir vu les bonnes réponses fausserait l'évaluation. Elles appartiennent au lot B (Rémi). Les changer imposerait de régénérer `mini.ttl`.
 
 ---
 
@@ -166,15 +166,15 @@ Pour le lot A, le test de `build.py` se résume donc à `set(build(mini.jsonl)) 
 
 ---
 
-## 7. C4 : la règle de résolution (à rédiger par Rémi)
+## 7. C4 : la règle de résolution (figée le 6 décembre)
 
-À écrire dans le README avant le RDV 1, puis à figer au RDV 2. Le vérificateur (lot C) la réimplémente **à partir du texte seul**. Elle doit préciser :
+Rédigée dans le README (section « Règle de résolution (C4) ») et figée le 6 décembre, avant l'annotation du jeu de référence. Le vérificateur (lot C) la réimplémente **à partir du texte seul**. Elle doit préciser :
 
 - les stratégies : vote majoritaire (la baseline), priorité de source, confiance maximale, vote pondéré, valeur la plus récente ;
 - la formule de la stratégie principale et le traitement des égalités ;
 - le format de sortie `resolved.csv` : `entity_id, property, value, score, strategy`, une ligne par (film, propriété fonctionnelle, stratégie). Les valeurs de la stratégie principale sont ensuite assertées dans le graphe final par le pipeline (lot A).
 
-À savoir dès maintenant : avec les valeurs provisoires du §4, une combinaison 1 − Π(1 − cᵢ) retient **4** Oscars pour Oppenheimer (Wikidata seul, 0,9) contre 7 (Wikipédia et OMDb, 0,834), alors que la bonne réponse est 7. La règle doit donc tenir compte du fait qu'une source structurée peut être **incomplète** sur un décompte.
+À savoir : avec les valeurs du §4, une combinaison 1 − Π(1 − cᵢ) retient **4** Oscars pour Oppenheimer (Wikidata seul, 0,9) contre 7 (Wikipédia et OMDb, 0,834), alors que la bonne réponse est 7. La règle doit donc tenir compte du fait qu'une source structurée peut être **incomplète** sur un décompte.
 
 ---
 

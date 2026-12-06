@@ -76,7 +76,7 @@ Indiquez les résultats obtenus et les cas d'échec couverts.
 
 ## Règle de résolution (C4)
 
-> **Brouillon du 6 décembre** (lot B, Rémi), à figer au RDV 2. Le code est dans [`src/provenance/resolve.py`](src/provenance/resolve.py), les tests dans [`tests/test_resolve.py`](tests/test_resolve.py). **Le vérificateur (lot C) réimplémente cette règle à partir de ce texte seul.**
+> **Figée le 6 décembre** (lot B, Rémi), **avant l'annotation du jeu de référence** : on ne la modifie plus, pour ne pas l'ajuster sur les bonnes réponses. Elle est validée sur les données réelles : le vérificateur indépendant du lot C retrouve exactement les 602 valeurs qu'elle retient sur les 201 films. Le code est dans [`src/provenance/resolve.py`](src/provenance/resolve.py), les tests dans [`tests/test_resolve.py`](tests/test_resolve.py). **Le vérificateur (lot C) réimplémente cette règle à partir de ce texte seul.**
 
 ### Entrée
 
@@ -161,7 +161,7 @@ Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0
 
 ### Protocole
 
-1. **Échantillon.** `python -m provenance.evaluate sheet` tire au hasard, avec une graine fixe, jusqu'à 100 items **en contradiction** dans la vue courante. Le résultat est `data/sample/gold_template.csv`.
+1. **Échantillon.** `python -m provenance.evaluate sheet` écrit **toutes** les contradictions de la vue courante (158 sur les données du 6 décembre) dans `data/sample/gold_template.csv`, **dans un ordre aléatoire** à graine fixe. Si le temps manque, s'arrêter n'importe où laisse un échantillon aléatoire. Annoter toutes les lignes reste préférable : `majority` et `accu` ne divergent que sur 7 contradictions, donc un petit échantillon ne permettrait pas de les départager.
 2. **Annotation indépendante.** Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
 3. **Accord.** `python -m provenance.evaluate agree gold_nicolas.csv gold_nassim.csv` donne le pourcentage d'accord sur la valeur vraie et le kappa de Cohen sur le type de contradiction. Il écrit `data/sample/gold.csv` avec les seuls items où les deux annotateurs donnent la même valeur, hors « ? ». Les désaccords sont listés, pour être discutés puis corrigés dans les feuilles.
 4. **Mesure.** `python -m provenance.evaluate score` compare `resolved.csv` à `gold.csv`, pour chaque stratégie :
@@ -215,7 +215,7 @@ Ce qu'on en retient :
 - les graphes nommés sont les plus compacts et les plus rapides, mais avec 546 graphes pour 2 493 affirmations (environ un par film et par source), ils ne peuvent pas annoter une affirmation isolément ;
 - seul RDF-star donne à la fois une annotation par affirmation et la syntaxe la plus directe pour la question « qui affirme ce fait ? ».
 
-Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On s'attend donc à presque un graphe par (film, source), ce qui réduirait cet avantage. C'est à mesurer.
+Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On obtient donc 546 graphes nommés pour 2 493 affirmations, soit à peu près un par film et par source (voir le tableau ci-dessous). Les graphes nommés restent pourtant les plus compacts, parce que leurs faits ne sont pas réifiés.
 
 ### Résultats
 
