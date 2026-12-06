@@ -1,0 +1,18 @@
+"""Provenance multi-sources avec RDF-star (projet E2, groupe-kg-r2n).
+
+Lire d'abord ../../AGENTS.md puis ../../CONTRATS.md. Carte du package :
+
+    claims.py            contrat C1 : format des affirmations          existe   (tous, PR à 3)
+    harvest/wikidata.py  moissonneur Wikidata + périmètre complet      à créer  (lot A, Nicolas)
+    harvest/omdb.py      moissonneur OMDb                              à créer  (lot B, Rémi)
+    harvest/wikipedia.py moissonneur Wikipédia (anglais)               à créer  (lot C, Nassim)
+    build.py             affirmations -> graphe RDF-star               à créer  (lot A)
+    queries/*.rq         requêtes SPARQL-star                          à créer  (lot A)
+    __main__.py          commande unique du pipeline                   à créer  (lot A)
+    resolve.py           règle de confiance, stratégies -> resolved.csv à créer (lot B)
+    evaluate.py          précision vs baseline, comparaison encodages  à créer  (lot B)
+    verify.py            vérificateur indépendant, Python pur          à créer  (lot C)
+    viz.py               visualisation du graphe annoté                à créer  (lot C)
+
+Flux : harvest/* -> data/raw/claims/<source>.jsonl -> build -> graphe -> queries / resolve / verify.
+"""

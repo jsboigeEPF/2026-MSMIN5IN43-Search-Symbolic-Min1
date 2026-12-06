@@ -1,0 +1,31 @@
+{
+  "_doc": "Contrat C3 : réponses attendues sur mini.jsonl / mini.ttl, écrites à la main selon les définitions de CONTRATS.md §5 (vue courante). Les listes sont triées.",
+  "who_asserts": {
+    "entity_id": "tt6751668",
+    "property": "award",
+    "value": "http://example.org/OscarBestPicture",
+    "answer": [
+      {"source": "wikidata", "as_of": "2026-12-07T10:00:00Z", "confidence": 0.9},
+      {"source": "wikipedia", "as_of": "2026-12-07T10:05:00Z", "confidence": 0.68}
+    ]
+  },
+  "mono_source": [
+    {"entity_id": "tt0375679", "property": "director", "value": "http://example.org/person_bobby_moresco", "source": "omdb"},
+    {"entity_id": "tt0375679", "property": "releaseYear", "value": "2005", "source": "wikipedia"},
+    {"entity_id": "tt15398776", "property": "oscarsWon", "value": "4", "source": "wikidata"},
+    {"entity_id": "tt6155172", "property": "oscarsWon", "value": "2", "source": "wikidata"},
+    {"entity_id": "tt6155172", "property": "oscarsWon", "value": "3", "source": "omdb"},
+    {"entity_id": "tt6751668", "property": "runtime", "value": "131", "source": "wikidata"}
+  ],
+  "contradictions": [
+    {"entity_id": "tt0375679", "property": "releaseYear", "values": ["2004", "2005"]},
+    {"entity_id": "tt15398776", "property": "oscarsWon", "values": ["4", "7"]},
+    {"entity_id": "tt6155172", "property": "oscarsWon", "values": ["2", "3"]},
+    {"entity_id": "tt6751668", "property": "runtime", "values": ["131", "132"]}
+  ],
+  "changed": [
+    {"entity_id": "tt15398776", "property": "oscarsWon", "source": "wikidata",
+     "before": {"as_of": "2024-02-01T00:00:00Z", "values": ["0"]},
+     "after": {"as_of": "2026-12-07T10:00:00Z", "values": ["4"]}}
+  ]
+}

@@ -6,9 +6,9 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 
 | Source | Accès (API, endpoint) | Licence | Date d'extraction | Script |
 |---|---|---|---|---|
-| À compléter | | | | |
-| À compléter | | | | |
-| À compléter | | | | |
+| Wikidata | SPARQL, `query.wikidata.org` | CC0 | à compléter | `src/provenance/harvest/wikidata.py` |
+| Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | à compléter | `src/provenance/harvest/wikipedia.py` |
+| OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | à vérifier | à compléter | `src/provenance/harvest/omdb.py` |
 
 ## Reproduire le moissonnage
 
@@ -18,4 +18,7 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 
 ## Jeu de démonstration (`data/sample/`)
 
-À compléter : contenu, taille, licence, et comment il a été produit.
+- `films.csv` : le périmètre (contrat C2), c'est-à-dire seulement des identifiants (IMDb, QID Wikidata, titre de la page Wikipédia). Ils proviennent de Wikidata (CC0) et ont été récupérés le 6 décembre 2026. Version de 10 films, la liste complète est à produire par le moissonneur Wikidata.
+- Jeu de démonstration hors ligne : à compléter (T43).
+
+Le jeu d'exemple des tests (`tests/fixtures/mini.*`) contient des valeurs **illustratives** écrites à la main, pas des données moissonnées.
