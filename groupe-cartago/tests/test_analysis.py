@@ -33,3 +33,13 @@ def test_soundness_flags_contradicted_proof():
     d.loc[len(d)] = dict(instance="a", family="radio", n=5, method="evil", status="heuristic", valid=True, lower=1, upper=2, gap=-1, seconds=0, known_chi=3, chi_ref=3, chi_ref_source="x")
     r = soundness_report(d)
     assert r["preuves_contredites"] == 1 and r["ecarts_negatifs"] == 1
+
+
+def test_notebook_has_no_error_outputs_and_is_executed():
+    import json
+    import pathlib
+
+    nb = json.loads((pathlib.Path(__file__).parents[1] / "notebooks/synthese.ipynb").read_text())
+    code = [c for c in nb["cells"] if c["cell_type"] == "code"]
+    assert code and all(c.get("execution_count") for c in code), "notebook non exécuté"
+    assert not [o for c in code for o in c["outputs"] if o["output_type"] == "error"]
