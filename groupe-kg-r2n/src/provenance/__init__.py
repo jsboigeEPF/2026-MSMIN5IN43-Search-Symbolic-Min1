@@ -3,7 +3,8 @@
 Lire d'abord ../../AGENTS.md puis ../../CONTRATS.md. Carte du package :
 
     claims.py            contrat C1 : format des affirmations          existe   (tous, PR à 3)
-    harvest/wikidata.py  moissonneur Wikidata (périmètre complet à faire) existe  (lot A, Nicolas)
+    harvest/films.py     périmètre : écrit data/sample/films.csv        existe   (lot A, Nicolas)
+    harvest/wikidata.py  moissonneur Wikidata                          existe   (lot A, Nicolas)
     harvest/omdb.py      moissonneur OMDb                              existe   (lot B, Rémi)
     harvest/wikipedia.py moissonneur Wikipédia (anglais)               à créer  (lot C, Nassim)
     build.py             affirmations -> graphe RDF-star               à créer  (lot A)
