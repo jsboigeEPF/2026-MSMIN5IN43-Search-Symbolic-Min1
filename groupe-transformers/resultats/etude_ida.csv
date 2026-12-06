@@ -1,0 +1,43 @@
+instance,longueur_optimale,solveur,trouve,memoire_max,noeuds_developpes,temps
+6x6-facile-03,7,A*,True,296,117,0.0024
+6x6-facile-03,7,IDA* + table,True,113,166,0.0074
+6x6-facile-03,7,IDA* pur,True,6,353,0.0164
+6x6-facile-04,8,A*,True,479,173,0.0053
+6x6-facile-04,8,IDA* + table,True,220,610,0.0255
+6x6-facile-04,8,IDA* pur,True,7,4721,0.1835
+6x6-moyen-01,10,A*,True,1638,749,0.0183
+6x6-moyen-01,10,IDA* + table,True,1153,3133,0.1447
+6x6-moyen-01,10,IDA* pur,True,9,100850,4.8296
+6x6-moyen-05,10,A*,True,491,295,0.0043
+6x6-moyen-05,10,IDA* + table,True,297,1271,0.0436
+6x6-moyen-05,10,IDA* pur,True,9,41812,1.4548
+6x6-moyen-02,12,A*,True,5089,3931,0.0645
+6x6-moyen-02,12,IDA* + table,True,4758,28705,1.517
+6x6-moyen-02,12,IDA* pur,False,6,210176,10.0103
+6x6-moyen-06,12,A*,True,3021,2000,0.04
+6x6-moyen-06,12,IDA* + table,True,2353,14838,0.655
+6x6-moyen-06,12,IDA* pur,False,7,242176,10.0012
+6x6-moyen-03,14,A*,True,2835,2211,0.0352
+6x6-moyen-03,14,IDA* + table,True,2669,18151,0.8324
+6x6-moyen-03,14,IDA* pur,False,8,251904,10.0086
+7x7-facile-03,7,A*,True,1393,347,0.0106
+7x7-facile-03,7,IDA* + table,True,381,661,0.0393
+7x7-facile-03,7,IDA* pur,True,6,3039,0.1827
+7x7-facile-04,8,A*,True,229,60,0.002
+7x7-facile-04,8,IDA* + table,True,81,173,0.0081
+7x7-facile-04,8,IDA* pur,True,7,357,0.017
+7x7-moyen-01,10,A*,True,911,574,0.0086
+7x7-moyen-01,10,IDA* + table,True,597,3115,0.11
+7x7-moyen-01,10,IDA* pur,True,9,222099,7.6225
+7x7-moyen-05,10,A*,True,201,95,0.002
+7x7-moyen-05,10,IDA* + table,True,101,266,0.0094
+7x7-moyen-05,10,IDA* pur,True,9,1058,0.0348
+7x7-moyen-02,12,A*,True,12186,7832,0.1385
+7x7-moyen-02,12,IDA* + table,True,7667,41477,2.4696
+7x7-moyen-02,12,IDA* pur,False,6,177664,10.0022
+7x7-moyen-06,12,A*,True,540,440,0.0068
+7x7-moyen-06,12,IDA* + table,True,446,3486,0.1059
+7x7-moyen-06,12,IDA* pur,False,8,311808,10.0081
+7x7-moyen-03,14,A*,True,7201,4408,0.094
+7x7-moyen-03,14,IDA* + table,True,4628,26966,1.5463
+7x7-moyen-03,14,IDA* pur,False,8,198144,10.0009
