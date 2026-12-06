@@ -1,16 +1,24 @@
-# Nom du projet
+# Rush Hour et blocs glissants : heuristiques admissibles et bases de motifs
 
 ## Groupe
 
 | Membre | Contribution principale |
 |---|---|
-| À compléter | À compléter |
+| @nathan138 | À compléter |
+| @neyhala | À compléter |
+| @Marko075 | À compléter |
 
 ## Sujet
 
-- **Identifiant du catalogue :** à compléter
-- **Problématique :** à compléter
-- **MVP :** à compléter
+- **Identifiant du catalogue :** A1 — Blocs glissants et Rush Hour : heuristiques admissibles et bases de motifs (difficulté 3/5)
+- **Problématique :** quelles heuristiques admissibles réduisent le plus l'effort de recherche d'A* (nœuds explorés, temps) sur des puzzles Rush Hour et de blocs glissants, et à quel coût (mémoire, précalcul) ?
+- **MVP :**
+  - moteur Rush Hour (représentation de la grille, génération des coups) et générateur d'instances de taille paramétrable ;
+  - A* avec au moins trois heuristiques admissibles, dont une base de motifs (pattern database) ;
+  - baseline non informée (BFS ou A* avec h = 0) ;
+  - vérificateur indépendant qui rejoue la solution coup par coup et contrôle sa validité ;
+  - courbes nœuds explorés / temps selon la difficulté des instances ;
+  - mode anytime (IDA*, LDS) sur les instances les plus dures.
 
 ## Architecture
 
