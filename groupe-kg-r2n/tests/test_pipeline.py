@@ -95,6 +95,8 @@ def test_demo_sans_reseau(harvesters, tmp_path, monkeypatch):
     assert not (tmp_path / "raw").exists()  # les vrais graphes ne sont pas touchés
     store = queries.load(tmp_path / "demo/graphe.ttl")
     assert all(queries.run(store, name) for name in queries.NAMES)
+    # les trois sources y sont : Wikipédia et OMDb, d'accord sur 7 Oscars, l'emportent sur les 4 de Wikidata
+    assert "tt15398776,oscarsWon,7,5.2789,accu" in (tmp_path / "demo/resolved.csv").read_text(encoding="utf-8")
 
 
 def test_demo_regeneree_seulement_avec_ses_films(tmp_path, monkeypatch):

@@ -159,14 +159,14 @@ Comparer la date de l'affirmation à celle de la cérémonie permet de distingue
 
 **Preuve :** elle a été essayée dans une copie propre du projet, sans internet.
 
-**À compléter :** OMDb n'y est pas encore.
+**Contenu :** les trois sources et l'état passé de Wikidata, soit 299 affirmations et 14 contradictions.
 
 ---
 
 ## Ce que les données nous ont appris
 
 - **Sur les Oscars, Wikidata n'est jamais au-dessus de Wikipédia :** il donne le même nombre pour 166 films et un nombre plus petit pour 35. Wikidata est incomplet, pas contradictoire au hasard.
-- **Avec deux sources seulement, la règle se trompe sur *Oppenheimer* :** elle croit Wikidata, jugé plus fiable, et retient 4. D'où l'intérêt d'une troisième source pour départager.
+- **Avec deux sources seulement, la règle se trompe sur *Oppenheimer* :** elle croit Wikidata, jugé plus fiable, et retient 4. Avec OMDb, qui dit 7 comme Wikipédia, elle retient 7.
 - **Les écarts de durée sont souvent d'une minute**, ou viennent des versions longues (*Le Seigneur des anneaux*).
 
 ## Les limites à connaître

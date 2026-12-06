@@ -106,7 +106,7 @@ pytest
 
 Les tests tournent sans réseau. `tests/test_contrats.py` vérifie que le jeu d'exemple respecte les contrats (CONTRATS.md §6).
 
-**Résultat au 6 décembre 2026 : 245 tests réussis**, en 3 secondes environ.
+**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 secondes environ.
 
 | Cas d'échec couvert | Comportement vérifié |
 |---|---|

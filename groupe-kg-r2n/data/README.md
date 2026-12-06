@@ -8,7 +8,7 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 |---|---|---|---|---|
 | Wikidata | API `wbgetentities`, `www.wikidata.org/w/api.php` | CC0 | 6 déc. 2026 (201 films) | `src/provenance/harvest/wikidata.py` |
 | Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | 6 déc. 2026 (201 films) | `src/provenance/harvest/wikipedia.py` |
-| OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | CC BY-NC 4.0 (attribution : OMDb API, Brian Fritz ; usage non commercial) | 6 déc. 2026 (10 films) | `src/provenance/harvest/omdb.py` |
+| OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | CC BY-NC 4.0 (attribution : OMDb API, Brian Fritz ; usage non commercial) | 6 déc. 2026 (201 films) | `src/provenance/harvest/omdb.py` |
 
 ## Reproduire le moissonnage
 
@@ -29,7 +29,7 @@ python -m provenance.harvest.wikipedia   # Wikipédia : sans clé, cache dans da
 - `demo/` : les vraies affirmations de 16 films, pour la démonstration sans réseau. Elles sont extraites des moissons du 6 décembre 2026 par `python -m provenance.demo`, qui liste les films et la raison de leur choix.
   - `wikidata.jsonl` et `wikidata_2024-01-01.jsonl` : Wikidata (CC0).
   - `wikipedia.jsonl` : faits extraits de Wikipédia en anglais (CC BY-SA 4.0, par les contributeurs de Wikipédia). Le champ `source_revision` donne la révision lue : `https://en.wikipedia.org/w/index.php?oldid=<source_revision>`.
-  - OMDb : à ajouter quand la moisson OMDb des 201 films sera disponible (CC BY-NC 4.0, attribution OMDb API, Brian Fritz).
+  - `omdb.jsonl` : faits extraits des réponses de l'[API OMDb](https://www.omdbapi.com/), par Brian Fritz, sous licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) : usage non commercial seulement. Valeurs remises au format commun du projet (CONTRATS.md §2).
 
 Le jeu d'exemple des tests (`tests/fixtures/mini.*`) contient des valeurs **illustratives** écrites à la main, pas des données moissonnées.
 

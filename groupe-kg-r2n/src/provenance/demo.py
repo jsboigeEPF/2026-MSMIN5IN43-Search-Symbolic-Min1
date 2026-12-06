@@ -25,7 +25,7 @@ FILMS = {
     # des cas trouvés dans les vraies données
     "tt28607951": "Anora : de 0 à 5 Oscars, parce que le monde a changé",
     "tt9770150": "Nomadland : de 1 à 3 Oscars, parce que Wikidata a été complété, des années après",
-    "tt3741834": "Lion : la seule contradiction sur une année de sortie",
+    "tt3741834": "Lion : la seule année de sortie où Wikidata et Wikipédia se contredisent",
     "tt1010048": "Slumdog Millionaire : une coréalisatrice citée seulement par Wikidata",
     "tt6710474": "Everything Everywhere All at Once : Dan Kwan ou Daniel Kwan",
     "tt1663202": "The Revenant : deux écritures d'Iñárritu",
