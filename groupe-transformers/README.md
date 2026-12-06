@@ -38,9 +38,7 @@ groupe-transformers/
 ├── tests/               pytest (grilles écrites à la main + grilles générées)
 ├── data/                instances.json (synthétique, reproductible) + README
 ├── resultats/           benchmark.csv, etude_motifs.csv, graphes PNG
-├── slides/              support de soutenance (PDF)
-├── rush_hour.py         premier prototype du jeu (étape 1)
-└── rush_hour_gui.py     son interface Tkinter
+└── slides/              support de soutenance (PDF)
 ```
 
 **Représentation.** Ce qui ne bouge jamais (orientation, ligne ou colonne, longueur,
@@ -280,7 +278,7 @@ Moyenne sur les 8 grilles 6×6 les plus dures (`etude_motifs.csv`) :
 
 | Membre | Travail | À l'oral |
 |---|---|---|
-| @Marko075 | Prototype du jeu et son interface Tkinter, moteur (`jeu.py`), arbitre indépendant, générateur de grilles, tests du moteur et de l'arbitre | slides 1 à 4 |
+| @Marko075 | Premier prototype du jeu (remplacé ensuite par le moteur), moteur (`jeu.py`), arbitre indépendant, générateur de grilles, tests du moteur et de l'arbitre | slides 1 à 4 |
 | @nathan138 | Solveurs (BFS, A*, IDA*, LDS), estimations h1, h2 et base de motifs, contrôle d'admissibilité, tests des solveurs et des estimations | slides 5 à 7 |
 | @neyhala | Benchmark et études (taille du motif, IDA*), graphes et analyse des résultats, interface Streamlit, tests du générateur et de l'interface | slides 9 à 13 |
 
