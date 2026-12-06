@@ -13,7 +13,9 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 ## Reproduire le moissonnage
 
 ```bash
-# Commandes à compléter
+python -m provenance.harvest.omdb   # OMDb : clé OMDB_API_KEY dans .env, cache dans data/raw/omdb/,
+                                    # sortie data/raw/claims/omdb.jsonl, affiche la couverture
+# Commandes à compléter (Wikidata, Wikipédia)
 ```
 
 ## Jeu de démonstration (`data/sample/`)
