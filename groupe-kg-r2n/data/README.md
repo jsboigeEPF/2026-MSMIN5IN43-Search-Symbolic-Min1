@@ -17,6 +17,8 @@ python -m provenance.harvest.omdb   # OMDb : clé OMDB_API_KEY dans .env, cache 
                                     # sortie data/raw/claims/omdb.jsonl, affiche la couverture
 python -m provenance.harvest.wikidata   # Wikidata : sans clé, cache dans data/raw/wikidata/,
                                         # sortie data/raw/claims/wikidata.jsonl, affiche la couverture
+python -m provenance.harvest.wikidata --as-of 2024-01-01   # les mêmes fiches au 1er janvier 2024 (environ 20 min),
+                                        # sortie data/raw/claims/wikidata_2024-01-01.jsonl
 python -m provenance.harvest.wikipedia   # Wikipédia : sans clé, cache dans data/raw/wikipedia/,
                                          # sortie data/raw/claims/wikipedia.jsonl, --refresh pour retélécharger
 ```
