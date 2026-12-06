@@ -2,9 +2,13 @@
 
 ## Groupe
 
+G10 · Meuh Squad
+
 | Membre | Contribution principale |
 |---|---|
-| À compléter | À compléter |
+| @GabrielC-star | Relecture, tests et présentation : règles et alpha-bêta |
+| @minh-nguyen91 | Relecture, tests et présentation : MCTS et apprentissage |
+| @kaiiine | Relecture, tests et présentation : tournoi et analyse |
 
 ## Sujet
 
@@ -143,7 +147,11 @@ La courbe exploitable séparément est dans `resultats/extension/courbe_elo.svg`
 
 ## Répartition du travail
 
-À compléter
+Chaque membre est responsable de la relecture, des tests et de la présentation d’une partie du projet.
+
+- **@GabrielC-star.** Règles et alpha-bêta : `game.py`, `deep.py`, partie alpha-bêta de `search.py`
+- **@minh-nguyen91.** MCTS et apprentissage : `policy.py`, partie UCT/PUCT de `search.py`
+- **@kaiiine.** Tournoi et analyse : `arena.py`, `experiments.py`, `analysis.py`, `diagnostics.py`
 
 ## Licence et références
 
