@@ -4,9 +4,9 @@
 
 | Membre | Contribution principale |
 |---|---|
+| @remiLesanne | À compléter |
+| @nassimJaz | À compléter |
 | @nicodanq | À compléter |
-| @pseudo-github-à-compléter | À compléter |
-| @pseudo-github-à-compléter | À compléter |
 
 ## Sujet
 
