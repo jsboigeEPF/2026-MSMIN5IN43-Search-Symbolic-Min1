@@ -1,0 +1,14 @@
+# Qui affirme quoi, quand, et avec quelle confiance ?
+# Une ligne par affirmation, y compris les états passés d'une source.
+
+PREFIX ex:   <http://example.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?film ?property ?value ?source ?date ?confidence WHERE {
+  # « ~ ?claim » donne un nom au nœud qui réifie le triplet : c'est lui qui porte la provenance
+  << ?film ?property ?value ~ ?claim >>
+      prov:wasDerivedFrom ?source ;
+      prov:generatedAtTime ?date ;
+      ex:confidence ?confidence .
+}
+ORDER BY ?film ?property ?value ?source ?date

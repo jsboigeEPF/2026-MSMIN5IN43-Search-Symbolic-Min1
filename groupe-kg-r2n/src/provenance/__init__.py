@@ -8,7 +8,7 @@ Lire d'abord ../../AGENTS.md puis ../../CONTRATS.md. Carte du package :
     harvest/omdb.py      moissonneur OMDb                              existe   (lot B, Rémi)
     harvest/wikipedia.py moissonneur Wikipédia (anglais)               à créer  (lot C, Nassim)
     build.py             affirmations -> graphe RDF-star               existe   (lot A)
-    queries/*.rq         requêtes SPARQL-star                          à créer  (lot A)
+    queries/*.rq         requêtes SPARQL-star                          existe   (lot A)
     __main__.py          commande unique du pipeline                   à créer  (lot A)
     resolve.py           règle de confiance, stratégies -> resolved.csv existe (lot B)
     evaluate.py          feuille d'annotation, accord, exactitude      existe   (lot B)

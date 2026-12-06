@@ -1,0 +1,23 @@
+# Quels faits ne sont soutenus que par une seule source ?
+# Définitions de la vue courante et du fait mono-source : CONTRATS.md §5.
+
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?film ?property ?value (SAMPLE(?src) AS ?source) WHERE {
+  # 1. Vue courante : la date la plus récente de chaque source, pour chaque propriété de chaque film
+  { SELECT ?film ?property ?src (MAX(?d) AS ?latest) WHERE {
+      ?c rdf:reifies <<( ?film ?property ?any )>> ;
+         prov:wasDerivedFrom ?src ;
+         prov:generatedAtTime ?d .
+    } GROUP BY ?film ?property ?src }
+
+  # 2. Les affirmations qui datent de ce moment-là
+  ?claim rdf:reifies <<( ?film ?property ?value )>> ;
+         prov:wasDerivedFrom ?src ;
+         prov:generatedAtTime ?latest .
+}
+# 3. On regroupe par fait, et on compte les sources (DISTINCT), pas les affirmations
+GROUP BY ?film ?property ?value
+HAVING (COUNT(DISTINCT ?src) = 1)
+ORDER BY ?film ?property ?value
