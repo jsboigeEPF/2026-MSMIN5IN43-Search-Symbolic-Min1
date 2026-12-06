@@ -10,7 +10,7 @@ En bref :
 | Contrat | Fichier | Statut |
 |---|---|---|
 | C1 Affirmations | [`src/provenance/claims.py`](src/provenance/claims.py), §2 à §4 ci-dessous | Proposé, testé |
-| C2 Périmètre | [`data/sample/films.csv`](data/sample/films.csv), §1 | 10 films proposés ; liste complète à produire par Nicolas |
+| C2 Périmètre | [`data/sample/films.csv`](data/sample/films.csv), §1 | Liste complète : 201 films, produite par `harvest/films.py` |
 | C3 Jeu d'exemple | [`tests/fixtures/`](tests/fixtures/), §6 | Proposé, testé |
 | C4 Résolution | README, §7 | À rédiger par Rémi avant le RDV 1 |
 

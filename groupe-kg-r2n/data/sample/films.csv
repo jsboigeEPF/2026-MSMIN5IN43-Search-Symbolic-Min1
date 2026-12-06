@@ -1,11 +1,202 @@
 imdb_id,qid,title,enwiki
 tt0172495,Q128518,Gladiator,Gladiator (2000 film)
+tt0241303,Q220423,Chocolat,Chocolat (2000 film)
+tt0190332,Q273978,"Crouching Tiger, Hidden Dragon","Crouching Tiger, Hidden Dragon"
+tt0195685,Q220955,Erin Brockovich,Erin Brockovich (film)
+tt0181865,Q142292,Traffic,Traffic (2000 film)
+tt0268978,Q164103,A Beautiful Mind,A Beautiful Mind
+tt0280707,Q165392,Gosford Park,Gosford Park
+tt0247425,Q151945,In the Bedroom,In the Bedroom
+tt0120737,Q127367,The Lord of the Rings: The Fellowship of the Ring,The Lord of the Rings: The Fellowship of the Ring
+tt0203009,Q193573,Moulin Rouge!,Moulin Rouge!
+tt0299658,Q189889,Chicago,Chicago (2002 film)
+tt0217505,Q154581,Gangs of New York,Gangs of New York
+tt0274558,Q157044,The Hours,The Hours (film)
+tt0167261,Q164963,The Lord of the Rings: The Two Towers,The Lord of the Rings: The Two Towers
+tt0253474,Q150804,The Pianist,The Pianist (2002 film)
 tt0167260,Q131074,The Lord of the Rings: The Return of the King,The Lord of the Rings: The Return of the King
+tt0335266,Q107270,Lost in Translation,Lost in Translation
+tt0311113,Q1125384,Master and Commander: The Far Side of the World,Master and Commander: The Far Side of the World
+tt0327056,Q221586,Mystic River,Mystic River (film)
+tt0329575,Q179018,Seabiscuit,Seabiscuit (film)
+tt0405159,Q184255,Million Dollar Baby,Million Dollar Baby
+tt0338751,Q201924,The Aviator,The Aviator (2004 film)
+tt0308644,Q208204,Finding Neverland,Finding Neverland (film)
+tt0350258,Q797242,Ray,Ray (film)
+tt0375063,Q675937,Sideways,Sideways
 tt0375679,Q188000,Crash,Crash (2004 film)
+tt0388795,Q160618,Brokeback Mountain,Brokeback Mountain
+tt0379725,Q463615,Capote,Capote (film)
+tt0433383,Q319061,"Good Night, and Good Luck","Good Night, and Good Luck"
+tt0408306,Q152456,Munich,Munich (2005 film)
+tt0407887,Q172975,The Departed,The Departed
+tt0449467,Q191074,Babel,Babel (2006 film)
+tt0498380,Q275187,Letters from Iwo Jima,Letters from Iwo Jima
+tt0449059,Q192073,Little Miss Sunshine,Little Miss Sunshine
+tt0436697,Q223367,The Queen,The Queen (2006 film)
+tt0477348,Q183081,No Country for Old Men,No Country for Old Men
+tt0783233,Q1626186,Atonement,Atonement (2007 film)
+tt0467406,Q79503,Juno,Juno (film)
+tt0465538,Q694140,Michael Clayton,Michael Clayton
+tt0469494,Q244315,There Will Be Blood,There Will Be Blood
+tt1010048,Q125076,Slumdog Millionaire,Slumdog Millionaire
+tt0421715,Q183239,The Curious Case of Benjamin Button,The Curious Case of Benjamin Button (film)
+tt0870111,Q691672,Frost/Nixon,Frost/Nixon (film)
+tt1013753,Q201687,Milk,Milk (2008 American film)
+tt0976051,Q159063,The Reader,The Reader (2008 film)
+tt0887912,Q183066,The Hurt Locker,The Hurt Locker
 tt0499549,Q24871,Avatar,Avatar (2009 film)
+tt0878804,Q206497,The Blind Side,The Blind Side (film)
+tt1136608,Q201819,District 9,District 9
+tt1174732,Q482436,An Education,An Education
+tt0361748,Q153723,Inglourious Basterds,Inglourious Basterds
+tt0929632,Q269331,Precious,Precious (film)
+tt1019452,Q300555,A Serious Man,A Serious Man
+tt1049413,Q174811,Up,Up (2009 film)
+tt1193138,Q211429,Up in the Air,Up in the Air (2009 film)
+tt1504320,Q160060,The King's Speech,The King's Speech
+tt0947798,Q180214,Black Swan,Black Swan (film)
+tt0964517,Q323472,The Fighter,The Fighter
+tt1375666,Q25188,Inception,Inception
+tt0842926,Q380841,The Kids Are All Right,The Kids Are All Right (film)
+tt1542344,Q174371,127 Hours,127 Hours
+tt1285016,Q185888,The Social Network,The Social Network
+tt0435761,Q187278,Toy Story 3,Toy Story 3
+tt1403865,Q326114,True Grit,True Grit (2010 film)
+tt1399683,Q301049,Winter's Bone,Winter's Bone
 tt1655442,Q171861,The Artist,The Artist (film)
+tt1033575,Q273686,The Descendants,The Descendants
+tt0477302,Q918769,Extremely Loud & Incredibly Close,Extremely Loud & Incredibly Close (film)
+tt1454029,Q204374,The Help,The Help (film)
+tt0970179,Q206576,Hugo,Hugo (film)
+tt1605783,Q206124,Midnight in Paris,Midnight in Paris
+tt1210166,Q221820,Moneyball,Moneyball (film)
+tt0478304,Q244257,The Tree of Life,The Tree of Life (film)
+tt1568911,Q218589,War Horse,War Horse (film)
+tt1024648,Q59653,Argo,Argo (2012 film)
+tt1602620,Q637820,Amour,Amour (2012 film)
+tt2125435,Q166462,Beasts of the Southern Wild,Beasts of the Southern Wild
+tt1853728,Q571032,Django Unchained,Django Unchained
+tt0454876,Q152780,Life of Pi,Life of Pi (film)
+tt0443272,Q32433,Lincoln,Lincoln (film)
+tt1707386,Q28234,Les Misérables,Les Misérables (2012 film)
+tt1045658,Q116845,Silver Linings Playbook,Silver Linings Playbook
+tt1790885,Q152531,Zero Dark Thirty,Zero Dark Thirty
+tt2024544,Q3023357,12 Years a Slave,12 Years a Slave (film)
+tt1800241,Q9013673,American Hustle,American Hustle
+tt1535109,Q2937646,Captain Phillips,Captain Phillips (film)
+tt0790636,Q3520498,Dallas Buyers Club,Dallas Buyers Club
+tt1454468,Q2579784,Gravity,Gravity (2013 film)
+tt1798709,Q788822,Her,Her (2013 film)
+tt1821549,Q3337646,Nebraska,Nebraska (film)
+tt2431286,Q3381163,Philomena,Philomena (film)
+tt0993846,Q1392744,The Wolf of Wall Street,The Wolf of Wall Street (2013 film)
+tt2562232,Q13255497,Birdman,Birdman (film)
+tt2179136,Q16970789,American Sniper,American Sniper
+tt1065073,Q4103201,Boyhood,Boyhood (2014 film)
+tt2278388,Q3521099,The Grand Budapest Hotel,The Grand Budapest Hotel
+tt2084970,Q14918344,The Imitation Game,The Imitation Game
+tt1020072,Q17183770,Selma,Selma (film)
+tt2980516,Q15079318,The Theory of Everything,The Theory of Everything (2014 film)
+tt2582802,Q15648198,Whiplash,Whiplash (2014 film)
+tt1895587,Q18154496,Spotlight,Spotlight (film)
+tt1596363,Q19850715,The Big Short,The Big Short (film)
+tt3682448,Q18067135,Bridge of Spies,Bridge of Spies (film)
+tt2381111,Q16954098,Brooklyn,Brooklyn (film)
+tt1392190,Q1757288,Mad Max: Fury Road,Mad Max: Fury Road
+tt3659388,Q18547944,The Martian,The Martian (film)
+tt1663202,Q18002795,The Revenant,The Revenant (2015 film)
+tt3170832,Q18703032,Room,Room (2015 film)
 tt4975722,Q21527875,Moonlight,Moonlight (2016 film)
+tt2543164,Q20382729,Arrival,Arrival (film)
+tt2671706,Q25136220,Fences,Fences (film)
+tt2119532,Q21010856,Hacksaw Ridge,Hacksaw Ridge
+tt2582782,Q20026847,Hell or High Water,Hell or High Water (film)
+tt4846340,Q23755544,Hidden Figures,Hidden Figures
+tt3783958,Q20856802,La La Land,La La Land
+tt3741834,Q23013699,Lion,Lion (2016 film)
+tt4034228,Q19864603,Manchester by the Sea,Manchester by the Sea (film)
+tt5580390,Q26698156,The Shape of Water,The Shape of Water
+tt5726616,Q25136757,Call Me by Your Name,Call Me by Your Name (film)
+tt4555426,Q27958298,Darkest Hour,Darkest Hour (film)
+tt5013056,Q21935651,Dunkirk,Dunkirk (2017 film)
+tt5052448,Q25136235,Get Out,Get Out
+tt4925292,Q27480769,Lady Bird,Lady Bird (film)
+tt5776858,Q28840386,Phantom Thread,Phantom Thread
+tt6294822,Q30203425,The Post,The Post (film)
+tt5027774,Q24053277,"Three Billboards Outside Ebbing, Missouri","Three Billboards Outside Ebbing, Missouri"
+tt6966692,Q48673898,Green Book,Green Book (film)
+tt1825683,Q23780734,Black Panther,Black Panther (film)
+tt7349662,Q43370948,BlacKkKlansman,BlacKkKlansman
+tt1727824,Q27894574,Bohemian Rhapsody,Bohemian Rhapsody (film)
+tt5083738,Q22001133,The Favourite,The Favourite (2018 film)
 tt6155172,Q27959455,Roma,Roma (2018 film)
+tt1517451,Q3286391,A Star Is Born,A Star Is Born (2018 film)
+tt6266538,Q39075006,Vice,Vice (2018 film)
 tt6751668,Q61448040,Parasite,Parasite (2019 film)
+tt1950186,Q55081822,Ford v Ferrari,Ford v Ferrari
+tt1302006,Q29057443,The Irishman,The Irishman
+tt2584384,Q54862508,Jojo Rabbit,Jojo Rabbit
+tt7286456,Q42759035,Joker,Joker (2019 film)
+tt3281548,Q56881140,Little Women,Little Women (2019 film)
+tt7653254,Q48671199,Marriage Story,Marriage Story
+tt8579674,Q62721520,1917,1917 (2019 film)
+tt7131622,Q47300912,Once Upon a Time in Hollywood,Once Upon a Time in Hollywood
+tt9770150,Q61740820,Nomadland,Nomadland
+tt10272386,Q65066669,The Father,The Father (2020 film)
+tt9784798,Q73536766,Judas and the Black Messiah,Judas and the Black Messiah
+tt10618286,Q73093591,Mank,Mank
+tt10633456,Q65679599,Minari,Minari
+tt9620292,Q62595383,Promising Young Woman,Promising Young Woman
+tt5363618,Q65158549,Sound of Metal,Sound of Metal
+tt1070874,Q72397975,The Trial of the Chicago 7,The Trial of the Chicago 7
 tt10366460,Q104686893,CODA,CODA (2021 film)
+tt12789558,Q100736066,Belfast,Belfast (film)
+tt11286314,Q100361490,Don't Look Up,Don't Look Up
+tt14039582,Q107107865,Drive My Car,Drive My Car (film)
+tt1160419,Q60834962,Dune,Dune (2021 film)
+tt9620288,Q84203429,King Richard,King Richard (film)
+tt11271038,Q102036245,Licorice Pizza,Licorice Pizza
+tt7740496,Q82430214,Nightmare Alley,Nightmare Alley (2021 film)
+tt10293406,Q85323337,The Power of the Dog,The Power of the Dog (film)
+tt3581652,Q63643994,West Side Story,West Side Story (2021 film)
+tt6710474,Q83808444,Everything Everywhere All at Once,Everything Everywhere All at Once
+tt1016150,Q108837349,All Quiet on the Western Front,All Quiet on the Western Front (2022 film)
+tt1630029,Q3604746,Avatar: The Way of Water,Avatar: The Way of Water
+tt11813216,Q108314506,The Banshees of Inisherin,The Banshees of Inisherin
+tt3704428,Q84362533,Elvis,Elvis (2022 film)
+tt14208870,Q107710009,The Fabelmans,The Fabelmans
+tt14444726,Q108649516,Tár,Tár
+tt1745960,Q31202708,Top Gun: Maverick,Top Gun: Maverick
+tt7322224,Q97304180,Triangle of Sadness,Triangle of Sadness
+tt13669038,Q108030443,Women Talking,Women Talking (film)
 tt15398776,Q108839994,Oppenheimer,Oppenheimer (film)
+tt23561236,Q116413183,American Fiction,American Fiction (film)
+tt17009710,Q117037697,Anatomy of a Fall,Anatomy of a Fall
+tt1517268,Q55436290,Barbie,Barbie (film)
+tt14849194,Q112114745,The Holdovers,The Holdovers
+tt5537002,Q66316924,Killers of the Flower Moon,Killers of the Flower Moon
+tt5535276,Q111907282,Maestro,Maestro (2023 film)
+tt13238346,Q116025865,Past Lives,Past Lives (film)
+tt14230458,Q108760382,Poor Things,Poor Things (film)
+tt7160372,Q115993222,The Zone of Interest,The Zone of Interest (film)
+tt28607951,Q123185887,Anora,Anora
+tt8999762,Q101112656,The Brutalist,The Brutalist
+tt11563598,Q118175825,A Complete Unknown,A Complete Unknown
+tt20215234,Q116701124,Conclave,Conclave (film)
+tt15239678,Q109228991,Dune: Part Two,Dune: Part Two
+tt20221436,Q123928072,Emilia Pérez,Emilia Pérez
+tt14961016,Q124262351,I'm Still Here,I'm Still Here (2024 film)
+tt23055660,Q116030637,Nickel Boys,Nickel Boys
+tt17526714,Q113380226,The Substance,The Substance
+tt1262426,Q24797403,Wicked,Wicked (2024 film)
+tt30144839,Q117085614,One Battle After Another,One Battle After Another
+tt12300742,Q125971387,Bugonia,Bugonia (film)
+tt16311594,Q114246242,F1,F1 (film)
+tt1312221,Q124393045,Frankenstein,Frankenstein (2025 film)
+tt14905854,Q122741016,Hamnet,Hamnet (film)
+tt32916440,Q130118681,Marty Supreme,Marty Supreme
+tt27847051,Q132531438,The Secret Agent,The Secret Agent (2025 film)
+tt27714581,Q130284179,Sentimental Value,Sentimental Value
+tt31193180,Q125473145,Sinners,Sinners (2025 film)
+tt29768334,Q126086662,Train Dreams,Train Dreams (film)
