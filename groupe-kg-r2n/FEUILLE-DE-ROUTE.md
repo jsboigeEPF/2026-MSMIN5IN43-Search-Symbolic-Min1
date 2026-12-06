@@ -89,6 +89,8 @@ C'est notre définition de « terminé ». Chaque point est une démonstration e
 
 ## 5. Décisions à prendre en semaine 1
 
+> **Proposition du 6 décembre, à valider au RDV 0 :** films nommés à l'Oscar du meilleur film des cérémonies 2001 à 2026 ; Wikidata, Wikipédia en anglais et OMDb ; cinq propriétés (`runtime`, `releaseYear`, `oscarsWon`, `director`, `award`) ; pyoxigraph 0.5.13. Le détail et les justifications sont dans [CONTRATS.md](CONTRATS.md) §1.
+
 ### 5.1 Domaine et périmètre
 
 **Recommandation :** les films et les Oscars, c'est-à-dire l'exemple du catalogue. Le domaine est riche en contradictions et les identifiants s'alignent facilement d'une source à l'autre. Pour le périmètre, on peut prendre par exemple **les films nommés à l'Oscar du meilleur film depuis 2000**, soit environ 200 films.
@@ -184,7 +186,7 @@ HAVING (COUNT(DISTINCT ?src) = 1)
 
 À savoir expliquer en soutenance : en RDF 1.2, `<< s p o ~ r >>` signifie que le nœud `r` **réifie** le triplet (`r rdf:reifies <<( s p o )>>`). C'est pourquoi la seconde requête passe par `rdf:reifies`.
 
-Il existe une option intéressante : un triplet réifié n'est **pas forcément asserté**. On peut donc garder dans le graphe *ce que disent les sources* (toutes les affirmations, réifiées) et n'**asserter** que *ce que nous retenons* après résolution. On obtient deux vues dans un même graphe. C'est la piste d'extension de l'exercice 4 du TP SW-10, déjà repérée en TP.
+Il existe une option intéressante : un triplet réifié n'est **pas forcément asserté**. On peut donc garder dans le graphe *ce que disent les sources* (toutes les affirmations, réifiées) et n'**asserter** que *ce que nous retenons* après résolution. On obtient deux vues dans un même graphe. C'est la piste d'extension de l'exercice 4 du TP SW-10, déjà repérée en TP. **Proposé comme forme de notre graphe** : voir [CONTRATS.md](CONTRATS.md) §3.
 
 **Pièges déjà rencontrés en TP (SW-10, exercices 4 à 6)** :
 
@@ -195,23 +197,19 @@ Il existe une option intéressante : un triplet réifié n'est **pas forcément 
 
 ### 6.3 Format commun des affirmations
 
-C'est le **contrat** entre les moissonneurs et le reste du pipeline. Il faut le figer en semaine 1 pour pouvoir développer les trois moissonneurs en parallèle. Chaque moissonneur produit des lignes de cette forme (JSON Lines ou CSV) :
+C'est le **contrat** entre les moissonneurs et le reste du pipeline. Il est spécifié dans [CONTRATS.md](CONTRATS.md) §2 et codé dans [`src/provenance/claims.py`](src/provenance/claims.py). Chaque moissonneur produit des lignes JSON de cette forme :
 
-| Champ | Exemple |
-|---|---|
-| `entity_id` | QID Wikidata (`Q…`) ou identifiant IMDb (`tt…`) |
-| `property` | `runtime` |
-| `value`, `datatype` | `132`, `xsd:integer` |
-| `source` | `omdb` |
-| `retrieved_at` | `2026-12-07T10:00:00Z` |
-| `source_revision` | Identifiant de révision MediaWiki, s'il existe |
-| `method` | `structured_field`, `table_parsing` ou `free_text_regex` |
-| `confidence` | `0.6` |
+```json
+{"entity_id": "tt6751668", "property": "runtime", "value": "132", "source": "omdb", "as_of": "2026-12-07T10:10:00Z", "method": "structured_field", "source_revision": null}
+```
 
-**Exemple de règle de confiance** (à discuter, puis à justifier dans le README) :
+Par rapport à la première version de ce paragraphe, on a fait quatre changements :
+- `entity_id` est **toujours** l'identifiant IMDb ;
+- `retrieved_at` devient `as_of` (la date de l'état de la source), qui sert aussi à l'historique ;
+- `datatype` disparaît, puisqu'il se déduit de la propriété ;
+- `confidence` n'est plus écrite par les moissonneurs : elle se calcule au moment de construire le graphe (fiabilité de la source × qualité de l'extraction, voir CONTRATS.md §4).
 
-- confiance d'une affirmation = fiabilité *a priori* de la source × qualité de l'extraction, avec 1,0 pour un champ structuré, 0,8 pour un tableau parsé et 0,6 pour une regex sur du texte libre ;
-- score d'une valeur = combinaison des affirmations qui la soutiennent, par exemple 1 − Π(1 − cᵢ), en ne comptant qu'**une fois** deux sources dépendantes (Wikipédia et DBpedia, par exemple).
+La façon de **combiner** plusieurs affirmations, par exemple 1 − Π(1 − cᵢ) en ne comptant qu'une fois deux sources dépendantes, relève de la règle de résolution C4 (lot B).
 
 ---
 
@@ -242,18 +240,22 @@ Arborescence proposée :
 ```
 groupe-kg-r2n/
 ├── src/provenance/
-│   ├── harvest/        wikidata.py, wikipedia.py, omdb.py
-│   ├── claims.py       format commun et validation
-│   ├── normalize.py    dates, durées, noms de prix, alignement
-│   ├── build.py        affirmations → graphe RDF-star
-│   ├── queries/        *.rq (requêtes SPARQL-star)
-│   ├── resolve.py      règle de confiance et stratégies
-│   └── verify.py       vérificateur indépendant
-├── tests/              dont tests/fixtures/mini.ttl (réponses connues)
-├── notebooks/          analyse.ipynb
-├── data/               README.md, sample/ (jeu de démo commité), raw/ (ignoré)
+│   ├── claims.py       contrat C1 : format commun et validation     (tous)
+│   ├── harvest/        wikidata.py (A), omdb.py (B), wikipedia.py (C)
+│   ├── build.py        affirmations → graphe RDF-star               (A)
+│   ├── queries/        *.rq (requêtes SPARQL-star)                  (A)
+│   ├── __main__.py     commande unique du pipeline                  (A)
+│   ├── resolve.py      règle de confiance et stratégies             (B)
+│   ├── evaluate.py     précision, comparaison des encodages         (B)
+│   ├── verify.py       vérificateur indépendant                     (C)
+│   └── viz.py          visualisation                                (C)
+├── tests/              dont fixtures/mini.jsonl et mini.ttl (contrat C3)
+├── notebooks/          analyse.ipynb                                (B)
+├── data/               README.md, sample/ (films.csv, jeu de démo), raw/ (ignoré)
 └── slides/
 ```
+
+La normalisation (dates, durées, noms de prix) se fait dans chaque moissonneur, selon C1 ; il n'y a pas de module `normalize.py` partagé (§9.3). Les lettres A, B, C renvoient aux lots du §9.3.
 
 ---
 
@@ -263,76 +265,124 @@ Nous sommes le 6 décembre. La soutenance a lieu le 11 ou le 12 janvier. **La da
 
 | Période | Objectif | Jalon de fin |
 |---|---|---|
-| **S1** · 7–13 déc | Cadrage (§5), environnement, modèle de données, un premier moissonneur qui tourne | Décisions prises, format commun figé, `pytest` vert sur les 3 machines |
-| **S2** · 14–20 déc | Les 3 sources moissonnées et alignées, graphe construit, premières requêtes | **MVP** de bout en bout et **PR brouillon** ouverte (le guide le recommande) |
-| **S3–S4** · 21 déc–3 jan (vacances, charge réduite) | Historique (« qu'est-ce qui a changé ? »), contradictions, règle de confiance, vérificateur | Pipeline complet |
-| **S5** · 4–10 jan | Jeu de référence et évaluation, comparaison des encodages, visualisation, notebook, README, slides, répétition | **Tout est prêt le 8 janvier**, PR finale |
+| **S1** · 7–13 déc | Cadrage (§5), environnement, contrats (§9.2). Chacun lance son moissonneur **et** démarre son module sur le jeu d'exemple | RDV 0 puis RDV 1 : contrats figés, affirmations des 10 films pour chaque source, `pytest` vert sur les 3 machines |
+| **S2** · 14–20 déc | Wikidata et OMDb sur tout le périmètre, graphe, requêtes, première règle, vérificateur sur le jeu d'exemple | RDV 2 : **MVP** de bout en bout et **PR brouillon** ouverte (le guide le recommande) |
+| **S3–S4** · 21 déc–3 jan (vacances, charge réduite) | Wikipédia et historique intégrés, stratégies de résolution, visualisation | RDV 3 : graphe complet, feuille d'annotation prête |
+| **S5** · 4–10 jan | Annotation et évaluation, comparaison des encodages, notebook, README, slides, répétition | RDV 4 : **tout est prêt le 8 janvier**, PR finale |
 | 11 ou 12 jan | Soutenance | |
 
 **MVP** : 2 sources, environ 50 films, une source, une date et une confiance sur chaque affirmation, les requêtes « une seule source » et « contradictions », une règle de résolution, un vérificateur qui passe et `pytest` vert. Le reste vient s'y ajouter ; tout le §4 est attendu pour une bonne note.
 
 ---
 
-## 9. Liste des tâches à se répartir
+## 9. Répartition et liste des tâches
+
+### 9.1 Principe : trois lots autonomes
+
+Chacun est **propriétaire d'un lot de bout en bout** : une source en phase 1, et un module en aval qu'il **commence dès la semaine 1**, sans attendre les données des autres. On ne dépend jamais du *code* d'un autre membre, seulement de **contrats** : des formats de fichiers et un jeu d'exemple, figés ensemble au premier rendez-vous. Chacun développe et teste son module sur ce jeu d'exemple. On n'intègre le travail de tous qu'aux rendez-vous du §9.4.
+
+Pourquoi pas « une source par personne, *puis* un pilier par personne » : dans cet ordre, le graphe attend les trois moissonneurs, la résolution attend les requêtes et le vérificateur attend la règle. Chacun passerait la moitié du projet à attendre, et le gros du travail tomberait pendant les vacances.
+
+### 9.2 Les contrats (figés au RDV 0)
+
+Une fois figé, un contrat ne change que par une PR **approuvée par les trois**, puisqu'elle touche le travail de chacun. Une proposition complète de C1 à C3, testée, est dans [CONTRATS.md](CONTRATS.md).
+
+| Contrat | Fichier | Ce qu'il fixe |
+|---|---|---|
+| **C1** Affirmations | `src/provenance/claims.py` | Les champs du §6.3 et une fonction `validate()` que chaque moissonneur appelle sur sa sortie. `entity_id` est **toujours l'identifiant IMDb** (`tt…`). La liste fermée des propriétés, avec leur type (fonctionnelle ou multi-valuée) et leur format normalisé : durée en minutes entières, dates en `xsd:date`, prix sous forme d'IRI. Les identifiants des sources. La façon de nommer chaque affirmation (`ex:claim_…`), de manière déterministe à partir de la source, du film, de la propriété, de la valeur et de la date (`claim_iri()`). |
+| **C2** Périmètre | `data/sample/films.csv` | `imdb_id, qid, titre, annee, page_wikipedia` : la liste des films à moissonner. Une version de 10 films est faite à la main au RDV 0 ; la version complète est produite par le moissonneur Wikidata avant le RDV 1. Sans ce fichier, Wikipédia et OMDb ne savent pas quels films chercher ni à quel identifiant IMDb les rattacher. |
+| **C3** Jeu d'exemple | `tests/fixtures/mini.jsonl` et `tests/fixtures/mini.ttl` | Les **mêmes** affirmations dans les deux formats, sur 4 films. Il contient au moins un fait porté par une seule source, une contradiction et un fait qui change entre deux dates. Les réponses attendues des requêtes sont écrites dans les tests. |
+| **C4** Résolution | Section « Règle de résolution » du README, format de `resolved.csv` | La règle de confiance en mots et en formule, et le format de sortie `entity_id, property, value, score, strategy`. Brouillon au RDV 1, figée au RDV 2 : le vérificateur la réimplémente de son côté à partir de ce texte, sans lire le code de `resolve.py`. |
+
+### 9.3 Les lots
+
+| | Lot A — Graphe | Lot B — Résolution et évaluation | Lot C — Preuve et restitution |
+|---|---|---|---|
+| **Qui** | Nicolas | Rémi | Nassim |
+| **Source (phase 1)** | Wikidata (T11) et périmètre complet (C2) | OMDb, ou DBpedia si la clé est refusée (T13) | Wikipédia (T12) |
+| **Module (dès la S1)** | Graphe (T21), requêtes (T22), historique (T23), commande unique du pipeline, jeu de démo (T43) | Règle et stratégies (T24), préparation du jeu de référence (T33), évaluation et comparaison des encodages (T34), typologie des échecs (T35), notebook (T42) | Vérificateur (T31), graphes corrompus et `pytest` hors ligne (T32), visualisation (T41) |
+| **Fichiers dont il est seul propriétaire** | `harvest/wikidata.py`, `build.py`, `queries/`, `__main__.py` | `harvest/omdb.py`, `resolve.py`, `evaluate.py`, `notebooks/` | `harvest/wikipedia.py`, `verify.py`, `viz.py` |
+| **Développe sur** | `mini.jsonl`, qui doit donner `mini.ttl` | `mini.jsonl` | `mini.jsonl` et `mini.ttl` |
+| **Annote le jeu de référence** | oui | **non** : il a écrit la règle | oui |
+| **Charge estimée** | ≈ 8 jours | ≈ 7,5 jours | ≈ 8 jours |
+
+Ce qui justifie ce découpage :
+
+- **Les indépendances exigées par l'évaluation sont respectées.** Le vérificateur (lot C) n'est pas écrit par l'auteur du graphe (lot A). Le jeu de référence est annoté par A et C, pas par B qui a écrit la règle : sinon on corrige sa propre copie.
+- **Le MVP ne dépend pas de Wikipédia.** Il se fait avec Wikidata et OMDb, les deux sources structurées. Le moissonneur le plus long (T12, taille L) est donc dans un lot qui n'est pas sur le chemin critique du MVP.
+- **L'historique (T23) reste dans un seul lot.** Le moissonneur Wikidata prend une option `--as-of DATE` qui lit une révision passée, et le même lot écrit la requête « qu'est-ce qui a changé ? ».
+- **Il n'y a plus de tâche de normalisation commune (ancien T14).** Chaque moissonneur rend des affirmations déjà normalisées selon C1 et mesure sa propre couverture. Un module partagé que les trois modifient en même temps serait un goulot d'étranglement et une source de conflits.
+- **Chaque fichier a un seul propriétaire**, donc il n'y a presque pas de conflits de merge. C'est surtout vrai pour le notebook, car un `.ipynb` se fusionne très mal : Rémi l'assemble, et les autres fournissent des fonctions dans `src/` qui renvoient des tableaux et des figures.
+- Nicolas prend le lot A parce qu'il a écrit le modèle de données (§6). Les lots B et C peuvent s'échanger.
+
+### 9.4 Les rendez-vous
+
+Ce sont les seuls moments où l'on a besoin du travail des autres. Entre deux rendez-vous, personne n'attend personne.
+
+| RDV | Date | Ce que chacun apporte | Ce qui en sort |
+|---|---|---|---|
+| **RDV 0** · séance de travail ensemble, ≈ 2 h | Au prochain point (7 ou 8 déc) | La lecture de SW-10 (§5.3 et exemple guidé 4) | T01 à T03 : C1, C2 (10 films) et C3 mergés, `pytest` vert chez les trois. **C'est le seul point vraiment bloquant** : tant qu'il n'est pas fait, personne ne peut avancer. |
+| **RDV 1** · peut se faire à distance | Dim. 13 déc | Chaque moissonneur produit des affirmations valides (C1) pour les 10 films. B a un brouillon de C4. | C2 complet (≈ 200 films). `build.py` charge les affirmations des trois sources. |
+| **RDV 2** · intégration ensemble, ≈ 1 h | Dim. 20 déc | Chaque module passe ses tests sur `mini` | **MVP** sur Wikidata et OMDb réels. C4 figée. PR brouillon. |
+| **RDV 3** | Dim. 3 jan | Les trois sources réelles. La feuille d'annotation, préparée par B. | Le graphe complet. A et C annotent le jeu de référence avant le mardi 5 janvier. |
+| **RDV 4** | Ven. 8 jan | Chacun : sa section du README, ses figures et ses slides | Gel du code, PR finale, répétition chronométrée. |
+
+### 9.5 Règles de travail
+
+- Chacun écrit les tests de son propre module, et ces tests tournent **sans réseau** : on commite une petite réponse d'API comme fixture au lieu d'appeler l'API pendant le test.
+- Une tâche = une branche = une PR, relue par l'un des deux autres membres, en alternant.
+- Si quelqu'un prend du retard, le pipeline se dégrade sans casser : avec deux sources, le MVP tient encore. Le lot A est le seul indispensable aux autres. B et C doivent donc savoir lancer `build.py` et les requêtes eux-mêmes.
+- **Tout le monde** doit savoir expliquer tout le pipeline à l'oral.
+
+### 9.6 Détail des tâches
 
 Tailles indicatives : **S** ≈ une demi-journée, **M** ≈ 1 à 2 jours, **L** ≈ 3 jours ou plus.
 
-### Phase 0 — Cadrage (ensemble)
+#### Phase 0 — Cadrage (ensemble, au RDV 0)
 
 | ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
 |---|---|---|---|---|---|
 | T01 | Choisir le périmètre, les propriétés et les sources (§5) ; remplir « Problématique » et « MVP » dans le README | README et `data/README.md` à jour | — | S | tous |
-| T02 | Environnement : `requirements.txt` aux versions figées, package `src/provenance`, `pytest` | `pip install -r requirements.txt && pytest` passe chez chacun | — | S | |
-| T03 | Format commun (§6.3), vocabulaire (PROV-O, `ex:confidence`), mini-graphe d'exemple | `tests/fixtures/mini.ttl` se charge dans pyoxigraph, test à l'appui | T01 | M | |
+| T02 | Environnement : `requirements.txt` aux versions figées, package `src/provenance`, `pytest` | `pip install -r requirements.txt && pytest` passe chez chacun | — | S | Nicolas |
+| T03 | Contrats C1 à C3 (§9.2) : format commun, vocabulaire (PROV-O, `ex:confidence`), périmètre de 10 films, jeu d'exemple dans les deux formats | `mini.ttl` se charge dans pyoxigraph et `mini.jsonl` passe `validate()`, tests à l'appui | T01 | M | tous |
 
-### Phase 1 — Moissonnage (une source par personne)
-
-| ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
-|---|---|---|---|---|---|
-| T11 | Moissonneur Wikidata (SPARQL) avec cache local | Les affirmations Wikidata du périmètre sont produites au format commun | T03 | M | |
-| T12 | Moissonneur Wikipédia (API MediaWiki : tableaux, infobox) | Idem | T03 | L | |
-| T13 | Moissonneur de la 3ᵉ source (OMDb ou DBpedia) | Idem | T03 | M | |
-| T14 | Normalisation et alignement : dates, durées, noms de prix, identifiants communs | Fonctions testées ; **taux d'alignement mesuré** (% de films retrouvés dans chaque source) | T11–T13 | M | |
-
-### Phase 2 — Graphe, requêtes, résolution
+#### Phase 1 — Moissonnage (une source par personne)
 
 | ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
 |---|---|---|---|---|---|
-| T21 | Construction du graphe RDF-star depuis les affirmations, export TriG ou Turtle | Une commande produit le graphe complet | T03, T14 | M | |
-| T22 | Requêtes SPARQL-star : qui affirme quoi, faits portés par une seule source, contradictions | Fichiers `.rq` testés sur le mini-graphe | T21 | M | |
-| T23 | Deuxième état daté pour « quels triplets ont changé ? » : révisions MediaWiki à une date passée, ou deuxième moisson ; plus la requête associée | Requête « a changé » testée | T11, T12 | M | |
-| T24 | Règle de confiance et stratégies de résolution : vote majoritaire (baseline), priorité de source, confiance maximale, vote pondéré, valeur la plus récente | Règle écrite dans le README et code testé | T22 | M | |
+| T11 | Moissonneur Wikidata (SPARQL) avec cache local, périmètre complet (C2) et option `--as-of` | Les affirmations Wikidata du périmètre sont produites au format C1 ; `films.csv` est complet | T03 | M | Nicolas |
+| T12 | Moissonneur Wikipédia (API MediaWiki : tableaux, infobox) | Les affirmations Wikipédia du périmètre sont produites au format C1 | T03 | L | Nassim |
+| T13 | Moissonneur de la 3ᵉ source (OMDb ou DBpedia) | Les affirmations de la 3ᵉ source sont produites au format C1 | T03 | M | Rémi |
+| T14 | Normalisation et couverture, **dans chaque moissonneur** : dates, durées, noms de prix selon C1 | Chaque moissonneur affiche sa couverture (% des films de C2 retrouvés) | T03 | inclus | chacun |
 
-### Phase 3 — Preuve et mesure
-
-| ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
-|---|---|---|---|---|---|
-| T31 | Vérificateur indépendant en Python pur, sans SPARQL. Il recalcule faits mono-source, contradictions et valeurs retenues depuis les affirmations, et contrôle la structure : chaque affirmation a une source, une date et une confiance dans [0, 1], chaque source est déclarée | Il passe sur notre graphe et **échoue** sur des graphes corrompus exprès | T03 | M | |
-| T32 | Tests : unitaires, mini-graphe à réponses connues, cas d'échec (API indisponible → cache, valeur aberrante, film absent d'une source) | `pytest` vert **sans réseau** | continu | M | |
-| T33 | Jeu de référence : 60 à 100 valeurs en conflit, vérifiées à la main par 2 personnes, avec mesure de leur accord | `data/sample/gold.csv` et taux d'accord | T22 | M | |
-| T34 | Évaluation : précision de chaque stratégie face à la baseline ; comparaison RDF-star, réification et graphes nommés sur les mêmes données (nombre de triplets, taille, temps des requêtes, longueur des requêtes) | Tableaux et graphiques dans le notebook | T24, T33 | M | |
-| T35 | Analyse des échecs : typologie des contradictions (vraie erreur, format, granularité, date, modélisation) | Section du notebook et une slide | T22 | S | |
-
-### Phase 4 — Restitution
+#### Phase 2 — Graphe, requêtes, résolution
 
 | ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
 |---|---|---|---|---|---|
-| T41 | Visualisation du graphe annoté : couleur selon le nombre de sources ou la présence d'un conflit, provenance en info-bulle | Page HTML ou figure dans le notebook | T21 | M | |
-| T42 | Notebook d'analyse exécutable de bout en bout sur le jeu de démo | `notebooks/analyse.ipynb` s'exécute sans erreur | T34, T41 | M | |
-| T43 | Jeu de démo hors ligne dans `data/sample/`, avec une licence compatible : c'est le plan B | La démo tourne sans réseau | T21 | S | |
-| T44 | README complet, `data/README.md`, licences | Toutes les sections sont remplies | tout | S | |
+| T21 | Construction du graphe RDF-star depuis les affirmations, export TriG ou Turtle ; commande unique du pipeline | `build(mini.jsonl)` donne `mini.ttl` ; une commande produit le graphe complet | T03 | M | Nicolas |
+| T22 | Requêtes SPARQL-star : qui affirme quoi, faits portés par une seule source, contradictions | Fichiers `.rq` testés sur `mini.ttl` | T03 | M | Nicolas |
+| T23 | Deuxième état daté pour « quels triplets ont changé ? » : révision Wikidata à une date passée (`--as-of`), plus la requête associée | Requête « a changé » testée | T11 | M | Nicolas |
+| T24 | Règle de confiance et stratégies de résolution : vote majoritaire (baseline), priorité de source, confiance maximale, vote pondéré, valeur la plus récente | Règle écrite dans le README (C4) et code testé sur `mini.jsonl` | T03 | M | Rémi |
+
+#### Phase 3 — Preuve et mesure
+
+| ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
+|---|---|---|---|---|---|
+| T31 | Vérificateur indépendant en Python pur, sans SPARQL. Il recalcule faits mono-source, contradictions et valeurs retenues depuis les affirmations, et contrôle la structure : chaque affirmation a une source, une date et une confiance dans [0, 1], chaque source est déclarée | Il passe sur notre graphe et **échoue** sur des graphes corrompus exprès | T03 ; C4 pour les valeurs retenues | M | Nassim |
+| T32 | Tests : graphes corrompus, cas d'échec (API indisponible → cache, valeur aberrante, film absent d'une source), contrôle que toute la suite tourne hors ligne | `pytest` vert **sans réseau** | continu | M | Nassim, et chacun pour son module |
+| T33 | Jeu de référence : 60 à 100 valeurs en conflit, vérifiées à la main par 2 personnes, avec mesure de leur accord | `data/sample/gold.csv` et taux d'accord | RDV 3 | M | préparé par Rémi, annoté par Nicolas et Nassim |
+| T34 | Évaluation : précision de chaque stratégie face à la baseline ; comparaison RDF-star, réification et graphes nommés sur les mêmes données (nombre de triplets, taille, temps des requêtes, longueur des requêtes) | Tableaux et graphiques dans le notebook | T24, T33 | M | Rémi |
+| T35 | Analyse des échecs : typologie des contradictions (vraie erreur, format, granularité, date, modélisation) | Section du notebook et une slide | T22 | S | Rémi |
+
+#### Phase 4 — Restitution
+
+| ID | Tâche | Terminée quand… | Dépend de | Taille | Qui |
+|---|---|---|---|---|---|
+| T41 | Visualisation du graphe annoté : couleur selon le nombre de sources ou la présence d'un conflit, provenance en info-bulle | Page HTML ou figure dans le notebook | T03 (`mini.ttl`) | M | Nassim |
+| T42 | Notebook d'analyse exécutable de bout en bout sur le jeu de démo | `notebooks/analyse.ipynb` s'exécute sans erreur | T34, T41 | M | Rémi |
+| T43 | Jeu de démo hors ligne dans `data/sample/`, avec une licence compatible : c'est le plan B | La démo tourne sans réseau | T21 | S | Nicolas |
+| T44 | README complet, `data/README.md`, licences | Toutes les sections sont remplies | tout | S | tous, chacun sa partie |
 | T45 | Slides et répétition chronométrée | `slides/*.pdf` | tout | M | tous |
-
-### Conseils pour se répartir
-
-- **Phase 1 : une source par personne.** Chacun a ainsi du code commité dès la première semaine, ce qui compte pour le critère « organisation ».
-- **Ensuite, un pilier par personne**, par exemple :
-  - graphe, requêtes et historique (T21–T23) ;
-  - confiance, résolution et évaluation (T24, T33–T35) ;
-  - vérificateur, tests et visualisation (T31, T32, T41).
-- **Indépendance :** le vérificateur (T31) est écrit par quelqu'un d'autre que l'auteur du graphe (T21). Le jeu de référence (T33) est annoté par les deux personnes qui n'ont **pas** écrit la règle de résolution, sinon on corrige sa propre copie.
-- **Relecture croisée :** chaque branche est relue par un autre membre avant d'être fusionnée.
-- **Tout le monde** doit savoir expliquer tout le pipeline à l'oral.
 
 ---
 
