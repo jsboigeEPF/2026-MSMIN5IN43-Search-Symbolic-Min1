@@ -19,7 +19,7 @@ Demande à ton utilisateur lequel est le sien s'il ne l'a pas dit. Ne modifie qu
 | Lot | Membre | Fichiers |
 |---|---|---|
 | A — Graphe | Nicolas (@nicodanq) | `harvest/wikidata.py`, `build.py`, `queries/`, `__main__.py`, `data/sample/` (hors `films.csv`, qui est un contrat) |
-| B — Résolution | Rémi (@remiLesanne) | `harvest/omdb.py`, `resolve.py`, `evaluate.py`, `notebooks/` |
+| B — Résolution | Rémi (@remiLesanne) | `harvest/omdb.py`, `resolve.py`, `evaluate.py`, `encodings.py`, `notebooks/` |
 | C — Preuve | Nassim (@nassimJaz) | `harvest/wikipedia.py`, `verify.py`, `viz.py` |
 
 Tous les chemins de code sont relatifs à `src/provenance/`. Chacun écrit ses tests dans `tests/test_<module>.py`.

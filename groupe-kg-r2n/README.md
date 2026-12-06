@@ -164,6 +164,16 @@ Remplir aussi `type` avec la cause de la contradiction ; c'est la typologie de l
 
 **Biais à garder en tête.** IMDb, référence pour l'année, est aussi la source des données d'OMDb, ce qui peut avantager OMDb sur `releaseYear`. Il faut le signaler dans les résultats.
 
+### Comparaison des encodages
+
+`python -m provenance.encodings --rdfstar <graphe du lot A> [affirmations…]` construit la réification classique et les graphes nommés à partir des **mêmes** affirmations. Il pose les trois questions (qui affirme, faits mono-source, contradictions) aux trois encodages et **vérifie qu'ils donnent exactement les mêmes réponses**. Il compare ensuite le nombre de quads, la taille en N-Quads, le temps médian des requêtes et la longueur des requêtes.
+
+Sur le jeu d'exemple (39 affirmations), on observe :
+- la réification coûte 3 quads de plus par affirmation : 322 contre 205 pour RDF-star ;
+- les graphes nommés sont bien plus compacts (77 quads), parce que les métadonnées sont portées **par lot** (7 lots). En revanche, ils ne peuvent pas annoter une affirmation isolément : toutes celles d'un même lot partagent date, confiance et révision.
+
+Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On s'attend donc à presque un graphe par (film, source), ce qui réduirait cet avantage. C'est à mesurer.
+
 ### Résultats
 
 À venir (S5). Le tableau sera produit par `python -m provenance.evaluate score`. Sur le jeu d'exemple, les chiffres n'ont aucune valeur : les données sont illustratives et le jeu de référence fictif. Ils servent seulement aux tests.
