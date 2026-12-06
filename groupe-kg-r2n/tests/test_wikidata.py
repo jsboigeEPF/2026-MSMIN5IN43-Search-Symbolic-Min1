@@ -23,6 +23,8 @@ def fake_api(monkeypatch):
     entities, calls = dict(ENTITIES), []
 
     class Response:
+        status_code = 200
+
         def __init__(self, data):
             self.data = data
 
@@ -137,11 +139,34 @@ def test_fetch_decoupe_en_lots(fake_api, tmp_path, monkeypatch):
 ])
 def test_erreur_de_l_api_arrete_tout(fake_api, tmp_path, monkeypatch, data, message):
     class Response:
+        status_code = 200
         raise_for_status = staticmethod(lambda: None)
         json = staticmethod(lambda: data)
     monkeypatch.setattr(wikidata.requests, "get", lambda *a, **k: Response)
     with pytest.raises(RuntimeError, match=message):
         wikidata.harvest([PARASITE], cache=tmp_path)
+
+
+def test_attend_le_delai_demande_puis_reessaie(monkeypatch):
+    class Response:
+        def __init__(self, status_code, headers=None):
+            self.status_code, self.headers = status_code, headers or {}
+
+        def json(self):
+            return {"ok": True}
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise wikidata.requests.HTTPError(str(self.status_code))
+    answers, waits = [Response(429, {"Retry-After": "7"}), Response(503), Response(200)], []
+    monkeypatch.setattr(wikidata, "PAUSE", 0)
+    monkeypatch.setattr(wikidata.time, "sleep", waits.append)
+    monkeypatch.setattr(wikidata.requests, "get", lambda *a, **k: answers.pop(0))
+    assert wikidata.get_json("url", {}) == {"ok": True}
+    assert [w for w in waits if w] == [7, 20]
+    answers[:] = [Response(429, {"Retry-After": "3600"})]  # trop long : on s'arrête, sans insister
+    with pytest.raises(wikidata.requests.HTTPError):
+        wikidata.get_json("url", {})
 
 
 def test_main_ecrit_un_jsonl_conforme(fake_api, tmp_path, capsys):

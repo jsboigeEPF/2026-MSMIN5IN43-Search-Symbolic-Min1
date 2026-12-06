@@ -25,6 +25,7 @@ OUT = ROOT / "data/raw/claims/wikidata.jsonl"
 FILMS = ROOT / "data/sample/films.csv"
 BATCH = 20  # fiches par requête : l'API en accepte 50, mais une fiche de film pèse jusqu'à 350 ko
 PAUSE = 1  # seconde entre deux appels réseau
+RETRIES = 5  # nouveaux essais quand Wikimedia demande de ralentir (429) ou est surchargé (503)
 
 # Propriétés Wikidata
 IMDB_ID, RUNTIME, RELEASE_DATE, DIRECTOR, AWARD, CONFERRED_BY = "P345", "P2047", "P577", "P57", "P166", "P1027"
@@ -36,6 +37,26 @@ SECONDS = {"Q11574": 1, "Q7727": 60, "Q25235": 3600}  # unités de durée : seco
 
 # --- 1. Télécharger ---------------------------------------------------------------------------
 
+def get_json(url, params):
+    """GET sur une API de Wikimedia. Si elle demande de ralentir, on attend le délai demandé (2 min au plus)."""
+    for attempt in range(RETRIES + 1):
+        time.sleep(PAUSE)
+        response = requests.get(url, params=params, headers=HEADERS, timeout=60)
+        if response.status_code not in (429, 503):
+            break
+        delay = response.headers.get("Retry-After", "")
+        delay = int(delay) if delay.isdigit() else 10 * 2 ** attempt
+        if attempt == RETRIES or delay > 120:
+            break
+        print(f"Wikimedia demande de ralentir, nouvel essai dans {delay} s", file=sys.stderr)
+        time.sleep(delay)
+    response.raise_for_status()
+    data = response.json()
+    if "error" in data:  # l'API signale ses erreurs avec un statut HTTP 200
+        raise RuntimeError(f"Wikimedia : {data['error'].get('info', data['error'])}")
+    return data
+
+
 def fetch(qids, props, cache):
     """{qid: entrée de cache} ; n'appelle Wikidata que pour les fiches absentes du cache.
 
@@ -46,13 +67,8 @@ def fetch(qids, props, cache):
     for i in range(0, len(todo), BATCH):
         batch = todo[i:i + BATCH]
         # languagefallback : certains noms n'existent qu'en « mul » (toutes langues), pas en anglais
-        response = requests.get(API, headers=HEADERS, timeout=60, params={
-            "action": "wbgetentities", "format": "json", "ids": "|".join(batch),
-            "props": props, "languages": "en", "languagefallback": 1})
-        response.raise_for_status()
-        data = response.json()
-        if "error" in data:
-            raise RuntimeError(f"Wikidata : {data['error'].get('info', data['error'])}")
+        data = get_json(API, {"action": "wbgetentities", "format": "json", "ids": "|".join(batch),
+                              "props": props, "languages": "en", "languagefallback": 1})
         as_of, answered = utc_now(), set()
         for entity in data["entities"].values():
             # une fiche fusionnée revient sous son nouvel identifiant : on la range sous l'ancien
@@ -64,7 +80,6 @@ def fetch(qids, props, cache):
                     (cache / f"{qid}.json").write_text(text, encoding="utf-8")
         if answered != set(batch):
             raise RuntimeError(f"Wikidata : réponse incomplète, il manque {sorted(set(batch) - answered)}")
-        time.sleep(PAUSE)
     paths = {q: cache / f"{q}.json" for q in qids}
     return {q: json.loads(p.read_text(encoding="utf-8")) for q, p in paths.items() if p.exists()}
 
