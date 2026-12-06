@@ -129,7 +129,44 @@ Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0
 
 ## Résultats et évaluation
 
-Présentez la baseline, le protocole, les métriques, les résultats et leur interprétation. Ne sélectionnez pas uniquement les exemples favorables.
+> Protocole rédigé le 6 décembre (lot B). Le code est dans [`src/provenance/evaluate.py`](src/provenance/evaluate.py). Les résultats viendront en S5, sur les vraies données.
+
+### Protocole
+
+1. **Échantillon.** `python -m provenance.evaluate sheet` tire au hasard, avec une graine fixe, jusqu'à 100 items **en contradiction** dans la vue courante. Le résultat est `data/sample/gold_template.csv`.
+2. **Annotation indépendante.** Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
+3. **Accord.** `python -m provenance.evaluate agree gold_nicolas.csv gold_nassim.csv` donne le pourcentage d'accord sur la valeur vraie et le kappa de Cohen sur le type de contradiction. Il écrit `data/sample/gold.csv` avec les seuls items où les deux annotateurs donnent la même valeur, hors « ? ». Les désaccords sont listés, pour être discutés puis corrigés dans les feuilles.
+4. **Mesure.** `python -m provenance.evaluate score` compare `resolved.csv` à `gold.csv`, pour chaque stratégie :
+   - **exactitude** : bonnes réponses / items du jeu de référence. Une abstention compte comme une erreur. C'est la métrique principale ;
+   - **précision** : bonnes réponses / items décidés ;
+   - **couverture** : items décidés / items du jeu de référence ;
+   - **intervalle de confiance de Wilson à 95 %** sur l'exactitude. Avec une centaine d'items, un écart de quelques points entre deux stratégies peut n'être que du bruit.
+
+### Guide d'annotation
+
+Pour chaque ligne, remplir `true_value` avec la valeur exacte au format normalisé (`132`, `2004`, `7`), **même si aucun candidat ne la donne**. Mettre `?` si la question est indécidable, et noter les références consultées dans `note`.
+
+| Propriété | Valeur vraie | Référence |
+|---|---|---|
+| `oscarsWon` | Nombre d'Oscars gagnés par le film, catégories compétitives | Base officielle de l'Académie, [awards.oscars.org](https://awards.oscars.org) |
+| `runtime` | Durée de la version cinéma originale, arrondie à la minute | Fiche du BBFC ([bbfc.co.uk](https://www.bbfc.co.uk)), à défaut l'AFI Catalog |
+| `releaseYear` | Année de la première projection publique, festivals compris | Page *Release info* d'IMDb, recoupée avec une seconde source (programme du festival, AFI Catalog) |
+
+Remplir aussi `type` avec la cause de la contradiction ; c'est la typologie de l'analyse des échecs (T35) :
+
+| `type` | Signification | Exemple |
+|---|---|---|
+| `erreur` | Une source se trompe ou est incomplète | Wikidata : 4 Oscars pour Oppenheimer au lieu de 7 |
+| `format` | Même réalité, écrite différemment | Une durée en minutes contre une durée en secondes mal convertie |
+| `granularite` | Une version ou une précision différente | Version longue contre version cinéma, arrondi à la minute |
+| `date` | Des événements différents pour une même date | Festival en 2004 contre sortie en salle en 2005 |
+| `modelisation` | La source ne mesure pas la même chose | Année de la cérémonie au lieu de l'année du film |
+
+**Biais à garder en tête.** IMDb, référence pour l'année, est aussi la source des données d'OMDb, ce qui peut avantager OMDb sur `releaseYear`. Il faut le signaler dans les résultats.
+
+### Résultats
+
+À venir (S5). Le tableau sera produit par `python -m provenance.evaluate score`. Sur le jeu d'exemple, les chiffres n'ont aucune valeur : les données sont illustratives et le jeu de référence fictif. Ils servent seulement aux tests.
 
 ## Limites et plan B
 
