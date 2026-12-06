@@ -22,7 +22,9 @@ RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 PREFIXES = f"PREFIX ex: <{EX}> PREFIX prov: <{PROV}> PREFIX rdf: <{RDF}>\n"
-FUNCTIONAL = " ".join(f"ex:{p}" for p, (functional, _) in PROPERTIES.items() if functional)
+# FILTER(?p IN …) et non VALUES : en RDF-star, pyoxigraph 0.5.13 joint mal un VALUES à un triplet réifié
+# (contradictions sur 2 493 affirmations : 2,7 s avec VALUES, 19 ms avec FILTER, mêmes réponses).
+FUNCTIONAL = ", ".join(f"ex:{p}" for p, (functional, _) in PROPERTIES.items() if functional)
 DEMO_FACT = ("tt6751668", "award", EX + "OscarBestPicture")  # « Parasite a reçu l'Oscar du meilleur film »
 
 # Motif d'une affirmation (?c affirme ?s ?p ?o, venant de ?src, à la date ?d) dans chaque encodage.
@@ -42,15 +44,17 @@ WHO = {
 
 def queries(encoding, fact=DEMO_FACT):
     """Les trois questions du projet, écrites pour un encodage. Vue courante : CONTRATS.md §5."""
-    current = (CLAIM[encoding].format(n="") + "\n  FILTER NOT EXISTS { "
-               + CLAIM[encoding].format(n="2").replace("?o2", "?other") + " FILTER(?d2 > ?d) }")
+    # Date la plus récente par (film, propriété, source), calculée une fois par groupe (MAX), puis jointure.
+    # Même résultat qu'un FILTER NOT EXISTS, sans comparer chaque affirmation à toutes les autres.
+    current = ("{ SELECT ?s ?p ?src (MAX(?d0) AS ?d) WHERE { " + CLAIM[encoding].format(n="0")
+               + " } GROUP BY ?s ?p ?src }\n  " + CLAIM[encoding].format(n=""))
     s, p, o = f"<{film(fact[0])}>", f"ex:{fact[1]}", f"<{fact[2]}>"
     return {
         "qui affirme": PREFIXES + "SELECT ?src ?d ?conf WHERE {\n  " + WHO[encoding].format(s=s, p=p, o=o) + "\n}",
         "mono-source": PREFIXES + "SELECT ?s ?p ?o (SAMPLE(?src) AS ?source) WHERE {\n  " + current
                        + "\n} GROUP BY ?s ?p ?o HAVING (COUNT(DISTINCT ?src) = 1)",
         "contradictions": PREFIXES + "SELECT ?s ?p (COUNT(DISTINCT ?o) AS ?n) WHERE {\n  " + current
-                          + f"\n  VALUES ?p {{ {FUNCTIONAL} }}\n}} GROUP BY ?s ?p HAVING (COUNT(DISTINCT ?o) > 1)",
+                          + f"\n  FILTER(?p IN ({FUNCTIONAL}))\n}} GROUP BY ?s ?p HAVING (COUNT(DISTINCT ?o) > 1)",
     }
 
 
