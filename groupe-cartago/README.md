@@ -6,7 +6,7 @@ Projet du cours MSMIN5IN43 « Intelligence Artificielle II » (EPF, groupe Min1,
 
 | Membre | Contribution principale |
 |---|---|
-| @Seifcha | Projet réalisé seul (groupe d'une personne) : modélisation, benchmark, tests, notebook, slides. Voir « Répartition du travail » pour la part de l'assistant de code. |
+| @Seifcha | Projet réalisé seul (groupe d'une personne) : modélisation, benchmark, tests, notebook. Voir « Répartition du travail » pour la part de l'assistant de code. |
 
 ## Sujet
 
@@ -34,7 +34,6 @@ src/cartago/
 tests/            73 tests pytest
 notebooks/        synthese.ipynb (exécuté, avec sorties)
 results/          CSV des campagnes (petits fichiers)
-slides/           slides de soutenance (PDF + source .pptx)
 data/README.md    provenance et licence des données
 ```
 
@@ -129,7 +128,7 @@ Détails, graphiques et lectures : `notebooks/synthese.ipynb`.
 
 ## Répartition du travail
 
-Projet réalisé seul par @Seifcha. Le code, les tests, le notebook, ce README et les slides ont été écrits avec l'assistant de code **Claude (Anthropic)**, déclaré dans chaque commit par `Co-Authored-By`. @Seifcha a choisi le sujet, validé le plan et les choix, relit le code et défend l'ensemble en soutenance. L'historique Git montre la progression : squelette, vérificateur, baselines et générateurs, encodages Z3, stratégies, benchmark, résultats, notebook, documentation.
+Projet réalisé seul par @Seifcha. Le code, les tests, le notebook et ce README ont été écrits avec l'assistant de code **Claude (Anthropic)**, déclaré dans chaque commit par `Co-Authored-By`. @Seifcha a choisi le sujet, validé le plan et les choix, relit le code et défend l'ensemble en soutenance. L'historique Git montre la progression : squelette, vérificateur, baselines et générateurs, encodages Z3, stratégies, benchmark, résultats, notebook, documentation.
 
 ## Licence et références
 

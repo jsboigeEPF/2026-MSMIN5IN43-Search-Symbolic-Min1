@@ -13,6 +13,3 @@ __pycache__/
 data/raw/
 results/*.log
 results/tmp/
-
-# Verrous LibreOffice
-.~lock.*
