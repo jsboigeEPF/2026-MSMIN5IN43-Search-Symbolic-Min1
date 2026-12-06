@@ -6,7 +6,7 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 
 | Source | Accès (API, endpoint) | Licence | Date d'extraction | Script |
 |---|---|---|---|---|
-| Wikidata | SPARQL, `query.wikidata.org` | CC0 | à compléter | `src/provenance/harvest/wikidata.py` |
+| Wikidata | API `wbgetentities`, `www.wikidata.org/w/api.php` | CC0 | 6 déc. 2026 (201 films) | `src/provenance/harvest/wikidata.py` |
 | Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | à compléter | `src/provenance/harvest/wikipedia.py` |
 | OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | CC BY-NC 4.0 (attribution : OMDb API, Brian Fritz ; usage non commercial) | 6 déc. 2026 (10 films) | `src/provenance/harvest/omdb.py` |
 
@@ -15,14 +15,15 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 ```bash
 python -m provenance.harvest.omdb   # OMDb : clé OMDB_API_KEY dans .env, cache dans data/raw/omdb/,
                                     # sortie data/raw/claims/omdb.jsonl, affiche la couverture
+python -m provenance.harvest.wikidata   # Wikidata : sans clé, cache dans data/raw/wikidata/,
+                                        # sortie data/raw/claims/wikidata.jsonl, affiche la couverture
 python -m provenance.harvest.wikipedia   # Wikipédia : sans clé, cache dans data/raw/wikipedia/,
                                          # sortie data/raw/claims/wikipedia.jsonl, --refresh pour retélécharger
-# Commande à compléter (Wikidata)
 ```
 
 ## Jeu de démonstration (`data/sample/`)
 
-- `films.csv` : le périmètre (contrat C2), c'est-à-dire seulement des identifiants (IMDb, QID Wikidata, titre de la page Wikipédia). Ils proviennent de Wikidata (CC0) et ont été récupérés le 6 décembre 2026. Version de 10 films, la liste complète est à produire par le moissonneur Wikidata.
+- `films.csv` : le périmètre (contrat C2), c'est-à-dire seulement des identifiants (IMDb, QID Wikidata, titre de la page Wikipédia). 201 films, 26 cérémonies, récupérés le 6 décembre 2026 par `python -m provenance.harvest.films` : la liste vient de la page Wikipédia « Academy Award for Best Picture » (CC BY-SA 4.0), les identifiants de Wikidata (CC0).
 - Jeu de démonstration hors ligne : à compléter (T43).
 
 Le jeu d'exemple des tests (`tests/fixtures/mini.*`) contient des valeurs **illustratives** écrites à la main, pas des données moissonnées.

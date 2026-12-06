@@ -35,7 +35,7 @@ Seuls les contrats existent. Tout le reste est **à créer** par son lot.
 | `src/provenance/harvest/__init__.py` | L'interface commune des moissonneurs |
 | `tests/test_contrats.py` | Les tests des contrats. `claim_quads()` y montre exactement les quads qu'une affirmation doit produire dans le graphe |
 | `tests/fixtures/mini.jsonl`, `mini.ttl`, `mini_expected.json` | Le jeu d'exemple et ses réponses attendues |
-| `data/sample/films.csv` | Le périmètre : 10 films pour l'instant |
+| `data/sample/films.csv` | Le périmètre : 201 films, produit par `harvest/films.py` |
 
 ## Par où commencer (semaine 1, avant le RDV 1 du 13 décembre)
 
