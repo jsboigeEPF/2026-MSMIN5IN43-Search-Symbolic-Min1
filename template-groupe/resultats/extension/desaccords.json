@@ -1,0 +1,1275 @@
+[
+  {
+    "game": 5,
+    "ply": 24,
+    "state": [
+      2893606792664584192,
+      1157584193983610880
+    ],
+    "black": false,
+    "puct": "g5",
+    "alphabeta": "h3",
+    "learned": {
+      "move": "g5",
+      "d5": -57.0,
+      "flips": 3,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "h3",
+      "d5": -43.0,
+      "flips": 3,
+      "replies": 17,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 5,
+    "ply": 34,
+    "state": [
+      2893683020817960960,
+      1157584119946805248
+    ],
+    "black": false,
+    "puct": "b6",
+    "alphabeta": "b6"
+  },
+  {
+    "game": 6,
+    "ply": 23,
+    "state": [
+      9062407920168960,
+      13229440370696
+    ],
+    "black": true,
+    "puct": "c7",
+    "alphabeta": "e1",
+    "learned": {
+      "move": "c7",
+      "d5": -70.25,
+      "flips": 2,
+      "replies": 22,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "e1",
+      "d5": -41.25,
+      "flips": 1,
+      "replies": 21,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 6,
+    "ply": 33,
+    "state": [
+      10183841061557248,
+      4521295833213052
+    ],
+    "black": true,
+    "puct": "d8",
+    "alphabeta": "e8",
+    "learned": {
+      "move": "d8",
+      "d5": -105.75,
+      "flips": 1,
+      "replies": 21,
+      "corner_replies": 1
+    },
+    "reference": {
+      "move": "e8",
+      "d5": -97.75,
+      "flips": 5,
+      "replies": 18,
+      "corner_replies": 1
+    }
+  },
+  {
+    "game": 17,
+    "ply": 24,
+    "state": [
+      134347181799428,
+      2256241245044736
+    ],
+    "black": false,
+    "puct": "a6",
+    "alphabeta": "c5",
+    "learned": {
+      "move": "a6",
+      "d5": 7.0,
+      "flips": 1,
+      "replies": 16,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "c5",
+      "d5": 14.0,
+      "flips": 3,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 17,
+    "ply": 34,
+    "state": [
+      109825617623172,
+      7912206889910272
+    ],
+    "black": false,
+    "puct": "f7",
+    "alphabeta": "f7"
+  },
+  {
+    "game": 18,
+    "ply": 23,
+    "state": [
+      6786392733130784,
+      51742252060
+    ],
+    "black": true,
+    "puct": "b5",
+    "alphabeta": "b1",
+    "learned": {
+      "move": "b5",
+      "d5": -55.75,
+      "flips": 3,
+      "replies": 15,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "b1",
+      "d5": -40.25,
+      "flips": 4,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 18,
+    "ply": 33,
+    "state": [
+      15784821461222914,
+      4035234096982816893
+    ],
+    "black": true,
+    "puct": "h1",
+    "alphabeta": "h1"
+  },
+  {
+    "game": 29,
+    "ply": 24,
+    "state": [
+      2594183491419376640,
+      1745171347216007168
+    ],
+    "black": false,
+    "puct": "b5",
+    "alphabeta": "b5"
+  },
+  {
+    "game": 29,
+    "ply": 34,
+    "state": [
+      2612123183435615746,
+      1746512699694579969
+    ],
+    "black": false,
+    "puct": "b6",
+    "alphabeta": "g8",
+    "learned": {
+      "move": "b6",
+      "d5": -112.0,
+      "flips": 4,
+      "replies": 15,
+      "corner_replies": 1
+    },
+    "reference": {
+      "move": "g8",
+      "d5": -111.5,
+      "flips": 4,
+      "replies": 13,
+      "corner_replies": 1
+    }
+  },
+  {
+    "game": 30,
+    "ply": 23,
+    "state": [
+      2272047836954624,
+      72633826727198720
+    ],
+    "black": true,
+    "puct": "c7",
+    "alphabeta": "f6",
+    "learned": {
+      "move": "c7",
+      "d5": -78.25,
+      "flips": 2,
+      "replies": 17,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "f6",
+      "d5": -74.25,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 30,
+    "ply": 33,
+    "state": [
+      148109105215307776,
+      72355620503797888
+    ],
+    "black": true,
+    "puct": "e2",
+    "alphabeta": "f2",
+    "learned": {
+      "move": "e2",
+      "d5": -132.75,
+      "flips": 1,
+      "replies": 15,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "f2",
+      "d5": -132.75,
+      "flips": 2,
+      "replies": 14,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 41,
+    "ply": 24,
+    "state": [
+      1192078375804928,
+      60634699800
+    ],
+    "black": false,
+    "puct": "a5",
+    "alphabeta": "b2",
+    "learned": {
+      "move": "a5",
+      "d5": -62.0,
+      "flips": 3,
+      "replies": 19,
+      "corner_replies": 1
+    },
+    "reference": {
+      "move": "b2",
+      "d5": -75.0,
+      "flips": 2,
+      "replies": 17,
+      "corner_replies": 1
+    }
+  },
+  {
+    "game": 41,
+    "ply": 34,
+    "state": [
+      1192117353504800,
+      3324507856088
+    ],
+    "black": false,
+    "puct": "c1",
+    "alphabeta": "a7",
+    "learned": {
+      "move": "c1",
+      "d5": -87.0,
+      "flips": 8,
+      "replies": 13,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "a7",
+      "d5": -84.5,
+      "flips": 5,
+      "replies": 14,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 42,
+    "ply": 23,
+    "state": [
+      1152961516524281884,
+      871473020262680576
+    ],
+    "black": true,
+    "puct": "e2",
+    "alphabeta": "f8",
+    "learned": {
+      "move": "e2",
+      "d5": -18.25,
+      "flips": 5,
+      "replies": 17,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "f8",
+      "d5": -13.75,
+      "flips": 2,
+      "replies": 16,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 42,
+    "ply": 33,
+    "state": [
+      198757635079196,
+      4330220078868987904
+    ],
+    "black": true,
+    "puct": "h3",
+    "alphabeta": "h3"
+  },
+  {
+    "game": 53,
+    "ply": 24,
+    "state": [
+      4554241823735808,
+      9082652347650277376
+    ],
+    "black": false,
+    "puct": "d3",
+    "alphabeta": "f7",
+    "learned": {
+      "move": "d3",
+      "d5": -18.5,
+      "flips": 1,
+      "replies": 15,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "f7",
+      "d5": -6.5,
+      "flips": 1,
+      "replies": 13,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 53,
+    "ply": 34,
+    "state": [
+      105709618268160,
+      9096179548457795584
+    ],
+    "black": false,
+    "puct": "a7",
+    "alphabeta": "a7"
+  },
+  {
+    "game": 54,
+    "ply": 23,
+    "state": [
+      3410755122364416,
+      2319389182251761664
+    ],
+    "black": true,
+    "puct": "g5",
+    "alphabeta": "e8",
+    "learned": {
+      "move": "g5",
+      "d5": -37.75,
+      "flips": 2,
+      "replies": 16,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "e8",
+      "d5": -30.75,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 54,
+    "ply": 33,
+    "state": [
+      5901057129185280,
+      4046493078767337472
+    ],
+    "black": true,
+    "puct": "a5",
+    "alphabeta": "c8",
+    "learned": {
+      "move": "a5",
+      "d5": -26.75,
+      "flips": 1,
+      "replies": 13,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "c8",
+      "d5": -17.75,
+      "flips": 1,
+      "replies": 13,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 65,
+    "ply": 24,
+    "state": [
+      1174296640888864,
+      18657339513862
+    ],
+    "black": false,
+    "puct": "e7",
+    "alphabeta": "d1",
+    "learned": {
+      "move": "e7",
+      "d5": 1.5,
+      "flips": 2,
+      "replies": 14,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "d1",
+      "d5": 12.5,
+      "flips": 3,
+      "replies": 16,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 65,
+    "ply": 34,
+    "state": [
+      2311512383394691119,
+      1155200487077053440
+    ],
+    "black": false,
+    "puct": "b2",
+    "alphabeta": "d8",
+    "learned": {
+      "move": "b2",
+      "d5": 8.0,
+      "flips": 3,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "d8",
+      "d5": 26.0,
+      "flips": 4,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 66,
+    "ply": 23,
+    "state": [
+      10207937706983424,
+      6817986912452608
+    ],
+    "black": true,
+    "puct": "b5",
+    "alphabeta": "h6",
+    "learned": {
+      "move": "b5",
+      "d5": -37.25,
+      "flips": 2,
+      "replies": 20,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "h6",
+      "d5": -23.75,
+      "flips": 2,
+      "replies": 19,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 66,
+    "ply": 33,
+    "state": [
+      2034523458586157056,
+      36284642193866752
+    ],
+    "black": true,
+    "puct": "c2",
+    "alphabeta": "c2"
+  },
+  {
+    "game": 77,
+    "ply": 24,
+    "state": [
+      148075768498880512,
+      72071733104148480
+    ],
+    "black": false,
+    "puct": "f6",
+    "alphabeta": "c2",
+    "learned": {
+      "move": "f6",
+      "d5": -68.5,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "c2",
+      "d5": -78.5,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 77,
+    "ply": 34,
+    "state": [
+      148115488074892292,
+      72067212945328128
+    ],
+    "black": false,
+    "puct": "e2",
+    "alphabeta": "d1",
+    "learned": {
+      "move": "e2",
+      "d5": -72.0,
+      "flips": 2,
+      "replies": 16,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "d1",
+      "d5": -71.5,
+      "flips": 2,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 78,
+    "ply": 23,
+    "state": [
+      9007923169075200,
+      584392973589944320
+    ],
+    "black": true,
+    "puct": "g4",
+    "alphabeta": "g4"
+  },
+  {
+    "game": 78,
+    "ply": 33,
+    "state": [
+      1166721056632209408,
+      868271552384219152
+    ],
+    "black": true,
+    "puct": "g6",
+    "alphabeta": "h7",
+    "learned": {
+      "move": "g6",
+      "d5": -16.75,
+      "flips": 4,
+      "replies": 9,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "h7",
+      "d5": -6.75,
+      "flips": 1,
+      "replies": 11,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 89,
+    "ply": 24,
+    "state": [
+      4473200450652078080,
+      2285897575825408
+    ],
+    "black": false,
+    "puct": "f7",
+    "alphabeta": "f5",
+    "learned": {
+      "move": "f7",
+      "d5": -36.0,
+      "flips": 1,
+      "replies": 12,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "f5",
+      "d5": -35.0,
+      "flips": 2,
+      "replies": 10,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 90,
+    "ply": 23,
+    "state": [
+      2296003624710144,
+      9024839206046728
+    ],
+    "black": true,
+    "puct": "f8",
+    "alphabeta": "a3",
+    "learned": {
+      "move": "f8",
+      "d5": -32.75,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "a3",
+      "d5": -18.25,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 90,
+    "ply": 33,
+    "state": [
+      2319411206380856324,
+      578721396177967384
+    ],
+    "black": true,
+    "puct": "c8",
+    "alphabeta": "a6",
+    "learned": {
+      "move": "c8",
+      "d5": -12.75,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "a6",
+      "d5": -11.75,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 101,
+    "ply": 24,
+    "state": [
+      2311507985822648336,
+      578743579364036640
+    ],
+    "black": false,
+    "puct": "f7",
+    "alphabeta": "b6",
+    "learned": {
+      "move": "f7",
+      "d5": -55.0,
+      "flips": 2,
+      "replies": 20,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "b6",
+      "d5": -45.5,
+      "flips": 3,
+      "replies": 19,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 101,
+    "ply": 34,
+    "state": [
+      2320480035064781824,
+      615019182384226424
+    ],
+    "black": false,
+    "puct": "g7",
+    "alphabeta": "g7"
+  },
+  {
+    "game": 102,
+    "ply": 23,
+    "state": [
+      26929654409216,
+      1156303606433972224
+    ],
+    "black": true,
+    "puct": "a3",
+    "alphabeta": "d8",
+    "learned": {
+      "move": "a3",
+      "d5": -26.75,
+      "flips": 1,
+      "replies": 13,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "d8",
+      "d5": -23.25,
+      "flips": 1,
+      "replies": 14,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 102,
+    "ply": 33,
+    "state": [
+      576488721135515680,
+      1229207884776079360
+    ],
+    "black": true,
+    "puct": "f8",
+    "alphabeta": "a5",
+    "learned": {
+      "move": "f8",
+      "d5": -70.25,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "a5",
+      "d5": -69.75,
+      "flips": 7,
+      "replies": 18,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 113,
+    "ply": 24,
+    "state": [
+      68265929084944,
+      1156299651407151104
+    ],
+    "black": false,
+    "puct": "h6",
+    "alphabeta": "d2",
+    "learned": {
+      "move": "h6",
+      "d5": -40.5,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "d2",
+      "d5": -27.0,
+      "flips": 3,
+      "replies": 13,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 114,
+    "ply": 23,
+    "state": [
+      68255858696192,
+      172067658812
+    ],
+    "black": true,
+    "puct": "g5",
+    "alphabeta": "g5"
+  },
+  {
+    "game": 114,
+    "ply": 33,
+    "state": [
+      577642114115108864,
+      2265054151720060
+    ],
+    "black": true,
+    "puct": "e8",
+    "alphabeta": "c8",
+    "learned": {
+      "move": "e8",
+      "d5": -27.25,
+      "flips": 3,
+      "replies": 15,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "c8",
+      "d5": -26.25,
+      "flips": 1,
+      "replies": 16,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 125,
+    "ply": 24,
+    "state": [
+      2162871382520891392,
+      2321724828014870528
+    ],
+    "black": false,
+    "puct": "e3",
+    "alphabeta": "g8",
+    "learned": {
+      "move": "e3",
+      "d5": -52.5,
+      "flips": 2,
+      "replies": 13,
+      "corner_replies": 1
+    },
+    "reference": {
+      "move": "g8",
+      "d5": -6.5,
+      "flips": 2,
+      "replies": 10,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 125,
+    "ply": 34,
+    "state": [
+      18120944201238528,
+      4557110762958684160
+    ],
+    "black": false,
+    "puct": "f3",
+    "alphabeta": "g4",
+    "learned": {
+      "move": "f3",
+      "d5": -104.0,
+      "flips": 1,
+      "replies": 14,
+      "corner_replies": 1
+    },
+    "reference": {
+      "move": "g4",
+      "d5": -100.0,
+      "flips": 1,
+      "replies": 14,
+      "corner_replies": 1
+    }
+  },
+  {
+    "game": 126,
+    "ply": 23,
+    "state": [
+      2375359513624576,
+      4482220843539103744
+    ],
+    "black": true,
+    "puct": "b5",
+    "alphabeta": "b5"
+  },
+  {
+    "game": 137,
+    "ply": 24,
+    "state": [
+      4556600937153536,
+      9943000291342
+    ],
+    "black": false,
+    "puct": "e1",
+    "alphabeta": "e1"
+  },
+  {
+    "game": 137,
+    "ply": 34,
+    "state": [
+      5697902291064320,
+      1139193489470
+    ],
+    "black": false,
+    "puct": "g3",
+    "alphabeta": "g3"
+  },
+  {
+    "game": 138,
+    "ply": 23,
+    "state": [
+      13194677060622,
+      9060233984100496
+    ],
+    "black": true,
+    "puct": "f1",
+    "alphabeta": "f1"
+  },
+  {
+    "game": 138,
+    "ply": 33,
+    "state": [
+      118945034929664,
+      13528460600301823
+    ],
+    "black": true,
+    "puct": "e8",
+    "alphabeta": "g4",
+    "learned": {
+      "move": "e8",
+      "d5": -111.25,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "g4",
+      "d5": -97.75,
+      "flips": 2,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 149,
+    "ply": 24,
+    "state": [
+      61865482523652,
+      36240697023561728
+    ],
+    "black": false,
+    "puct": "g3",
+    "alphabeta": "g3"
+  },
+  {
+    "game": 149,
+    "ply": 34,
+    "state": [
+      4635972370961412,
+      9277556625133068512
+    ],
+    "black": false,
+    "puct": "g8",
+    "alphabeta": "e1",
+    "learned": {
+      "move": "g8",
+      "d5": -138.5,
+      "flips": 1,
+      "replies": 16,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "e1",
+      "d5": -123.5,
+      "flips": 1,
+      "replies": 14,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 150,
+    "ply": 23,
+    "state": [
+      4589454533632,
+      2311481375308388352
+    ],
+    "black": true,
+    "puct": "f6",
+    "alphabeta": "d7",
+    "learned": {
+      "move": "f6",
+      "d5": -10.25,
+      "flips": 2,
+      "replies": 12,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "d7",
+      "d5": -11.75,
+      "flips": 1,
+      "replies": 14,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 150,
+    "ply": 33,
+    "state": [
+      72656530465009680,
+      2311487920097463308
+    ],
+    "black": true,
+    "puct": "a7",
+    "alphabeta": "b4",
+    "learned": {
+      "move": "a7",
+      "d5": 19.75,
+      "flips": 3,
+      "replies": 13,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "b4",
+      "d5": 19.25,
+      "flips": 6,
+      "replies": 11,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 161,
+    "ply": 24,
+    "state": [
+      13857668791326998529,
+      2315026267835859458
+    ],
+    "black": false,
+    "puct": "g4",
+    "alphabeta": "g4"
+  },
+  {
+    "game": 161,
+    "ply": 34,
+    "state": [
+      13905141806873182209,
+      2305843215380647426
+    ],
+    "black": false,
+    "puct": "c1",
+    "alphabeta": "e8",
+    "learned": {
+      "move": "c1",
+      "d5": 73.0,
+      "flips": 3,
+      "replies": 9,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "e8",
+      "d5": 81.5,
+      "flips": 1,
+      "replies": 8,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 162,
+    "ply": 23,
+    "state": [
+      1157557475130217472,
+      107307205121
+    ],
+    "black": true,
+    "puct": "a3",
+    "alphabeta": "h5",
+    "learned": {
+      "move": "a3",
+      "d5": -78.25,
+      "flips": 1,
+      "replies": 21,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "h5",
+      "d5": -65.75,
+      "flips": 1,
+      "replies": 19,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 162,
+    "ply": 33,
+    "state": [
+      1157491411624660992,
+      36240661733377795
+    ],
+    "black": true,
+    "puct": "d2",
+    "alphabeta": "c1",
+    "learned": {
+      "move": "d2",
+      "d5": -84.25,
+      "flips": 2,
+      "replies": 16,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "c1",
+      "d5": -83.75,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 173,
+    "ply": 24,
+    "state": [
+      524859478016,
+      9040201918655241
+    ],
+    "black": false,
+    "puct": "c7",
+    "alphabeta": "c7"
+  },
+  {
+    "game": 173,
+    "ply": 34,
+    "state": [
+      4624638721559367680,
+      1157490065749781257
+    ],
+    "black": false,
+    "puct": "g6",
+    "alphabeta": "g6"
+  },
+  {
+    "game": 174,
+    "ply": 23,
+    "state": [
+      145250057688856632,
+      578730213292639232
+    ],
+    "black": true,
+    "puct": "c1",
+    "alphabeta": "e7",
+    "learned": {
+      "move": "c1",
+      "d5": -38.25,
+      "flips": 1,
+      "replies": 17,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "e7",
+      "d5": -26.75,
+      "flips": 5,
+      "replies": 9,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 174,
+    "ply": 33,
+    "state": [
+      181490374072515644,
+      578730626954297344
+    ],
+    "black": true,
+    "puct": "f6",
+    "alphabeta": "g2",
+    "learned": {
+      "move": "f6",
+      "d5": -56.75,
+      "flips": 5,
+      "replies": 5,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "g2",
+      "d5": -31.25,
+      "flips": 3,
+      "replies": 8,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 185,
+    "ply": 24,
+    "state": [
+      3443691464175616,
+      211630621458432
+    ],
+    "black": false,
+    "puct": "a6",
+    "alphabeta": "h5",
+    "learned": {
+      "move": "a6",
+      "d5": -22.0,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "h5",
+      "d5": -29.0,
+      "flips": 4,
+      "replies": 16,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 185,
+    "ply": 34,
+    "state": [
+      17009397141354496,
+      4035383643513290752
+    ],
+    "black": false,
+    "puct": "b6",
+    "alphabeta": "b3",
+    "learned": {
+      "move": "b6",
+      "d5": -43.5,
+      "flips": 1,
+      "replies": 18,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "b3",
+      "d5": -41.0,
+      "flips": 3,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 186,
+    "ply": 23,
+    "state": [
+      2524789143771144,
+      206971085860
+    ],
+    "black": true,
+    "puct": "b3",
+    "alphabeta": "h2",
+    "learned": {
+      "move": "b3",
+      "d5": -61.75,
+      "flips": 1,
+      "replies": 16,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "h2",
+      "d5": -68.25,
+      "flips": 3,
+      "replies": 12,
+      "corner_replies": 0
+    }
+  },
+  {
+    "game": 186,
+    "ply": 33,
+    "state": [
+      2524857872286335,
+      138251140224
+    ],
+    "black": true,
+    "puct": "h4",
+    "alphabeta": "c4",
+    "learned": {
+      "move": "h4",
+      "d5": -48.75,
+      "flips": 2,
+      "replies": 15,
+      "corner_replies": 0
+    },
+    "reference": {
+      "move": "c4",
+      "d5": -49.25,
+      "flips": 2,
+      "replies": 15,
+      "corner_replies": 0
+    }
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "agent": "iterative",
+    "games": 48,
+    "wins": 44,
+    "draws": 0,
+    "losses": 4,
+    "points": 44.0,
+    "elo": 1779.2,
+    "ms": 16.62
+  },
+  {
+    "agent": "puct",
+    "games": 48,
+    "wins": 21,
+    "draws": 2,
+    "losses": 25,
+    "points": 22.0,
+    "elo": 1468.4,
+    "ms": 18.35
+  },
+  {
+    "agent": "uct",
+    "games": 48,
+    "wins": 5,
+    "draws": 2,
+    "losses": 41,
+    "points": 6.0,
+    "elo": 1252.4,
+    "ms": 18.35
+  }
+]

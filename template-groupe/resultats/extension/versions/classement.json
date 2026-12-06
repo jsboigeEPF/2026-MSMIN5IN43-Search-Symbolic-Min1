@@ -1,0 +1,52 @@
+[
+  {
+    "agent": "v960",
+    "games": 128,
+    "wins": 88,
+    "draws": 7,
+    "losses": 33,
+    "points": 91.5,
+    "elo": 1636.8,
+    "ms": 19.58
+  },
+  {
+    "agent": "v480",
+    "games": 128,
+    "wins": 84,
+    "draws": 7,
+    "losses": 37,
+    "points": 87.5,
+    "elo": 1615.9,
+    "ms": 17.47
+  },
+  {
+    "agent": "v240",
+    "games": 128,
+    "wins": 57,
+    "draws": 9,
+    "losses": 62,
+    "points": 61.5,
+    "elo": 1488.9,
+    "ms": 18.86
+  },
+  {
+    "agent": "v120",
+    "games": 128,
+    "wins": 46,
+    "draws": 9,
+    "losses": 73,
+    "points": 50.5,
+    "elo": 1435.7,
+    "ms": 19.23
+  },
+  {
+    "agent": "v0",
+    "games": 128,
+    "wins": 26,
+    "draws": 6,
+    "losses": 96,
+    "points": 29.0,
+    "elo": 1322.6,
+    "ms": 19.02
+  }
+]

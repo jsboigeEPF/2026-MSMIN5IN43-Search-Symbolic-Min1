@@ -1,0 +1,49 @@
+{
+  "seed": 78123,
+  "openings": 8,
+  "opening_plies": 6,
+  "duels": [
+    [
+      "puct",
+      "uniform"
+    ],
+    [
+      "puct",
+      "uct"
+    ],
+    [
+      "puct",
+      "alphabeta"
+    ]
+  ],
+  "cpu_ms": null,
+  "fixed_simulations": 48,
+  "profiles": {
+    "puct": {
+      "mode": "puct",
+      "weights": [
+        2.241077816724493,
+        0.21428335104108898,
+        -2.803136219972427,
+        -2.496525729751414,
+        -0.708344796610357,
+        -3.0021155617644855,
+        0.6947171089250854,
+        0.7975453549845899
+      ]
+    },
+    "uniform": {
+      "mode": "uniform",
+      "weights": null
+    },
+    "uct": {
+      "mode": "uct",
+      "weights": null
+    },
+    "alphabeta": {
+      "mode": "alphabeta",
+      "weights": null
+    }
+  },
+  "depth": 3
+}

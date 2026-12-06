@@ -1,0 +1,9 @@
+{
+  "pairs": 16,
+  "simulations": 48,
+  "depth": 3,
+  "seed": 44021,
+  "workers": 7,
+  "opening_plies": 6,
+  "model_sha256": "79c782258f9e9d8584ed20e647d25a18ba587e6154e72f48f167e687f21d4c71"
+}
