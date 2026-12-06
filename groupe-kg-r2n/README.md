@@ -18,19 +18,53 @@
 
 ## Architecture
 
-Décrivez les composants, les flux de données, les modèles et services externes. Ajoutez un schéma si utile.
+Chaque source est transformée en **affirmations** au même format : tel film a telle valeur, selon telle source, à telle date. Le reste du projet ne travaille que sur ces affirmations.
+
+```mermaid
+flowchart LR
+    WD["Wikidata<br>aujourd'hui et en 2024"] --> C
+    WP["Wikipédia"] --> C
+    OM["OMDb"] --> C
+    C[("Affirmations<br>JSONL")] --> B["build<br>graphe RDF-star"]
+    C --> R["resolve<br>choix des valeurs"]
+    B --> G[("graphe.ttl<br>ce que disent les sources")]
+    R --> F[("graphe_final.ttl<br>plus les valeurs retenues")]
+    G --> F
+    G --> Q["Requêtes<br>SPARQL-star"]
+    F --> V["viz<br>page HTML"]
+    C --> X{"verify<br>Python, sans SPARQL"}
+    G --> X
+    F --> X
+```
+
+| Composant | Rôle | Lot |
+|---|---|---|
+| [`claims.py`](src/provenance/claims.py) | Format commun des affirmations, validé à chaque lecture et écriture | tous |
+| [`harvest/`](src/provenance/harvest/) | Un moissonneur par source, avec un cache local | A, B, C |
+| [`build.py`](src/provenance/build.py) | Construit le graphe RDF-star | A |
+| [`queries/`](src/provenance/queries/) | Quatre questions en SPARQL-star | A |
+| [`resolve.py`](src/provenance/resolve.py) | Choisit une valeur pour chaque contradiction | B |
+| [`evaluate.py`](src/provenance/evaluate.py), [`encodings.py`](src/provenance/encodings.py) | Mesurent la résolution et comparent RDF-star à ses alternatives | B |
+| [`verify.py`](src/provenance/verify.py) | Recalcule tout sans SPARQL et contrôle les deux graphes | C |
+| [`viz.py`](src/provenance/viz.py) | Page HTML autonome | C |
+
+**Le choix central :** les faits des sources sont *réifiés* mais pas *assertés*. Le graphe dit « Wikidata affirme 4 Oscars », pas « il y a 4 Oscars ». Il peut donc contenir des avis opposés sans se contredire. Seules les valeurs retenues après résolution sont assertées, dans le graphe final.
+
+**Services externes :** les API de Wikidata et de Wikipédia (sans clé) et celle d'OMDb (clé gratuite). Le graphe est traité localement par [pyoxigraph](https://pyoxigraph.readthedocs.io/), car rdflib 7.6.0 ne gère pas RDF-star. Le projet n'utilise aucun modèle d'IA.
 
 ## Installation
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
-cp .env.example .env   # puis renseigner OMDB_API_KEY
+cp .env.example .env   # facultatif : y écrire OMDB_API_KEY pour moissonner OMDb
 ```
 
-Figez les versions dans un fichier de dépendances ou un lockfile adapté à votre écosystème. Copiez `.env.example` vers `.env`, puis renseignez localement les valeurs. Ne commitez jamais `.env`.
+Il faut Python 3.11 ou plus récent. Les versions des bibliothèques sont figées dans `requirements.txt`. Le fichier `.env` n'est jamais commité. La démonstration et les tests fonctionnent sans clé.
 
 ## Utilisation
+
+Toutes les commandes sont dans [COMMANDES.md](COMMANDES.md). Le lot A est expliqué étape par étape dans [LOT-A.md](LOT-A.md).
 
 ```bash
 python -m provenance             # interroge les sources, construit, résout, vérifie, puis écrit la page
@@ -72,7 +106,19 @@ pytest
 
 Les tests tournent sans réseau. `tests/test_contrats.py` vérifie que le jeu d'exemple respecte les contrats (CONTRATS.md §6).
 
-Indiquez les résultats obtenus et les cas d'échec couverts.
+**Résultat au 6 décembre 2026 : 245 tests réussis**, en 3 secondes environ.
+
+| Cas d'échec couvert | Comportement vérifié |
+|---|---|
+| API indisponible ou trop sollicitée | On attend le délai demandé, sinon on utilise le cache |
+| Source en panne pendant le pipeline | On garde sa dernière moisson ou on continue sans elle, et c'est signalé |
+| Clé OMDb absente, refusée, ou quota épuisé | Arrêt de cette source avec un message clair |
+| Film inconnu d'une source, ou réponse pour un autre film | Film ignoré, les autres sont traités |
+| Page Wikipédia dont le format a changé | Erreur explicite plutôt que des données fausses |
+| Graphe corrompu : source ou date absente, confiance hors de [0, 1], valeur modifiée, affirmation inventée | Refusé par le vérificateur (14 corruptions testées) |
+| Valeur retenue qu'aucune source n'affirme | Construction du graphe final refusée |
+
+Les requêtes SPARQL-star et le vérificateur, écrits séparément, donnent aussi les mêmes réponses sur 40 jeux d'affirmations tirés au hasard.
 
 ## Règle de résolution (C4)
 
@@ -223,7 +269,19 @@ Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film)
 
 ## Limites et plan B
 
-Documentez les limites connues, le coût, les dépendances externes et le mode de démonstration de secours.
+**Limites des données**
+- **Les sources ne sont pas indépendantes.** Wikidata et Wikipédia partagent des contributeurs, et une erreur peut passer de l'une à l'autre. La règle `accu` suppose pourtant des sources indépendantes.
+- **Wikidata est incomplet sur les Oscars.** Pour 35 films sur 201, il en compte moins que Wikipédia, et jamais plus. Avec ces deux sources seulement, la règle croit Wikidata et retient 4 Oscars pour *Oppenheimer* au lieu de 7.
+- **Les noms ne sont pas complètement unifiés.** « Dan Kwan » et « Daniel Kwan » comptent pour deux personnes.
+
+**Limites de la méthode**
+- Les fiabilités de départ (0,9, 0,85 et 0,8) sont des hypothèses du groupe, pas des mesures.
+- Une propriété entièrement supprimée par une source reste dans la vue courante : sans nouvelle affirmation, il n'y a pas de date plus récente.
+- L'historique porte seulement sur Wikidata, avec un seul état passé (1er janvier 2024).
+
+**Coût et dépendances externes.** Tout est gratuit. OMDb limite la clé gratuite à 1 000 requêtes par jour, et il en faut 201. Wikimedia ralentit les moissons : compter plusieurs minutes pour une première moisson et environ 20 minutes pour un état passé.
+
+**Plan B.** `python -m provenance --demo` lance tout le pipeline sur les vraies données de 16 films, versionnées dans le dépôt, sans réseau ni clé. La page `outputs/demo/graphe.html` s'ouvre ensuite dans un navigateur, sans réseau elle aussi.
 
 ## Répartition du travail
 
@@ -231,10 +289,27 @@ Trois lots autonomes, un par membre, reliés par des contrats figés (format des
 
 ## Licence et références
 
-Listez les licences du code, des modèles et des données, puis les ressources utilisées.
+**Code :** licence MIT, comme le reste du dépôt ([LICENSE](../LICENSE)).
+
+**Données** (détail dans [data/README.md](data/README.md)) :
+
+| Source | Licence |
+|---|---|
+| Wikidata | CC0 |
+| Wikipédia en anglais | CC BY-SA 4.0, par les contributeurs de Wikipédia |
+| OMDb | CC BY-NC 4.0, OMDb API par Brian Fritz : usage non commercial |
+
+**Bibliothèques principales :** pyoxigraph (MIT ou Apache 2.0), requests (Apache 2.0), pandas (BSD 3 clauses), matplotlib (licence matplotlib), pytest (MIT).
+
+**Références**
+- W3C, [RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/) et [SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/) : la norme, en cours de finalisation, qui intègre RDF-star.
+- W3C, [PROV-O](https://www.w3.org/TR/prov-o/), 2013 : le vocabulaire de provenance (`prov:wasDerivedFrom`, `prov:generatedAtTime`).
+- O. Hartig, [*Foundations of RDF★ and SPARQL★*](https://ceur-ws.org/Vol-1912/paper12.pdf), AMW 2017 : l'article fondateur de RDF-star.
+- X. L. Dong, L. Berti-Équille et D. Srivastava, [*Integrating Conflicting Data: The Role of Source Dependence*](https://doi.org/10.14778/1687627.1687690), PVLDB 2(1), p. 550-561, 2009 : le modèle ACCU de notre règle de résolution.
+- Notebook du cours [SW-10, RDF-star](https://github.com/jsboige/CoursIA/blob/main/MyIA.AI.Notebooks/SymbolicAI/SemanticWeb/SW-10-RDFStar-Python.ipynb).
 
 ## Usage d'un assistant de code
 
-Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`). Tout ce qui est commité a été relu par le groupe.
+Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation du lot A. Tout ce qui est commité a été relu par le groupe.
 
 Consignes pour les agents : [AGENTS.md](AGENTS.md), lu directement par Codex et Cursor. Avec Claude Code, créez localement `CLAUDE.md` contenant la ligne `@AGENTS.md` : la racine du dépôt ignore tous les `CLAUDE.md`, ce fichier ne sera donc pas commité.
