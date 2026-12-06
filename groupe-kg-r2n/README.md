@@ -33,8 +33,10 @@ Figez les versions dans un fichier de dépendances ou un lockfile adapté à vot
 ## Utilisation
 
 ```bash
-# Commande de lancement à compléter
+# Commande unique du pipeline : à compléter (lot A)
 ```
+
+**Analyse :** ouvrir [`notebooks/analyse.ipynb`](notebooks/analyse.ipynb) dans VS Code et choisir le noyau Python de `.venv`. Le notebook tourne sans réseau sur les affirmations présentes dans `data/raw/claims/`, ou sur le jeu d'exemple si ce dossier est vide.
 
 ## Tests
 
@@ -176,7 +178,7 @@ Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film)
 
 ### Résultats
 
-À venir (S5). Le tableau sera produit par `python -m provenance.evaluate score`. Sur le jeu d'exemple, les chiffres n'ont aucune valeur : les données sont illustratives et le jeu de référence fictif. Ils servent seulement aux tests.
+À venir (S5). Le tableau sera produit par `python -m provenance.evaluate score`, et toute l'analyse se trouve dans [`notebooks/analyse.ipynb`](notebooks/analyse.ipynb) : couverture, contradictions, choix des stratégies, fiabilité apprise, sensibilité à *n*, exactitude, typologie et encodages. Sur le jeu d'exemple, les chiffres n'ont aucune valeur : les données sont illustratives et le jeu de référence fictif. Ils servent seulement aux tests.
 
 ## Limites et plan B
 
