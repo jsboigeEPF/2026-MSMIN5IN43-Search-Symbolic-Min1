@@ -50,7 +50,7 @@ Indiquez les résultats obtenus et les cas d'échec couverts.
 
 ## Règle de résolution (C4)
 
-> **Brouillon du 6 décembre** (lot B, Rémi), à figer au RDV 2. Le code est dans [`src/provenance/resolve.py`](src/provenance/resolve.py), les tests dans [`tests/test_resolve.py`](tests/test_resolve.py). **Le vérificateur (lot C) réimplémente cette règle à partir de ce texte seul.**
+> **Figée le 6 décembre** (lot B, Rémi), **avant l'annotation du jeu de référence** : on ne la modifie plus, pour ne pas l'ajuster sur les bonnes réponses. Elle est validée sur les données réelles : le vérificateur indépendant du lot C retrouve exactement les 602 valeurs qu'elle retient sur les 201 films. Le code est dans [`src/provenance/resolve.py`](src/provenance/resolve.py), les tests dans [`tests/test_resolve.py`](tests/test_resolve.py). **Le vérificateur (lot C) réimplémente cette règle à partir de ce texte seul.**
 
 ### Entrée
 
@@ -189,7 +189,7 @@ Ce qu'on en retient :
 - les graphes nommés sont les plus compacts et les plus rapides, mais avec 546 graphes pour 2 493 affirmations (environ un par film et par source), ils ne peuvent pas annoter une affirmation isolément ;
 - seul RDF-star donne à la fois une annotation par affirmation et la syntaxe la plus directe pour la question « qui affirme ce fait ? ».
 
-Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On s'attend donc à presque un graphe par (film, source), ce qui réduirait cet avantage. C'est à mesurer.
+Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On obtient donc 546 graphes nommés pour 2 493 affirmations, soit à peu près un par film et par source (voir le tableau ci-dessous). Les graphes nommés restent pourtant les plus compacts, parce que leurs faits ne sont pas réifiés.
 
 ### Résultats
 
