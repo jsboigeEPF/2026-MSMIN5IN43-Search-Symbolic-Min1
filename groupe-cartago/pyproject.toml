@@ -1,0 +1,10 @@
+[project]
+name = "cartago"
+version = "0.1.0"
+description = "Coloration de graphes avec Z3 : preuve d'optimalité, symétries, baselines (sujet B1)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: tests plus longs (instances DIMACS, déselectionner avec -m 'not slow')"]

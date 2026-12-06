@@ -1,0 +1,15 @@
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets (seul .env.example est livré)
+.env
+
+# Données téléchargées (cf. data/README.md) et sorties de benchmark volumineuses
+data/raw/
+results/*.log
+results/tmp/
