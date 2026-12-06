@@ -1,0 +1,8 @@
+# Le cœur (rushhour/) n'utilise que la bibliothèque standard de Python (>= 3.10).
+# Ces paquets servent à l'interface, aux graphes et aux tests. Versions testées :
+streamlit==1.68.0
+altair==6.3.0
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+pytest==9.2.0
