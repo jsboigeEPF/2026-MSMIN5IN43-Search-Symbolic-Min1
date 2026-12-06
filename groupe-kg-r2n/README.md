@@ -33,7 +33,19 @@ Figez les versions dans un fichier de dépendances ou un lockfile adapté à vot
 ## Utilisation
 
 ```bash
-# Commande unique du pipeline : à compléter (lot A)
+python -m provenance             # interroge les sources, construit, résout, vérifie, puis écrit la page
+python -m provenance --offline   # la même chose sans réseau, sur les affirmations déjà moissonnées
+```
+
+La première moisson prend plusieurs minutes, car Wikimedia limite le nombre de requêtes ; les suivantes lisent le cache. Si une source est en panne (par exemple OMDb sans clé), le pipeline garde sa dernière moisson ou continue sans elle, et le signale à la fin. Les graphes sont écrits dans `data/raw/` et la page de visualisation dans `outputs/graphe.html`.
+
+**Interroger le graphe** avec les quatre requêtes de [`src/provenance/queries/`](src/provenance/queries/) :
+
+```bash
+python -m provenance.queries contradictions
+python -m provenance.queries mono_source --property director
+python -m provenance.queries changements
+python -m provenance.queries qui_affirme --film tt15398776 --property oscarsWon
 ```
 
 **Analyse :** ouvrir [`notebooks/analyse.ipynb`](notebooks/analyse.ipynb) dans VS Code et choisir le noyau Python de `.venv`. Le notebook tourne sans réseau sur les affirmations présentes dans `data/raw/claims/`, ou sur le jeu d'exemple si ce dossier est vide.
