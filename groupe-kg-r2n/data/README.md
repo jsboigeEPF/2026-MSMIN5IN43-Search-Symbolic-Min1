@@ -6,7 +6,7 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 
 | Source | Accès (API, endpoint) | Licence | Date d'extraction | Script |
 |---|---|---|---|---|
-| Wikidata | SPARQL, `query.wikidata.org` | CC0 | à compléter | `src/provenance/harvest/wikidata.py` |
+| Wikidata | API `wbgetentities`, `www.wikidata.org/w/api.php` | CC0 | à compléter | `src/provenance/harvest/wikidata.py` |
 | Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | à compléter | `src/provenance/harvest/wikipedia.py` |
 | OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | à vérifier | à compléter | `src/provenance/harvest/omdb.py` |
 
@@ -15,7 +15,9 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 ```bash
 python -m provenance.harvest.omdb   # OMDb : clé OMDB_API_KEY dans .env, cache dans data/raw/omdb/,
                                     # sortie data/raw/claims/omdb.jsonl, affiche la couverture
-# Commandes à compléter (Wikidata, Wikipédia)
+python -m provenance.harvest.wikidata   # Wikidata : sans clé, cache dans data/raw/wikidata/,
+                                        # sortie data/raw/claims/wikidata.jsonl, affiche la couverture
+# Commande à compléter (Wikipédia)
 ```
 
 ## Jeu de démonstration (`data/sample/`)
