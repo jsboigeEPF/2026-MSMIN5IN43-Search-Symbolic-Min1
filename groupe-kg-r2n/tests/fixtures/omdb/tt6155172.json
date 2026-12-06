@@ -1,5 +1,43 @@
 {
- "_note": "Réponse reconstituée au format OMDb (pas encore de clé le 6/12/2026). À remplacer par une réponse réellement enregistrée.",
- "as_of": "2026-12-07T10:10:00Z",
- "response": {"Title": "Roma", "Year": "2018", "Rated": "R", "Released": "14 Dec 2018", "Runtime": "135 min", "Genre": "Drama", "Director": "Alfonso Cuarón", "Writer": "Alfonso Cuarón", "Actors": "Yalitza Aparicio, Marina de Tavira", "Plot": "N/A", "Language": "Spanish, Mixtec", "Country": "Mexico, United States", "Awards": "Won 3 Oscars. 250 wins & 220 nominations total", "Poster": "N/A", "Ratings": [], "Metascore": "96", "imdbRating": "7.7", "imdbVotes": "N/A", "imdbID": "tt6155172", "Type": "movie", "DVD": "N/A", "BoxOffice": "N/A", "Production": "N/A", "Website": "N/A", "Response": "True"}
+ "as_of": "2026-12-06T18:02:10Z",
+ "response": {
+  "Title": "Roma",
+  "Year": "2018",
+  "Rated": "R",
+  "Released": "14 Dec 2018",
+  "Runtime": "135 min",
+  "Genre": "Drama",
+  "Director": "Alfonso Cuarón",
+  "Writer": "Alfonso Cuarón",
+  "Actors": "Yalitza Aparicio, Marina de Tavira, Diego Cortina Autrey",
+  "Plot": "A year in the life of an upper-middle-class family's maid in Mexico City in the early 1970s.",
+  "Language": "Spanish, Mixtec, English, Japanese, German, French, Norwegian",
+  "Country": "Mexico, United States",
+  "Awards": "Won 3 Oscars. 256 wins & 230 nominations total",
+  "Poster": "https://m.media-amazon.com/images/M/MV5BMTU0OTc3ODk4Ml5BMl5BanBnXkFtZTgwMzM4NzI5NjM@._V1_QL75_UX380_CR0,0,380,562_.jpg",
+  "Ratings": [
+   {
+    "Source": "Internet Movie Database",
+    "Value": "7.6/10"
+   },
+   {
+    "Source": "Rotten Tomatoes",
+    "Value": "96%"
+   },
+   {
+    "Source": "Metacritic",
+    "Value": "96/100"
+   }
+  ],
+  "Metascore": "96",
+  "imdbRating": "7.6",
+  "imdbVotes": "179,999",
+  "imdbID": "tt6155172",
+  "Type": "movie",
+  "DVD": "N/A",
+  "BoxOffice": "N/A",
+  "Production": "N/A",
+  "Website": "N/A",
+  "Response": "True"
+ }
 }
