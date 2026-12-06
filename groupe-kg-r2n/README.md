@@ -46,6 +46,87 @@ Les tests tournent sans réseau. `tests/test_contrats.py` vérifie que le jeu d'
 
 Indiquez les résultats obtenus et les cas d'échec couverts.
 
+## Règle de résolution (C4)
+
+> **Brouillon du 6 décembre** (lot B, Rémi), à figer au RDV 2. Le code est dans [`src/provenance/resolve.py`](src/provenance/resolve.py), les tests dans [`tests/test_resolve.py`](tests/test_resolve.py). **Le vérificateur (lot C) réimplémente cette règle à partir de ce texte seul.**
+
+### Entrée
+
+La règle part des affirmations (C1) dans leur **vue courante** (CONTRATS.md §5) : pour chaque (film, propriété, source), on ne garde que l'`as_of` le plus récent. Seules les propriétés **fonctionnelles** sont résolues : `runtime`, `releaseYear` et `oscarsWon`.
+
+Un **item** est un couple (film, propriété). Ses **candidats** sont les valeurs distinctes affirmées. Chaque candidat a des **soutiens** : une affirmation par source. Si une même source affirme la même valeur deux fois, on garde l'affirmation de plus grande confiance.
+
+La confiance d'une affirmation, notée *c*, vaut fiabilité *a priori* de la source × qualité de la méthode (CONTRATS.md §4).
+
+### Stratégies
+
+Chaque stratégie donne un score à chaque candidat, et le candidat au score maximal l'emporte. **En cas d'égalité (à 10⁻⁹ près en relatif), la stratégie s'abstient** : elle ne produit pas de ligne.
+
+| Stratégie | Score d'un candidat | Rôle |
+|---|---|---|
+| `majority` | nombre de sources qui le soutiennent | **baseline** naïve |
+| `source_priority` | plus grande fiabilité *a priori* parmi ses sources | « on croit Wikidata » |
+| `max_confidence` | plus grande confiance *c* parmi ses soutiens | |
+| `weighted_vote` | Σ *c* | |
+| `noisy_or` | 1 − Π (1 − *c*) | règle d'exemple de la feuille de route |
+| `most_recent` | `as_of` le plus récent parmi ses soutiens | |
+| **`accu`** | Σ ln( *n* · *a* / (1 − *a*) ), avec *a* = *c* borné à [0,01 ; 0,99] et *n* = 10 | **règle principale** |
+| `accu_learned` | même formule, mais *a* = précision **apprise** de (source, propriété) × qualité de la méthode | variante |
+
+### La règle principale : `accu`
+
+C'est le modèle ACCU de Dong, Berti-Équille et Srivastava (*Integrating Conflicting Data: The Role of Source Dependence*, VLDB 2009). Il suppose que les valeurs fausses possibles d'un item sont au nombre de *n* et équiprobables. Sous cette hypothèse, une source de précision *a* apporte au candidat qu'elle soutient un vote égal au log du rapport de vraisemblance, ln(*n·a* / (1 − *a*)). Additionner les votes revient alors à choisir la valeur la plus probable si les sources sont indépendantes.
+
+Pourquoi ce modèle plutôt que `noisy_or` :
+- **deux sources moyennes qui s'accordent battent une source fiable isolée**, ce qui est l'intuition attendue ;
+- avec `noisy_or` et nos confiances, Wikidata seul (0,9) l'emporte sur Wikipédia et OMDb réunis (0,834). Or Wikidata est incomplet sur les décomptes d'Oscars : sur Oppenheimer, `noisy_or` retient 4 au lieu de 7.
+
+*n* = 10 représente l'ordre de grandeur des valeurs fausses plausibles : quelques minutes d'écart pour une durée, une ou deux années, de 0 à une dizaine d'Oscars. C'est un hyperparamètre, et sa sensibilité sera mesurée à l'évaluation.
+
+### La variante `accu_learned`
+
+Au lieu de fixer la précision de chaque source, on l'**apprend** pour chaque propriété :
+1. On part de la fiabilité *a priori* de chaque source.
+2. On répète 10 fois :
+   - pour chaque item, on calcule les votes ACCU, puis la probabilité de chaque candidat par softmax des votes ;
+   - la précision d'un couple (source, propriété) devient la moyenne des probabilités des valeurs que la source affirme, lissée vers l'*a priori* : (2 · *a priori* + Σ *p*) / (2 + nombre de valeurs).
+
+Sur le jeu d'exemple, la précision de Wikidata sur `oscarsWon` baisse ainsi de 0,9 à 0,80.
+
+### Propriétés multi-valuées
+
+Pour `director` et `award`, il n'y a pas de contradiction : **toutes les valeurs de la vue courante sont retenues**. Le pipeline les asserte sans passer par `resolved.csv`.
+
+### Sortie : `resolved.csv`
+
+Le fichier a pour colonnes `entity_id, property, value, score, strategy`, avec une ligne par (item, stratégie) sauf en cas d'abstention, et un score arrondi à 4 décimales.
+
+Les **valeurs retenues**, assertées dans le graphe final, sont les lignes de la stratégie `accu` et toutes les valeurs des propriétés multi-valuées. Le vérificateur n'a donc à réimplémenter que `accu` ; les autres stratégies servent à l'évaluation.
+
+```bash
+python -m provenance.resolve                       # lit data/raw/claims/*.jsonl
+python -m provenance.resolve tests/fixtures/mini.jsonl --out /tmp/resolved.csv
+```
+
+### Exemple travaillé sur le jeu d'exemple
+
+Les valeurs sont illustratives, et le tableau est vérifié par `tests/test_resolve.py`. Un tiret indique une abstention.
+
+| Item | Candidats (sources) | majority | source_priority | max_confidence | weighted_vote | noisy_or | most_recent | **accu** | accu_learned |
+|---|---|---|---|---|---|---|---|---|---|
+| Parasite, `runtime` | 131 (Wikidata) ; 132 (Wikipédia, OMDb) | 132 | 131 | 131 | 132 | 132 | 132 | **132** | 132 |
+| Oppenheimer, `oscarsWon` | 4 (Wikidata) ; 7 (Wikipédia, OMDb) | 7 | 4 | 4 | 7 | 4 | 7 | **7** | 7 |
+| Crash, `releaseYear` | 2004 (Wikidata, OMDb) ; 2005 (Wikipédia) | 2004 | 2004 | 2004 | 2004 | 2004 | 2004 | **2004** | 2004 |
+| Roma, `oscarsWon` | 2 (Wikidata) ; 3 (OMDb) | — | 2 | 2 | 2 | 2 | 3 | **2** | 2 |
+
+Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0,765 / 0,235) + ln(10 × 0,8 / 0,2) = 3,483 + 3,689 = **7,172**, et le candidat 131 reçoit ln(10 × 0,9 / 0,1) = 4,500. C'est donc 132 qui l'emporte.
+
+### Limites connues
+
+- **Avec une seule source par candidat, la plus fiable gagne.** Sur Roma, `accu` retient les 2 Oscars de Wikidata contre les 3 d'OMDb, alors que c'est OMDb qui a raison. Sans corroboration, la règle ne peut pas savoir que Wikidata est incomplet sur ce film. `accu_learned` peut le découvrir, mais seulement à partir d'assez d'autres films.
+- **L'indépendance des sources n'est pas modélisée.** Wikidata importe souvent ses valeurs de Wikipédia, donc leur accord compte double. C'est à discuter dans l'analyse des échecs. Si DBpedia remplaçait OMDb, il faudrait ne compter qu'une fois Wikipédia et DBpedia.
+- **Les valeurs sont comparées exactement** (132 ≠ 131), sans tolérance. Les écarts d'une minute apparaissent donc comme des contradictions, et la typologie les classera.
+
 ## Résultats et évaluation
 
 Présentez la baseline, le protocole, les métriques, les résultats et leur interprétation. Ne sélectionnez pas uniquement les exemples favorables.
