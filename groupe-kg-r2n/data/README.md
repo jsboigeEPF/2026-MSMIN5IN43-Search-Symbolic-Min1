@@ -7,7 +7,7 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 | Source | Accès (API, endpoint) | Licence | Date d'extraction | Script |
 |---|---|---|---|---|
 | Wikidata | API `wbgetentities`, `www.wikidata.org/w/api.php` | CC0 | 6 déc. 2026 (201 films) | `src/provenance/harvest/wikidata.py` |
-| Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | à compléter | `src/provenance/harvest/wikipedia.py` |
+| Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | 6 déc. 2026 (201 films) | `src/provenance/harvest/wikipedia.py` |
 | OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | CC BY-NC 4.0 (attribution : OMDb API, Brian Fritz ; usage non commercial) | 6 déc. 2026 (10 films) | `src/provenance/harvest/omdb.py` |
 
 ## Reproduire le moissonnage

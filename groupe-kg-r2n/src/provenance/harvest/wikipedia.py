@@ -90,10 +90,11 @@ def get_page(title, refresh=False):
 # --- Wikitexte ---------------------------------------------------------------
 
 def clean(wikitext):
-    """Retire les commentaires et les références, qui contiennent des nombres parasites."""
+    """Retire les commentaires, les références et les notes, qui contiennent des nombres parasites."""
     wikitext = re.sub(r"<!--.*?-->", "", wikitext, flags=re.S)
     wikitext = re.sub(r"<ref\b[^>]*/>", "", wikitext, flags=re.I)
     wikitext = re.sub(r"<ref\b[^>]*>.*?</ref\s*>", "", wikitext, flags=re.S | re.I)
+    wikitext = re.sub(r"\{\{\s*efn\b[^{}]*\}\}", "", wikitext, flags=re.I)
     return html.unescape(wikitext).replace("\xa0", " ")
 
 
@@ -248,7 +249,8 @@ def print_coverage(films, claims):
         found = {c["entity_id"] for c in claims if c["property"] == prop}
         missing = [f["title"] for f in films if f["imdb_id"] not in found]
         print(f"{prop:12} {len(films) - len(missing)}/{len(films)}"
-              + (f"  sans valeur : {', '.join(missing)}" if missing else ""))
+              + (f"  sans valeur : {', '.join(missing[:10])}" if missing else "")
+              + (f" et {len(missing) - 10} autres" if len(missing) > 10 else ""))
 
 
 def main():
