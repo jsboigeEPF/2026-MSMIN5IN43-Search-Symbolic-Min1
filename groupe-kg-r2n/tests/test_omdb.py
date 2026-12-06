@@ -60,7 +60,7 @@ def test_parse_parasite():
         ("oscarsWon", "4", "free_text_regex"),
     }
     assert {c["source"] for c in claims} == {"omdb"}
-    assert {c["as_of"] for c in claims} == {"2026-12-07T10:10:00Z"}
+    assert {c["as_of"] for c in claims} == {"2026-12-06T18:02:10Z"}  # date de la vraie requête
 
 
 @pytest.mark.parametrize("awards, expected", [
@@ -98,7 +98,8 @@ def test_harvest_hors_ligne_depuis_le_cache(no_network):
     assert ("tt6155172", "oscarsWon", "3") in {(c["entity_id"], c["property"], c["value"]) for c in claims}
 
 
-def test_harvest_sans_cle_ni_cache_echoue_clairement(no_network, tmp_path):
+def test_harvest_sans_cle_ni_cache_echoue_clairement(no_network, tmp_path, monkeypatch):
+    monkeypatch.setattr(omdb, "api_key", lambda: None)  # ignorer le .env de la machine
     with pytest.raises(RuntimeError, match="OMDB_API_KEY"):
         omdb.harvest([PARASITE], key=None, cache=tmp_path)
 
