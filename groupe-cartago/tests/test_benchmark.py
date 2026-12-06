@@ -36,3 +36,9 @@ def test_reference_prefers_proved_optimum():
     ])
     out = add_reference(df)
     assert list(out.chi_ref) == [5, 5, 8] and list(out.gap) == [0, 2, 1]
+
+
+def test_suites_have_unique_instance_names():
+    for suite in ("tiny", "quick", "full"):
+        names = [g.name for g in build_suite(suite, raw_dir="/nonexistent")]
+        assert len(names) == len(set(names)), suite

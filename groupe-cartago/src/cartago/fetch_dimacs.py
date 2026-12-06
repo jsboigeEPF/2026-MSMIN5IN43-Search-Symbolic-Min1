@@ -41,13 +41,13 @@ def fetch(name: str, dest: pathlib.Path = RAW_DIR) -> pathlib.Path:
 
 
 def load(name: str, raw_dir: pathlib.Path = RAW_DIR) -> Graph:
-    g = parse_dimacs((raw_dir / f"{name}.col").read_text(), name=name)
+    g = parse_dimacs((pathlib.Path(raw_dir) / f"{name}.col").read_text(), name=name)
     g.meta.update({"family": "dimacs", "known_chi": KNOWN_CHI.get(name)})
     return g
 
 
 def available(raw_dir: pathlib.Path = RAW_DIR) -> list[str]:
-    return [n for n in KNOWN_CHI if (raw_dir / f"{n}.col").exists()]
+    return [n for n in KNOWN_CHI if (pathlib.Path(raw_dir) / f"{n}.col").exists()]
 
 
 def main() -> None:

@@ -61,9 +61,9 @@ def build_suite(name: str, raw_dir=None) -> list[Graph]:
     """Instances. 'tiny' (tests), 'quick' (minutes), 'full' (campagne du rapport)."""
     from . import fetch_dimacs as fd
 
-    gs: list[Graph] = [gen.petersen(), gen.mycielski_k(4), gen.queen(5)]
+    gs: list[Graph] = [gen.petersen()]
     if name == "tiny":
-        return gs + [gen.radio_interference_graph(30, 0, shadowing_db=8.0), gen.gnp(20, 0.3, 0)]
+        return gs + [gen.mycielski_k(4), gen.queen(5), gen.radio_interference_graph(30, 0, shadowing_db=8.0), gen.gnp(20, 0.3, 0)]
     sizes = (50, 100) if name == "quick" else (50, 100, 200, 400)
     seeds = (0, 1) if name == "quick" else (0, 1, 2)
     for n in sizes:
@@ -75,14 +75,21 @@ def build_suite(name: str, raw_dir=None) -> list[Graph]:
             gs.append(gen.gnp(n, p, s))
     for n in (50, 200) if name == "quick" else (50, 200, 500):
         gs.append(gen.apollonian(n, 0))
-    for k in (4, 5, 6) if name == "quick" else (4, 5, 6, 7):
-        gs.append(gen.mycielski_k(k))
-    for q in (5, 6, 7) if name == "quick" else (5, 6, 7, 8):
-        gs.append(gen.queen(q))
     kw = {} if raw_dir is None else {"raw_dir": raw_dir}
-    for nm in fd.available(**kw):
+    dimacs = fd.available(**kw)
+    # Familles à chi connu : générées seulement si leur jumeau DIMACS n'est pas téléchargé
+    # (myciel{k-1} = M_k, queenQ_Q), pour ne jamais benchmarker deux fois la même instance.
+    for k in (4, 5, 6) if name == "quick" else (4, 5, 6, 7, 8):
+        if f"myciel{k - 1}" not in dimacs:
+            gs.append(gen.mycielski_k(k))
+    for q in (5, 6, 7) if name == "quick" else (5, 6, 7, 8):
+        if f"queen{q}_{q}" not in dimacs:
+            gs.append(gen.queen(q))
+    for nm in dimacs:
         if not (name == "quick" and nm in ("le450_5a", "mulsol.i.1", "miles500")):
             gs.append(fd.load(nm, **kw))
+    names = [g.name for g in gs]
+    assert len(names) == len(set(names)), "noms d'instances en double dans la suite"
     return gs
 
 
