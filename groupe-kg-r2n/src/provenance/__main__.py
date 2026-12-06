@@ -2,6 +2,7 @@
 
     python -m provenance             interroge les trois sources, puis construit et vérifie le graphe
     python -m provenance --offline   sans réseau : repart des affirmations de data/raw/claims/
+    python -m provenance --demo      sans réseau ni moisson : 16 films de data/sample/demo/, sorties dans outputs/demo/
 
     1. moissonner       data/raw/claims/<source>.jsonl
     2. construire       data/raw/graphe.ttl, ce que disent les sources
@@ -22,12 +23,14 @@ import requests
 
 from provenance import build, resolve, verify, viz
 from provenance.claims import write_jsonl
+from provenance.demo import DEMO
 from provenance.harvest import omdb, wikidata, wikipedia
 
 ROOT = Path(__file__).resolve().parents[2]
 FILMS = ROOT / "data/sample/films.csv"
 RAW = ROOT / "data/raw"
 PAGE = ROOT / "outputs/graphe.html"
+DEMO_OUT = ROOT / "outputs/demo"
 HARVESTERS = {"wikidata": wikidata.harvest, "wikipedia": wikipedia.harvest, "omdb": omdb.harvest}
 
 
@@ -77,16 +80,21 @@ def pipeline(files, out, page):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m provenance", description="Lance tout le pipeline.")
-    parser.add_argument("--offline", action="store_true", help="ne pas interroger les sources")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true", help="ne pas interroger les sources")
+    mode.add_argument("--demo", action="store_true", help="jeu de démonstration, sans réseau")
     args = parser.parse_args(argv)
+    claims_dir, out, page = RAW / "claims", RAW, PAGE
+    if args.demo:  # ailleurs que data/raw/, pour ne pas écraser les vrais graphes
+        claims_dir, out, page = DEMO, DEMO_OUT, DEMO_OUT / "graphe.html"
     problems = []
-    if not args.offline:
+    if not (args.offline or args.demo):
         with open(FILMS, encoding="utf-8", newline="") as f:
-            problems = harvest(list(csv.DictReader(f)), RAW / "claims")
-    files = sorted((RAW / "claims").glob("*.jsonl"))
+            problems = harvest(list(csv.DictReader(f)), claims_dir)
+    files = sorted(claims_dir.glob("*.jsonl"))
     if not files:
-        sys.exit(f"Aucune affirmation dans {RAW / 'claims'} : lancer d'abord python -m provenance, avec le réseau.")
-    ok = pipeline(files, RAW, PAGE)
+        sys.exit(f"Aucune affirmation dans {claims_dir} : lancer d'abord python -m provenance, avec le réseau.")
+    ok = pipeline(files, out, page)
     print(f"\nSources utilisées : {', '.join(f.stem for f in files)}")
     for problem in problems:  # rappelés à la fin, pour qu'une source manquante ne passe pas inaperçue
         print(f"ATTENTION : {problem}")

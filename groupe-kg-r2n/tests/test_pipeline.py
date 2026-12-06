@@ -5,8 +5,8 @@ import pytest
 import requests
 
 from provenance import __main__ as pipeline
-from provenance import verify
-from provenance.claims import read_jsonl
+from provenance import demo, queries, verify
+from provenance.claims import read_jsonl, write_jsonl
 
 MINI = read_jsonl(Path(__file__).parent / "fixtures/mini.jsonl")
 
@@ -83,3 +83,24 @@ def test_graphe_non_conforme(harvesters, tmp_path, monkeypatch, capsys):
     assert pipeline.main([]) == 1
     assert "ÉCHEC : graphe non conforme" in capsys.readouterr().out
     assert not (tmp_path / "graphe.html").exists()
+
+
+def test_demo_sans_reseau(harvesters, tmp_path, monkeypatch):
+    """Le plan B de la soutenance : le jeu versionné suffit, et chaque question a une réponse."""
+    for name in harvesters:
+        harvesters[name] = fails(AssertionError("source interrogée"))
+    monkeypatch.setattr(pipeline, "DEMO_OUT", tmp_path / "demo")
+    assert pipeline.main(["--demo"]) == 0
+    assert (tmp_path / "demo/graphe.html").exists()
+    assert not (tmp_path / "raw").exists()  # les vrais graphes ne sont pas touchés
+    store = queries.load(tmp_path / "demo/graphe.ttl")
+    assert all(queries.run(store, name) for name in queries.NAMES)
+
+
+def test_demo_regeneree_seulement_avec_ses_films(tmp_path, monkeypatch):
+    (tmp_path / "claims").mkdir()
+    write_jsonl(MINI + [{**MINI[0], "entity_id": "tt0000001"}], tmp_path / "claims/wikidata.jsonl")
+    monkeypatch.setattr(demo, "CLAIMS_DIR", tmp_path / "claims")
+    monkeypatch.setattr(demo, "DEMO", tmp_path / "demo")
+    demo.main()
+    assert read_jsonl(tmp_path / "demo/wikidata.jsonl") == [c for c in MINI if c["entity_id"] in demo.FILMS] != []

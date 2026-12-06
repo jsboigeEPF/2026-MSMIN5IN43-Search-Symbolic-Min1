@@ -39,6 +39,13 @@ python -m provenance --offline   # la même chose sans réseau, sur les affirmat
 
 La première moisson prend plusieurs minutes, car Wikimedia limite le nombre de requêtes ; les suivantes lisent le cache. Si une source est en panne (par exemple OMDb sans clé), le pipeline garde sa dernière moisson ou continue sans elle, et le signale à la fin. Les graphes sont écrits dans `data/raw/` et la page de visualisation dans `outputs/graphe.html`.
 
+**Démonstration sans réseau (plan B).** Elle utilise les vraies affirmations de 16 films, versionnées dans `data/sample/demo/`. Elle ne demande ni clé ni moisson :
+
+```bash
+python -m provenance --demo      # puis ouvrir outputs/demo/graphe.html
+python -m provenance.queries changements --graph outputs/demo/graphe.ttl
+```
+
 **Ajouter un état passé** de Wikidata, pour la question « qu'est-ce qui a changé ? ». Le pipeline prend ensuite ce fichier en compte tout seul :
 
 ```bash
