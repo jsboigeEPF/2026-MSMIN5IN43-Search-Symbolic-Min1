@@ -32,6 +32,8 @@ Figez les versions dans un fichier de dépendances ou un lockfile adapté à vot
 
 ## Utilisation
 
+Toutes les commandes sont dans [COMMANDES.md](COMMANDES.md). Le lot A est expliqué étape par étape dans [LOT-A.md](LOT-A.md).
+
 ```bash
 python -m provenance             # interroge les sources, construit, résout, vérifie, puis écrit la page
 python -m provenance --offline   # la même chose sans réseau, sur les affirmations déjà moissonnées
