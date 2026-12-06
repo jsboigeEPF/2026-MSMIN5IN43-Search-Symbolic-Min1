@@ -154,6 +154,11 @@ def test_directors(field, expected):
     assert w.directors(field) == expected
 
 
+def test_note_apres_le_realisateur():  # Bohemian Rhapsody
+    box = w.infobox("{{Infobox film\n| director = [[Bryan Singer]]{{efn|name=Fletcher}}\n}}")
+    assert w.directors(box["director"]) == ["Bryan Singer"]
+
+
 # --- API ---
 
 def test_api_indisponible_avec_cache():
