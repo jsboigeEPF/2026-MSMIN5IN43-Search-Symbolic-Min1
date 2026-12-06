@@ -174,7 +174,20 @@ Sur le jeu d'exemple (39 affirmations), on observe :
 - la réification coûte 3 quads de plus par affirmation : 322 contre 205 pour RDF-star ;
 - les graphes nommés sont bien plus compacts (77 quads), parce que les métadonnées sont portées **par lot** (7 lots). En revanche, ils ne peuvent pas annoter une affirmation isolément : toutes celles d'un même lot partagent date, confiance et révision.
 
-**La formulation des requêtes compte plus que l'encodage.** On peut calculer la vue courante avec un `FILTER NOT EXISTS` ou avec une sous-requête `MAX` : les réponses sont identiques, mais sur 3 244 affirmations, la question « mono-source » passe de 16,5 s à 0,03 s en RDF-star, et de 24,5 s à 0,04 s en réification. Les trois encodages utilisent donc la même formulation, la plus rapide, pour que la comparaison reste équitable.
+**La formulation des requêtes compte plus que l'encodage.** On peut calculer la vue courante avec un `FILTER NOT EXISTS` ou avec une sous-requête `MAX` : les réponses sont identiques, mais sur 3 244 affirmations, la question « mono-source » passe de 16,5 s à 0,03 s en RDF-star, et de 24,5 s à 0,04 s en réification. Les trois encodages utilisent donc la même formulation, la plus rapide, pour que la comparaison reste équitable. Un second piège est propre à pyoxigraph 0.5.13 : en RDF-star, un `VALUES ?p { … }` joint à un triplet réifié rend la question « contradictions » 100 fois plus lente (2,7 s contre 19 ms) qu'un `FILTER(?p IN (…))`, qui a pourtant le même sens.
+
+**Résultats sur les données réelles** (6 décembre : 201 films, 3 sources, 2 493 affirmations ; médiane de 20 exécutions). Les trois encodages donnent exactement les mêmes réponses : 179 faits mono-source et 158 contradictions.
+
+| Encodage | Quads | Taille N-Quads | Mono-source | Contradictions | Qui affirme |
+|---|---|---|---|---|---|
+| RDF-star | 14 155 | 2,4 Mio | 23 ms | 28 ms | 0,07 ms |
+| Réification | 21 634 (+53 %) | 3,5 Mio | 34 ms | 29 ms | 0,10 ms |
+| Graphes nommés (546 graphes) | 5 089 | 0,9 Mio | 9 ms | 8 ms | 0,07 ms |
+
+Ce qu'on en retient :
+- la réification coûte la moitié de quads en plus par rapport à RDF-star, et des requêtes plus longues (391 contre 349 caractères pour « mono-source »), pour des temps comparables ;
+- les graphes nommés sont les plus compacts et les plus rapides, mais avec 546 graphes pour 2 493 affirmations (environ un par film et par source), ils ne peuvent pas annoter une affirmation isolément ;
+- seul RDF-star donne à la fois une annotation par affirmation et la syntaxe la plus directe pour la question « qui affirme ce fait ? ».
 
 Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On s'attend donc à presque un graphe par (film, source), ce qui réduirait cet avantage. C'est à mesurer.
 
