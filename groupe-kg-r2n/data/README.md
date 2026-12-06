@@ -8,7 +8,7 @@ Les données moissonnées ne sont **pas commitées** (`data/raw/` est ignoré pa
 |---|---|---|---|---|
 | Wikidata | SPARQL, `query.wikidata.org` | CC0 | à compléter | `src/provenance/harvest/wikidata.py` |
 | Wikipédia (anglais) | API MediaWiki | CC BY-SA 4.0 | à compléter | `src/provenance/harvest/wikipedia.py` |
-| OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | à vérifier | à compléter | `src/provenance/harvest/omdb.py` |
+| OMDb | API REST, clé gratuite (`OMDB_API_KEY`) | CC BY-NC 4.0 (attribution : OMDb API, Brian Fritz ; usage non commercial) | 6 déc. 2026 (10 films) | `src/provenance/harvest/omdb.py` |
 
 ## Reproduire le moissonnage
 
@@ -26,3 +26,5 @@ python -m provenance.harvest.wikipedia   # Wikipédia : sans clé, cache dans da
 - Jeu de démonstration hors ligne : à compléter (T43).
 
 Le jeu d'exemple des tests (`tests/fixtures/mini.*`) contient des valeurs **illustratives** écrites à la main, pas des données moissonnées.
+
+`tests/fixtures/omdb/` contient 2 vraies réponses d'OMDb (Parasite, Roma), enregistrées le 6 décembre 2026, sous licence CC BY-NC 4.0 (OMDb API, Brian Fritz). Elles ne contiennent pas la clé.
