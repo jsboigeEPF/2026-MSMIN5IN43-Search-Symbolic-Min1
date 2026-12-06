@@ -1,0 +1,488 @@
+[
+ {
+  "nom": "6x6-marche-01",
+  "texte": "G.CIIIG.C...G.CAA...EDJJ..EDBBFFHHH.",
+  "taille": 6,
+  "nb_vehicules": 10,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 729488324
+ },
+ {
+  "nom": "6x6-marche-02",
+  "texte": "...JFFIBBJKKIG.AA.IGDD..E..CC.E..HH.",
+  "taille": 6,
+  "nb_vehicules": 11,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 225727008
+ },
+ {
+  "nom": "6x6-marche-03",
+  "texte": "G...BBGF.....FCAA..FCJ..II.JHEDDDJHE",
+  "taille": 6,
+  "nb_vehicules": 10,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 270060143
+ },
+ {
+  "nom": "6x6-marche-04",
+  "texte": "E.BD.IEGBD.I.G.AA..FFFC..H..CJ.H...J",
+  "taille": 6,
+  "nb_vehicules": 10,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 997846851
+ },
+ {
+  "nom": "6x6-marche-05",
+  "texte": ".H.JJJGHC.IIG.CAA.KKKFF..DDB..EEEB..",
+  "taille": 6,
+  "nb_vehicules": 11,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 864508088
+ },
+ {
+  "nom": "6x6-marche-06",
+  "texte": "C..IGGCJ.I..CJ.AA.BHH.EEB.DLLFB.DKKF",
+  "taille": 6,
+  "nb_vehicules": 12,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 800979098
+ },
+ {
+  "nom": "6x6-facile-01",
+  "texte": "CC.DDD..B..G.HBAAG.HKKILM.JJILMEEFF.",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 3,
+  "methode": "recherche locale",
+  "graine": 127904006
+ },
+ {
+  "nom": "6x6-facile-05",
+  "texte": "LLMMJ.FBBBJDF.AAKDGGGHK.NN.HKCEEII.C",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 3,
+  "methode": "recherche locale",
+  "graine": 960791840
+ },
+ {
+  "nom": "6x6-facile-02",
+  "texte": "ILLG..IEEGC.HDAACJHD..CJ.MMBB.KKFF..",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 5,
+  "methode": "recherche locale",
+  "graine": 539572182
+ },
+ {
+  "nom": "6x6-facile-06",
+  "texte": "MCCDDDMH.....H.AAGKKB.IGJJB.IL.EEFFL",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 5,
+  "methode": "recherche locale",
+  "graine": 127904006
+ },
+ {
+  "nom": "6x6-facile-03",
+  "texte": "GGCC..EBB.LLEHAAIOKHDFIOK.DFJJ.NNMMM",
+  "taille": 6,
+  "nb_vehicules": 15,
+  "longueur_optimale": 7,
+  "methode": "recherche locale",
+  "graine": 694923749
+ },
+ {
+  "nom": "6x6-facile-04",
+  "texte": "NN.EJJII.EDDLFAAH.LFBBHC..MGGC..MKKC",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 8,
+  "methode": "recherche locale",
+  "graine": 949316402
+ },
+ {
+  "nom": "6x6-moyen-01",
+  "texte": ".CCDDD....IGAA..IGMHB.KKMHBJJLEEFF.L",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 10,
+  "methode": "recherche locale",
+  "graine": 127904006
+ },
+ {
+  "nom": "6x6-moyen-05",
+  "texte": "LLMMJDBBB.JDAA..K.GGG.KCFNNHKCFEEHII",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 10,
+  "methode": "recherche locale",
+  "graine": 960791840
+ },
+ {
+  "nom": "6x6-moyen-02",
+  "texte": "IDLLC.IDEECJ.AA.CJ...G..HMMGBBHKKFF.",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 12,
+  "methode": "recherche locale",
+  "graine": 539572182
+ },
+ {
+  "nom": "6x6-moyen-06",
+  "texte": "CCDDDG....IG.AA.I.MHBKKLMHBJJL..EEFF",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 12,
+  "methode": "recherche locale",
+  "graine": 127904006
+ },
+ {
+  "nom": "6x6-moyen-03",
+  "texte": "EGGCC.EBBFLLAADFI.KHD.IOKHJJ.O.NNMMM",
+  "taille": 6,
+  "nb_vehicules": 15,
+  "longueur_optimale": 14,
+  "methode": "recherche locale",
+  "graine": 694923749
+ },
+ {
+  "nom": "6x6-moyen-04",
+  "texte": "NNJJHCIIDDHCL.AA.CL..EBB.FMEGG.FMKK.",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 16,
+  "methode": "recherche locale",
+  "graine": 949316402
+ },
+ {
+  "nom": "6x6-difficile-01",
+  "texte": "CCDDDGMH..IGMHAAILKKB..L..BJJ..EE.FF",
+  "taille": 6,
+  "nb_vehicules": 13,
+  "longueur_optimale": 18,
+  "methode": "recherche locale",
+  "graine": 127904006
+ },
+ {
+  "nom": "6x6-difficile-06",
+  "texte": "EHGGCCEHBBLLAAD...K.DFIOKJJFIONN.MMM",
+  "taille": 6,
+  "nb_vehicules": 15,
+  "longueur_optimale": 18,
+  "methode": "recherche locale",
+  "graine": 694923749
+ },
+ {
+  "nom": "6x6-difficile-02",
+  "texte": "NN..JJIIDDHCAA..HC.FMBBCLFMEGGLKKE..",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 20,
+  "methode": "recherche locale",
+  "graine": 949316402
+ },
+ {
+  "nom": "6x6-difficile-03",
+  "texte": ".LLHMMBBBHJ...AAJDFGGGKDF.NNKCEEIIKC",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 23,
+  "methode": "recherche locale",
+  "graine": 960791840
+ },
+ {
+  "nom": "6x6-difficile-04",
+  "texte": ".NN.JJ.IIDDCAA..HCLFBBHCLFMEGGKKME..",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 26,
+  "methode": "recherche locale",
+  "graine": 949316402
+ },
+ {
+  "nom": "6x6-difficile-05",
+  "texte": "L.NNJJLIIDDC..AAHC.FBBHC.FMEGGKKME..",
+  "taille": 6,
+  "nb_vehicules": 14,
+  "longueur_optimale": 28,
+  "methode": "recherche locale",
+  "graine": 949316402
+ },
+ {
+  "nom": "7x7-marche-01",
+  "texte": ".GGGB...D..BCCLDIIHH.LDAA..........KKKFF.E..JJ..E",
+  "taille": 7,
+  "nb_vehicules": 12,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 617955856
+ },
+ {
+  "nom": "7x7-marche-02",
+  "texte": "I...E..I...EDD...K.LL.G.KAA..G.BBFC.JJHHFC......C",
+  "taille": 7,
+  "nb_vehicules": 12,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 822299757
+ },
+ {
+  "nom": "7x7-marche-04",
+  "texte": "BBB....G.FFFMMGCCCII..HNDAA.EHND.K.EH.LLK..JJJOOO",
+  "taille": 7,
+  "nb_vehicules": 15,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 756625749
+ },
+ {
+  "nom": "7x7-marche-05",
+  "texte": "MEE..JJMCC.HFFMNBKH..INBKAA.IGGG...P..LLODP....OD",
+  "taille": 7,
+  "nb_vehicules": 16,
+  "longueur_optimale": 1,
+  "methode": "marche",
+  "graine": 952220721
+ },
+ {
+  "nom": "7x7-marche-06",
+  "texte": "HHH..F.EEE.OF.D.IIOFLD.PKAALBBPK..G.CCJJ.GNNMMM.G",
+  "taille": 7,
+  "nb_vehicules": 16,
+  "longueur_optimale": 2,
+  "methode": "marche",
+  "graine": 110140551
+ },
+ {
+  "nom": "7x7-facile-01",
+  "texte": ".CCF.QQBBBF..JOI..RMJOIAARM.DIEEGGKDL.NN.KDLPPHHH",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 3,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-facile-05",
+  "texte": "QQOOLL.JERRSS.JEGG.TTIKHPAAMIKHPCDM..H.CDNFFBBCDN",
+  "taille": 7,
+  "nb_vehicules": 20,
+  "longueur_optimale": 3,
+  "methode": "recherche locale",
+  "graine": 308810231
+ },
+ {
+  "nom": "7x7-marche-03",
+  "texte": ".....EE.II.....KK..CCH.AA..FH.BJJJF..B.GGG....DDD",
+  "taille": 7,
+  "nb_vehicules": 11,
+  "longueur_optimale": 3,
+  "methode": "marche",
+  "graine": 878462767
+ },
+ {
+  "nom": "7x7-facile-02",
+  "texte": ".IIMMG.HLRR.GQHLFDDNQH.FAAN...FEEEJCCPB..JKKPBOOJ",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 5,
+  "methode": "recherche locale",
+  "graine": 776435574
+ },
+ {
+  "nom": "7x7-facile-06",
+  "texte": "..CCQQJBBBF..JOI.F.MKOIAARMKDIEERGGDLNN...DLPPHHH",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 5,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-facile-03",
+  "texte": "RRFFFK.M.IOSKQM.IOS.QNLBAAG.NLBCCG.HHBDDDP.JJEE.P",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 7,
+  "methode": "recherche locale",
+  "graine": 96277024
+ },
+ {
+  "nom": "7x7-facile-04",
+  "texte": ".MGGGNNHMSSK..HEE.KCCAAFO...JJFOQQPDDDBBBPRRIILL.",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 8,
+  "methode": "recherche locale",
+  "graine": 577742599
+ },
+ {
+  "nom": "7x7-moyen-01",
+  "texte": "..CCQQJO.BBBMJOI.F.MKDI.FAAKDIEERGGDL..RNN.LPPHHH",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 10,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-moyen-05",
+  "texte": "QQHOOLLRRHSS..JEHGGTTJEAACDMIK.PCDMIK.PCDN..FFBBN",
+  "taille": 7,
+  "nb_vehicules": 20,
+  "longueur_optimale": 10,
+  "methode": "recherche locale",
+  "graine": 308810231
+ },
+ {
+  "nom": "7x7-moyen-02",
+  "texte": "IIFB.MM..FBRR.H.FDDGQHL.AAGQHL.EEEJCCP..NJKKPOONJ",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 12,
+  "methode": "recherche locale",
+  "graine": 776435574
+ },
+ {
+  "nom": "7x7-moyen-06",
+  "texte": "CC.QQ.JOIBBBMJOI...MKDI.FAAKDEEFRGGDLNNR...LPPHHH",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 12,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-moyen-03",
+  "texte": "RRFFFK.M.I.SKQMLI.SGQNLAA.GPN.BOCCPHHBODDDJJBEE..",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 14,
+  "methode": "recherche locale",
+  "graine": 96277024
+ },
+ {
+  "nom": "7x7-moyen-04",
+  "texte": "HMGGGNNHMSS..PEEF.CCPAAF.K..JJ.OKQQDDDOBBBRRII.LL",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 16,
+  "methode": "recherche locale",
+  "graine": 577742599
+ },
+ {
+  "nom": "7x7-difficile-01",
+  "texte": "OCCQQM.OIBBBMJ.I..R.J.IAAR..DEEFGGKDL.FNNKDLPPHHH",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 18,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-difficile-06",
+  "texte": "OICCQQ.OIBBBM..I..RMJ.AA.R.JDEEFGGKDL.FNNKDLPPHHH",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 18,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-difficile-02",
+  "texte": "IIMM..QH.FBRRQH.FBDD.H.FAAGJ.LEEEGJ.LPCCNJKKPOON.",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 20,
+  "methode": "recherche locale",
+  "graine": 776435574
+ },
+ {
+  "nom": "7x7-difficile-03",
+  "texte": "MRRFFFQM.I.SKQN.I.SK.NLBAAGP.LBCCGPHHBODDD.JJOEE.",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 23,
+  "methode": "recherche locale",
+  "graine": 96277024
+ },
+ {
+  "nom": "7x7-difficile-04",
+  "texte": ".QQOOLLJ.RRSSMJEGGTTM.EHAADN.KHPCDNIKHPCD.IFF.CBB",
+  "taille": 7,
+  "nb_vehicules": 20,
+  "longueur_optimale": 26,
+  "methode": "recherche locale",
+  "graine": 308810231
+ },
+ {
+  "nom": "7x7-difficile-05",
+  "texte": ".I.CCQQOI.BBB.OI.FRMJDAAFRMJDLEEGG.DL..NNK.PPHHHK",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 28,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-très-difficile-01",
+  "texte": "OICCQQ.OI.FBBB.I.FRMJDLAARMJDLEE.GGDNN...KPPHHH.K",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 30,
+  "methode": "recherche locale",
+  "graine": 684743907
+ },
+ {
+  "nom": "7x7-très-difficile-02",
+  "texte": "HIIMMG.H.FRRGQHLF.DDQ.LFAANJ.EEE.NJ..PBCCJKKPBOO.",
+  "taille": 7,
+  "nb_vehicules": 18,
+  "longueur_optimale": 33,
+  "methode": "recherche locale",
+  "graine": 776435574
+ },
+ {
+  "nom": "7x7-très-difficile-03",
+  "texte": "QQOOCLLRRSSC.MGGTTCDMJEHAADNJEHP.DNIKHP...IKFFBB.",
+  "taille": 7,
+  "nb_vehicules": 20,
+  "longueur_optimale": 36,
+  "methode": "recherche locale",
+  "graine": 308810231
+ },
+ {
+  "nom": "7x7-très-difficile-04",
+  "texte": ".MGGGNN.M.OSSPEEFOCCPAAF.K..JJ..KQQHDDDBBBHRRIILL",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 40,
+  "methode": "recherche locale",
+  "graine": 577742599
+ },
+ {
+  "nom": "7x7-très-difficile-05",
+  "texte": ".MGGGNN.MF.SSPEEFOCCPHAAOK..H.JJKQQ.DDDBBBRRII.LL",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 45,
+  "methode": "recherche locale",
+  "graine": 577742599
+ },
+ {
+  "nom": "7x7-très-difficile-06",
+  "texte": ".MGGGNN.MF..SSEEFCC.PH.AAK.PHJJOKQQDDDOBBBRRIILL.",
+  "taille": 7,
+  "nb_vehicules": 19,
+  "longueur_optimale": 50,
+  "methode": "recherche locale",
+  "graine": 577742599
+ }
+]
