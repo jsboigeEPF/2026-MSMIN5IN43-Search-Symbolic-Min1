@@ -42,8 +42,10 @@ WHO = {
 
 def queries(encoding, fact=DEMO_FACT):
     """Les trois questions du projet, écrites pour un encodage. Vue courante : CONTRATS.md §5."""
-    current = (CLAIM[encoding].format(n="") + "\n  FILTER NOT EXISTS { "
-               + CLAIM[encoding].format(n="2").replace("?o2", "?other") + " FILTER(?d2 > ?d) }")
+    # Date la plus récente par (film, propriété, source), calculée une fois par groupe (MAX), puis jointure.
+    # Même résultat qu'un FILTER NOT EXISTS, sans comparer chaque affirmation à toutes les autres.
+    current = ("{ SELECT ?s ?p ?src (MAX(?d0) AS ?d) WHERE { " + CLAIM[encoding].format(n="0")
+               + " } GROUP BY ?s ?p ?src }\n  " + CLAIM[encoding].format(n=""))
     s, p, o = f"<{film(fact[0])}>", f"ex:{fact[1]}", f"<{fact[2]}>"
     return {
         "qui affirme": PREFIXES + "SELECT ?src ?d ?conf WHERE {\n  " + WHO[encoding].format(s=s, p=p, o=o) + "\n}",

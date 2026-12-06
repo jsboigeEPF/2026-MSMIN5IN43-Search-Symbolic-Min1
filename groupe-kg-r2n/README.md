@@ -174,6 +174,8 @@ Sur le jeu d'exemple (39 affirmations), on observe :
 - la réification coûte 3 quads de plus par affirmation : 322 contre 205 pour RDF-star ;
 - les graphes nommés sont bien plus compacts (77 quads), parce que les métadonnées sont portées **par lot** (7 lots). En revanche, ils ne peuvent pas annoter une affirmation isolément : toutes celles d'un même lot partagent date, confiance et révision.
 
+**La formulation des requêtes compte plus que l'encodage.** On peut calculer la vue courante avec un `FILTER NOT EXISTS` ou avec une sous-requête `MAX` : les réponses sont identiques, mais sur 3 244 affirmations, la question « mono-source » passe de 16,5 s à 0,03 s en RDF-star, et de 24,5 s à 0,04 s en réification. Les trois encodages utilisent donc la même formulation, la plus rapide, pour que la comparaison reste équitable.
+
 Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film) et Wikidata a une révision par film. On s'attend donc à presque un graphe par (film, source), ce qui réduirait cet avantage. C'est à mesurer.
 
 ### Résultats

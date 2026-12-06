@@ -142,7 +142,7 @@ Ce sont les définitions que les requêtes SPARQL-star (lot A), la résolution (
 - **Changement.** Un (film, propriété, source) dont l'ensemble des valeurs diffère entre deux `as_of` consécutifs de cette source. Limite : un ensemble vide ne s'observe pas, puisque sans affirmation il n'y a pas de date.
 - **Égalité de deux valeurs.** On compare exactement les chaînes normalisées : 132 ≠ 131. Une éventuelle tolérance relève de la règle C4, pas des définitions.
 
-Le recoupement a été fait en Python sur `mini.jsonl` et en SPARQL-star sur `mini.ttl`. La vue courante s'écrit en SPARQL avec `FILTER NOT EXISTS { ?c2 rdf:reifies <<( ?s ?p ?o2 )>> ; prov:wasDerivedFrom ?src ; prov:generatedAtTime ?d2 . FILTER(?d2 > ?d) }`.
+Le recoupement a été fait en Python sur `mini.jsonl` et en SPARQL-star sur `mini.ttl`. En SPARQL, la vue courante s'écrit avec une sous-requête `{ SELECT ?s ?p ?src (MAX(?d) AS ?latest) WHERE { … } GROUP BY ?s ?p ?src }`, jointe aux affirmations datées de `?latest` (voir `queries/mono_source.rq`). Un `FILTER NOT EXISTS` donne le même résultat, mais compare chaque affirmation à toutes les autres. Sur 3 sources × 201 films avec un historique, cela fait 16 s par requête contre 0,03 s (constaté par Nicolas, mesuré le 6 décembre) : **ne pas l'utiliser**.
 
 ---
 
