@@ -1,0 +1,35 @@
+# Qu'est-ce qui a changé dans une source, entre deux dates consécutives ?
+# Une ligne par valeur disparue ou apparue (CONTRATS.md §5).
+
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?film ?property ?source ?before ?after ?change ?value WHERE {
+  # 1. Les paires de dates consécutives : ?after est la plus proche des dates qui suivent ?before.
+  #    On liste d'abord les dates distinctes : comparer les affirmations deux à deux serait 100 fois plus lent.
+  { SELECT ?film ?property ?source ?before (MIN(?later) AS ?after) WHERE {
+      { SELECT DISTINCT ?film ?property ?source ?before WHERE {
+          ?c1 rdf:reifies <<( ?film ?property ?v1 )>> ;
+              prov:wasDerivedFrom ?source ;
+              prov:generatedAtTime ?before . } }
+      { SELECT DISTINCT ?film ?property ?source ?later WHERE {
+          ?c2 rdf:reifies <<( ?film ?property ?v2 )>> ;
+              prov:wasDerivedFrom ?source ;
+              prov:generatedAtTime ?later . } }
+      FILTER(?later > ?before)
+    } GROUP BY ?film ?property ?source ?before }
+
+  # 2. Une valeur disparue est présente avant et absente après ; une valeur apparue, l'inverse
+  { BIND("disparue" AS ?change) } UNION { BIND("apparue" AS ?change) }
+  BIND(IF(?change = "disparue", ?before, ?after) AS ?present)
+  BIND(IF(?change = "disparue", ?after, ?before) AS ?absent)
+  ?claim rdf:reifies <<( ?film ?property ?value )>> ;
+         prov:wasDerivedFrom ?source ;
+         prov:generatedAtTime ?present .
+  MINUS {
+    ?other rdf:reifies <<( ?film ?property ?value )>> ;
+           prov:wasDerivedFrom ?source ;
+           prov:generatedAtTime ?absent .
+  }
+}
+ORDER BY ?film ?property ?source ?before DESC(?change) ?value

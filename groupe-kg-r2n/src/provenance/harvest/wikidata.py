@@ -77,7 +77,10 @@ def fetch(qids, props, cache):
             if "missing" not in entity:
                 for qid in names:
                     text = json.dumps({"as_of": as_of, "response": entity}, ensure_ascii=False)
-                    (cache / f"{qid}.json").write_text(text, encoding="utf-8")
+                    # écrire à côté puis renommer : une coupure ne laisse jamais une fiche à moitié écrite
+                    draft = cache / f"{qid}.tmp"
+                    draft.write_text(text, encoding="utf-8")
+                    draft.replace(cache / f"{qid}.json")
         if answered != set(batch):
             raise RuntimeError(f"Wikidata : réponse incomplète, il manque {sorted(set(batch) - answered)}")
     paths = {q: cache / f"{q}.json" for q in qids}

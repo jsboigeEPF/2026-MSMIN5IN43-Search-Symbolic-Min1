@@ -1,0 +1,30 @@
+# Sur quoi les sources se contredisent-elles ?
+# Une contradiction : une propriété à valeur unique (fonctionnelle) qui a plusieurs valeurs dans la vue
+# courante, même au sein d'une seule source (CONTRATS.md §5).
+
+PREFIX ex:   <http://example.org/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?film ?property (COUNT(DISTINCT ?value) AS ?count)
+       (GROUP_CONCAT(DISTINCT CONCAT(STR(?value), " (", ?name, ")"); SEPARATOR = " ; ") AS ?values)
+WHERE {
+  # Vue courante, comme dans mono_source.rq
+  { SELECT ?film ?property ?src (MAX(?d) AS ?latest) WHERE {
+      ?c rdf:reifies <<( ?film ?property ?any )>> ;
+         prov:wasDerivedFrom ?src ;
+         prov:generatedAtTime ?d .
+    } GROUP BY ?film ?property ?src }
+  ?claim rdf:reifies <<( ?film ?property ?value )>> ;
+         prov:wasDerivedFrom ?src ;
+         prov:generatedAtTime ?latest .
+
+  # Seulement les propriétés fonctionnelles : plusieurs réalisateurs, ce n'est pas une contradiction
+  FILTER(?property IN (ex:runtime, ex:releaseYear, ex:oscarsWon))
+
+  ?src rdfs:label ?name .
+}
+GROUP BY ?film ?property
+HAVING (COUNT(DISTINCT ?value) > 1)
+ORDER BY ?film ?property

@@ -126,6 +126,18 @@ def test_relance_hors_ligne_depuis_le_cache(fake_api, tmp_path):
     assert calls == []
 
 
+def test_ecriture_interrompue_ne_laisse_pas_de_fiche_abimee(fake_api, tmp_path, monkeypatch):
+    def interrupted(path, text, **kwargs):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text[:10])
+        raise KeyboardInterrupt
+    with monkeypatch.context() as m:
+        m.setattr(Path, "write_text", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            wikidata.harvest([PARASITE], cache=tmp_path)
+    assert wikidata.harvest([PARASITE], cache=tmp_path)  # la relance repart proprement
+
+
 def test_fetch_decoupe_en_lots(fake_api, tmp_path, monkeypatch):
     _, calls = fake_api
     monkeypatch.setattr(wikidata, "BATCH", 2)
