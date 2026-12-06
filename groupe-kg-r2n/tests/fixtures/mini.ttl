@@ -1,0 +1,219 @@
+# Contrat C3 : jeu d'exemple, version graphe. Mêmes affirmations que mini.jsonl (voir CONTRATS.md).
+# Valeurs ILLUSTRATIVES, écrites à la main pour les tests : ce ne sont pas des données moissonnées.
+# Les triplets des sources sont réifiés (~ ex:claim_…) mais PAS assertés.
+@prefix ex:   <http://example.org/> .
+@prefix imdb: <https://www.imdb.com/title/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Les sources du contrat
+ex:Wikidata a ex:Source ; rdfs:label "Wikidata" .
+ex:Wikipedia a ex:Source ; rdfs:label "Wikipedia" .
+ex:OMDb a ex:Source ; rdfs:label "OMDb" .
+ex:DBpedia a ex:Source ; rdfs:label "DBpedia" .
+
+# Parasite (tt6751668)
+<< imdb:tt6751668 ex:runtime 131 ~ ex:claim_wikidata_tt6751668_runtime_131_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6751668 ex:runtime 132 ~ ex:claim_wikipedia_tt6751668_runtime_132_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "infobox_field" ;
+    ex:confidence 0.765 .
+<< imdb:tt6751668 ex:runtime 132 ~ ex:claim_omdb_tt6751668_runtime_132_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt6751668 ex:releaseYear "2019"^^xsd:gYear ~ ex:claim_wikidata_tt6751668_releaseYear_2019_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6751668 ex:releaseYear "2019"^^xsd:gYear ~ ex:claim_wikipedia_tt6751668_releaseYear_2019_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "infobox_field" ;
+    ex:confidence 0.765 .
+<< imdb:tt6751668 ex:releaseYear "2019"^^xsd:gYear ~ ex:claim_omdb_tt6751668_releaseYear_2019_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt6751668 ex:oscarsWon 4 ~ ex:claim_wikidata_tt6751668_oscarsWon_4_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6751668 ex:oscarsWon 4 ~ ex:claim_wikipedia_tt6751668_oscarsWon_4_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "table_parsing" ;
+    ex:confidence 0.68 .
+<< imdb:tt6751668 ex:oscarsWon 4 ~ ex:claim_omdb_tt6751668_oscarsWon_4_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "free_text_regex" ;
+    ex:confidence 0.48 .
+<< imdb:tt6751668 ex:director ex:person_bong_joon_ho ~ ex:claim_wikidata_tt6751668_director_person_bong_joon_ho_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6751668 ex:director ex:person_bong_joon_ho ~ ex:claim_omdb_tt6751668_director_person_bong_joon_ho_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt6751668 ex:award ex:OscarBestPicture ~ ex:claim_wikidata_tt6751668_award_OscarBestPicture_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6751668 ex:award ex:OscarBestPicture ~ ex:claim_wikipedia_tt6751668_award_OscarBestPicture_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "table_parsing" ;
+    ex:confidence 0.68 .
+
+# Oppenheimer (tt15398776)
+<< imdb:tt15398776 ex:oscarsWon 0 ~ ex:claim_wikidata_tt15398776_oscarsWon_0_20240201T000000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2024-02-01T00:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 ;
+    ex:sourceRevision "2061000000" .
+<< imdb:tt15398776 ex:oscarsWon 4 ~ ex:claim_wikidata_tt15398776_oscarsWon_4_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 ;
+    ex:sourceRevision "2300000000" .
+<< imdb:tt15398776 ex:oscarsWon 7 ~ ex:claim_wikipedia_tt15398776_oscarsWon_7_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "table_parsing" ;
+    ex:confidence 0.68 .
+<< imdb:tt15398776 ex:oscarsWon 7 ~ ex:claim_omdb_tt15398776_oscarsWon_7_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "free_text_regex" ;
+    ex:confidence 0.48 .
+<< imdb:tt15398776 ex:runtime 180 ~ ex:claim_wikidata_tt15398776_runtime_180_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt15398776 ex:runtime 180 ~ ex:claim_omdb_tt15398776_runtime_180_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt15398776 ex:award ex:OscarBestPicture ~ ex:claim_wikidata_tt15398776_award_OscarBestPicture_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt15398776 ex:award ex:OscarBestPicture ~ ex:claim_wikipedia_tt15398776_award_OscarBestPicture_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "table_parsing" ;
+    ex:confidence 0.68 .
+
+# Crash (tt0375679)
+<< imdb:tt0375679 ex:releaseYear "2004"^^xsd:gYear ~ ex:claim_wikidata_tt0375679_releaseYear_2004_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt0375679 ex:releaseYear "2004"^^xsd:gYear ~ ex:claim_omdb_tt0375679_releaseYear_2004_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt0375679 ex:releaseYear "2005"^^xsd:gYear ~ ex:claim_wikipedia_tt0375679_releaseYear_2005_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "infobox_field" ;
+    ex:confidence 0.765 .
+<< imdb:tt0375679 ex:oscarsWon 3 ~ ex:claim_wikidata_tt0375679_oscarsWon_3_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt0375679 ex:oscarsWon 3 ~ ex:claim_wikipedia_tt0375679_oscarsWon_3_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "table_parsing" ;
+    ex:confidence 0.68 .
+<< imdb:tt0375679 ex:award ex:OscarBestPicture ~ ex:claim_wikidata_tt0375679_award_OscarBestPicture_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt0375679 ex:award ex:OscarBestPicture ~ ex:claim_wikipedia_tt0375679_award_OscarBestPicture_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "table_parsing" ;
+    ex:confidence 0.68 .
+<< imdb:tt0375679 ex:director ex:person_paul_haggis ~ ex:claim_wikidata_tt0375679_director_person_paul_haggis_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt0375679 ex:director ex:person_paul_haggis ~ ex:claim_wikipedia_tt0375679_director_person_paul_haggis_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "infobox_field" ;
+    ex:confidence 0.765 .
+<< imdb:tt0375679 ex:director ex:person_paul_haggis ~ ex:claim_omdb_tt0375679_director_person_paul_haggis_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt0375679 ex:director ex:person_bobby_moresco ~ ex:claim_omdb_tt0375679_director_person_bobby_moresco_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+
+# Roma (tt6155172)
+<< imdb:tt6155172 ex:runtime 135 ~ ex:claim_wikidata_tt6155172_runtime_135_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6155172 ex:runtime 135 ~ ex:claim_wikipedia_tt6155172_runtime_135_20261207T100500Z >>
+    prov:wasDerivedFrom ex:Wikipedia ;
+    prov:generatedAtTime "2026-12-07T10:05:00Z"^^xsd:dateTime ;
+    ex:method "infobox_field" ;
+    ex:confidence 0.765 .
+<< imdb:tt6155172 ex:runtime 135 ~ ex:claim_omdb_tt6155172_runtime_135_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt6155172 ex:director ex:person_alfonso_cuaron ~ ex:claim_wikidata_tt6155172_director_person_alfonso_cuaron_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6155172 ex:director ex:person_alfonso_cuaron ~ ex:claim_omdb_tt6155172_director_person_alfonso_cuaron_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.8 .
+<< imdb:tt6155172 ex:oscarsWon 2 ~ ex:claim_wikidata_tt6155172_oscarsWon_2_20261207T100000Z >>
+    prov:wasDerivedFrom ex:Wikidata ;
+    prov:generatedAtTime "2026-12-07T10:00:00Z"^^xsd:dateTime ;
+    ex:method "structured_field" ;
+    ex:confidence 0.9 .
+<< imdb:tt6155172 ex:oscarsWon 3 ~ ex:claim_omdb_tt6155172_oscarsWon_3_20261207T101000Z >>
+    prov:wasDerivedFrom ex:OMDb ;
+    prov:generatedAtTime "2026-12-07T10:10:00Z"^^xsd:dateTime ;
+    ex:method "free_text_regex" ;
+    ex:confidence 0.48 .
