@@ -10,6 +10,7 @@ Lire d'abord ../../AGENTS.md puis ../../CONTRATS.md. Carte du package :
     build.py             affirmations -> graphe RDF-star               existe   (lot A)
     queries/*.rq         requêtes SPARQL-star                          existe   (lot A)
     __main__.py          commande unique du pipeline                   existe   (lot A)
+    demo.py              jeu de démonstration, data/sample/demo/        existe   (lot A)
     resolve.py           règle de confiance, stratégies -> resolved.csv existe (lot B)
     evaluate.py          feuille d'annotation, accord, exactitude      existe   (lot B)
     encodings.py         RDF-star vs réification vs graphes nommés      existe   (lot B)

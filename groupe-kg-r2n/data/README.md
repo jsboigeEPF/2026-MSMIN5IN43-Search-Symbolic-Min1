@@ -26,7 +26,10 @@ python -m provenance.harvest.wikipedia   # Wikipédia : sans clé, cache dans da
 ## Jeu de démonstration (`data/sample/`)
 
 - `films.csv` : le périmètre (contrat C2), c'est-à-dire seulement des identifiants (IMDb, QID Wikidata, titre de la page Wikipédia). 201 films, 26 cérémonies, récupérés le 6 décembre 2026 par `python -m provenance.harvest.films` : la liste vient de la page Wikipédia « Academy Award for Best Picture » (CC BY-SA 4.0), les identifiants de Wikidata (CC0).
-- Jeu de démonstration hors ligne : à compléter (T43).
+- `demo/` : les vraies affirmations de 16 films, pour la démonstration sans réseau. Elles sont extraites des moissons du 6 décembre 2026 par `python -m provenance.demo`, qui liste les films et la raison de leur choix.
+  - `wikidata.jsonl` et `wikidata_2024-01-01.jsonl` : Wikidata (CC0).
+  - `wikipedia.jsonl` : faits extraits de Wikipédia en anglais (CC BY-SA 4.0, par les contributeurs de Wikipédia). Le champ `source_revision` donne la révision lue : `https://en.wikipedia.org/w/index.php?oldid=<source_revision>`.
+  - OMDb : à ajouter quand la moisson OMDb des 201 films sera disponible (CC BY-NC 4.0, attribution OMDb API, Brian Fritz).
 
 Le jeu d'exemple des tests (`tests/fixtures/mini.*`) contient des valeurs **illustratives** écrites à la main, pas des données moissonnées.
 
