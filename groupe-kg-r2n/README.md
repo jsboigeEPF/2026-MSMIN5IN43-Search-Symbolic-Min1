@@ -54,16 +54,14 @@ flowchart LR
 
 ## Installation
 
-Depuis la racine du dépôt :
-
 ```bash
-cd groupe-kg-r2n
+cd groupe-kg-r2n    # depuis la racine du dépôt ; toutes les commandes se lancent depuis ce dossier
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 cp .env.example .env   # facultatif : y écrire OMDB_API_KEY pour moissonner OMDb
 ```
 
-Il faut Python 3.11 ou plus récent. Les versions des bibliothèques sont figées dans `requirements.txt`. Le fichier `.env` n'est jamais commité. La démonstration et les tests fonctionnent sans clé. Toutes les commandes de ce README se lancent depuis `groupe-kg-r2n/`.
+Il faut Python 3.11 ou plus récent. Les versions des bibliothèques sont figées dans `requirements.txt`. Le fichier `.env` n'est jamais commité. La démonstration et les tests fonctionnent sans clé.
 
 ## Utilisation
 
@@ -109,7 +107,7 @@ pytest
 
 Les tests tournent sans réseau. `tests/test_contrats.py` vérifie que le jeu d'exemple respecte les contrats (CONTRATS.md §6).
 
-**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 secondes environ.
+**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 à 20 secondes selon la machine.
 
 | Cas d'échec couvert | Comportement vérifié |
 |---|---|
@@ -213,7 +211,7 @@ Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0
 1. **Échantillon.** `python -m provenance.evaluate sheet` écrit **toutes** les contradictions de la vue courante (158 sur les données du 6 décembre) dans `data/sample/gold_template.csv`, **dans un ordre aléatoire** à graine fixe. Si le temps manque, s'arrêter n'importe où laisse un échantillon aléatoire. Annoter toutes les lignes reste préférable : `majority` et `accu` ne divergent que sur 7 contradictions, donc un petit échantillon ne permettrait pas de les départager.
 2. **Annotation indépendante.** Prévu : Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
 
-   **Écart au protocole.** Les deux feuilles ont été remplies par un agent (Claude Code), pas à la main : 144 lignes sur 158 pour `gold_nassim.csv`, 147 pour `gold_nicolas.csv`, avec la source dans `note`. Les deux remplissages ont été faits séparément, mais l'accord mesuré compare un agent à lui-même, pas deux humains. Limites :
+   **Écart au protocole.** Les deux feuilles ont été remplies par un agent (Claude Code), pas à la main : 144 lignes sur 158 pour `gold_nassim.csv`, 147 pour `gold_nicolas.csv`, avec la source dans `note`. Les deux remplissages ont été faits séparément, mais l'accord mesuré compare un agent à lui-même, pas deux humains : les mêmes erreurs peuvent se retrouver des deux côtés. Nicolas a aussi approuvé la PR contenant `gold_nassim.csv` avant de livrer sa feuille. Limites :
    - l'agent a aussi écrit une grande partie du code ; il avait vu des valeurs candidates avant de répondre : toutes celles des Oscars et de 30 durées pour `gold_nassim.csv`, quelques-unes pour `gold_nicolas.csv` ;
    - les durées viennent des fiches du BBFC, que Wikipédia cite souvent, ce qui peut avantager Wikipédia ;
    - la base de l'Académie et IMDb refusent les accès automatiques : les Oscars viennent de palmarès de presse, les années de festivals, de la presse et de l'AFI Catalog, presque toujours lus dans des résultats de recherche, sans ouvrir les pages. Pour les années, les recherches contenaient souvent déjà la date attendue ;
