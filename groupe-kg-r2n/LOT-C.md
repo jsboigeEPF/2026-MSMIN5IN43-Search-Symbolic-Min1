@@ -16,7 +16,7 @@ Le lot C répond à trois questions :
 
 ## Étape 1 : moissonner Wikipédia
 
-**But :** obtenir les affirmations de Wikipédia en anglais. Il y en a **835** pour les 201 films.
+**But :** obtenir les affirmations de Wikipédia en anglais. Il y en a **834** pour les 201 films dans les données mesurées par le README. La correction faite ensuite pour *Bohemian Rhapsody*, dont le réalisateur manquait, en ajoute une.
 
 **Comment ça marche :** on télécharge le texte source des pages (le *wikitexte*), puis on le lit avec des expressions régulières.
 
@@ -88,7 +88,7 @@ Il l'est du graphe, des requêtes et de la résolution. Il partage le format des
 Non. Il dit que le graphe correspond aux sources et que la règle est bien appliquée. Savoir si la règle a raison, c'est le rôle du jeu annoté à la main.
 
 **Votre règle fait-elle mieux que le vote majoritaire ?**
-Sur 158 contradictions, les deux font le même choix 150 fois. `accu` en tranche 7 de plus, là où le vote est à égalité, et la dernière est une égalité pour les deux. Le gain est donc petit.
+Sur 158 contradictions, les deux font le même choix 150 fois. `accu` en tranche 7 de plus, là où le vote est à égalité, et la dernière est une égalité pour les deux. Le gain est donc d'au plus 7 cas sur 158 ; le jeu annoté dira combien sont justes.
 
 **Pourquoi Wikipédia en anglais ?**
 L'encadré des films y est plus régulier, et une seule page donne le nombre d'Oscars de tous les films.
