@@ -505,7 +505,8 @@ demo_tab, analysis_tab, architecture = st.tabs(
 
 with demo_tab:
     st.header("Démo interactive en direct")
-    st.write(
+    st.caption(
+        "Sélection actuelle : "
         f"**{TASKS[task_type][0]}** · item **{selected_item['id']}** · backend **{backend}**"
     )
     if prompt_mode == "Prompt personnalisé":
@@ -537,28 +538,45 @@ with demo_tab:
                         except (RuntimeError, ValueError) as exc:
                             results.append((level, None, str(exc)))
 
-                if execution_mode == "Comparer les 4 niveaux":
-                    for row_start in range(0, len(results), 2):
-                        columns = st.columns(2)
-                        for column, (level, result, error) in zip(
-                            columns, results[row_start:row_start + 2]
-                        ):
-                            with column:
-                                with st.container(border=True):
-                                    if result is None:
-                                        st.markdown(
-                                            f"**Niveau {level} — {LEVEL_NAMES[level]}**"
-                                        )
-                                        st.error(f"Échec du niveau {level} : {error}")
-                                    else:
-                                        show_result(result, compact=True)
-                elif results:
-                    level, result, error = results[0]
-                    if result is None:
-                        st.error(f"Échec du niveau {level} : {error}")
-                    else:
+                st.session_state["last_demo_run"] = {
+                    "backend": client.backend,
+                    "task_type": task_type,
+                    "task_label": TASKS[task_type][0],
+                    "item_id": selected_item["id"],
+                    "compare_levels": execution_mode == "Comparer les 4 niveaux",
+                    "results": results,
+                }
+
+    last_demo_run = st.session_state.get("last_demo_run")
+    if last_demo_run:
+        st.info(
+            f"Dernier test réalisé — backend : **{last_demo_run['backend']}** · "
+            f"tâche : **{last_demo_run['task_label']}** · "
+            f"item : **{last_demo_run['item_id']}**"
+        )
+        results = last_demo_run["results"]
+        if last_demo_run["compare_levels"]:
+            for row_start in range(0, len(results), 2):
+                columns = st.columns(2)
+                for column, (level, result, error) in zip(
+                    columns, results[row_start:row_start + 2]
+                ):
+                    with column:
                         with st.container(border=True):
-                            show_result(result)
+                            if result is None:
+                                st.markdown(
+                                    f"**Niveau {level} — {LEVEL_NAMES[level]}**"
+                                )
+                                st.error(f"Échec du niveau {level} : {error}")
+                            else:
+                                show_result(result, compact=True)
+        else:
+            level, result, error = results[0]
+            if result is None:
+                st.error(f"Échec du niveau {level} : {error}")
+            else:
+                with st.container(border=True):
+                    show_result(result)
 
 with analysis_tab:
     benchmark_tab()

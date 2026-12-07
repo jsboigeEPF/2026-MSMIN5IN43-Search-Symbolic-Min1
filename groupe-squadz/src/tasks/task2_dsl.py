@@ -1,6 +1,5 @@
 from typing import Any, Dict, List
 
-# Grammaire formelle de notre mini-DSL (utilisée par le parseur et adaptable en GBNF)
 DSL_GRAMMAR = r"""
 start: "FILTER" condition ("AND" condition)* ("ORDER BY" FIELD DIRECTION)? ("LIMIT" INT)?
 condition: FIELD OP value
@@ -15,7 +14,6 @@ INT: /[0-9]+/
 %ignore WS
 """
 
-# Équivalent GBNF pour llama.cpp / outlines
 DSL_GBNF = r"""
 root        ::= "FILTER " condition (" AND " condition)* (" ORDER BY " field " " direction)? (" LIMIT " int)?
 condition   ::= field " " op " " value

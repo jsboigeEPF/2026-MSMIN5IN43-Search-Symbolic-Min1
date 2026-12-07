@@ -85,11 +85,9 @@ def verify_schedule_with_z3(schedule: List[Dict[str, Any]], spec: Dict[str, Any]
         starts[t_name] = s
         rooms[t_name] = r
 
-        # Fixer aux valeurs proposées par le LLM
         solver.add(s == int(item["start_hour"]))
         solver.add(r == str(item["room"]))
 
-        # Contraintes du domaine
         dur = t_info["duration"]
         solver.add(s >= t_info["earliest"])
         solver.add(s + dur <= t_info["latest_end"])
@@ -97,7 +95,6 @@ def verify_schedule_with_z3(schedule: List[Dict[str, Any]], spec: Dict[str, Any]
         if "required_room" in t_info:
             solver.add(r == t_info["required_room"])
 
-    # Non-chevauchement si même salle
     task_names = list(tasks_spec.keys())
     for i in range(len(task_names)):
         for j in range(i + 1, len(task_names)):
@@ -110,7 +107,6 @@ def verify_schedule_with_z3(schedule: List[Dict[str, Any]], spec: Dict[str, Any]
                 )
             )
 
-    # Précédences
     for before, after in spec.get("precedence", []):
         d_before = tasks_spec[before]["duration"]
         solver.add(starts[before] + d_before <= starts[after])
