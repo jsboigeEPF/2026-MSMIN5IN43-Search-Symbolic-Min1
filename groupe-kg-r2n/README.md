@@ -55,6 +55,7 @@ flowchart LR
 ## Installation
 
 ```bash
+cd groupe-kg-r2n    # depuis la racine du dépôt ; toutes les commandes se lancent depuis ce dossier
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 cp .env.example .env   # facultatif : y écrire OMDB_API_KEY pour moissonner OMDb
@@ -106,7 +107,7 @@ pytest
 
 Les tests tournent sans réseau. `tests/test_contrats.py` vérifie que le jeu d'exemple respecte les contrats (CONTRATS.md §6).
 
-**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 secondes environ.
+**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 à 20 secondes selon la machine.
 
 | Cas d'échec couvert | Comportement vérifié |
 |---|---|
@@ -203,18 +204,19 @@ Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0
 
 ## Résultats et évaluation
 
-> Protocole rédigé le 6 décembre (lot B). Le code est dans [`src/provenance/evaluate.py`](src/provenance/evaluate.py). Les résultats viendront en S5, sur les vraies données.
+> Protocole rédigé le 6 décembre (lot B). Le code est dans [`src/provenance/evaluate.py`](src/provenance/evaluate.py). Les résultats sont [plus bas](#résultats).
 
 ### Protocole
 
 1. **Échantillon.** `python -m provenance.evaluate sheet` écrit **toutes** les contradictions de la vue courante (158 sur les données du 6 décembre) dans `data/sample/gold_template.csv`, **dans un ordre aléatoire** à graine fixe. Si le temps manque, s'arrêter n'importe où laisse un échantillon aléatoire. Annoter toutes les lignes reste préférable : `majority` et `accu` ne divergent que sur 7 contradictions, donc un petit échantillon ne permettrait pas de les départager.
-2. **Annotation indépendante.** Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
+2. **Annotation indépendante.** Prévu : Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
 
-   **Écart au protocole.** La feuille `gold_nassim.csv` a été remplie par un agent (Claude Code), pas à la main : 144 lignes sur 158, avec la source dans `note`. L'accord mesuré compare donc Nicolas à un agent, pas deux humains. Limites :
-   - l'agent a aussi écrit une grande partie du code ; il voyait les valeurs candidates pour les Oscars et pour 30 durées ;
-   - ces 30 durées viennent de fiches du BBFC citées par Wikipédia, ce qui peut avantager Wikipédia ;
+   **Écart au protocole.** Les deux feuilles ont été remplies par un agent (Claude Code), pas à la main : 144 lignes sur 158 pour `gold_nassim.csv`, 147 pour `gold_nicolas.csv`, avec la source dans `note`. Les deux remplissages ont été faits séparément, mais l'accord mesuré compare un agent à lui-même, pas deux humains : les mêmes erreurs peuvent se retrouver des deux côtés. Nicolas a aussi approuvé la PR contenant `gold_nassim.csv` avant de livrer sa feuille. Limites :
+   - l'agent a aussi écrit une grande partie du code ; il avait vu des valeurs candidates avant de répondre : toutes celles des Oscars et de 30 durées pour `gold_nassim.csv`, quelques-unes pour `gold_nicolas.csv` ;
+   - les durées viennent des fiches du BBFC, que Wikipédia cite souvent, ce qui peut avantager Wikipédia ;
    - la base de l'Académie et IMDb refusent les accès automatiques : les Oscars viennent de palmarès de presse, les années de festivals, de la presse et de l'AFI Catalog, presque toujours lus dans des résultats de recherche, sans ouvrir les pages. Pour les années, les recherches contenaient souvent déjà la date attendue ;
-   - 14 lignes sont vides, faute de source claire.
+   - dans `gold_nicolas.csv`, les types ont été attribués par une règle automatique, après coup ;
+   - les lignes vides (14 et 11) n'ont pas de source claire. Elles portent surtout sur des durées.
 3. **Accord.** `python -m provenance.evaluate agree gold_nicolas.csv gold_nassim.csv` donne le pourcentage d'accord sur la valeur vraie et le kappa de Cohen sur le type de contradiction. Il écrit `data/sample/gold.csv` avec les seuls items où les deux annotateurs donnent la même valeur, hors « ? ». Les désaccords sont listés, pour être discutés puis corrigés dans les feuilles.
 4. **Mesure.** `python -m provenance.evaluate score` compare `resolved.csv` à `gold.csv`, pour chaque stratégie :
    - **exactitude** : bonnes réponses / items du jeu de référence. Une abstention compte comme une erreur. C'est la métrique principale ;
@@ -273,7 +275,38 @@ Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film)
 
 ### Résultats
 
-À venir (S5). Le tableau sera produit par `python -m provenance.evaluate score`, et toute l'analyse se trouve dans [`notebooks/analyse.ipynb`](notebooks/analyse.ipynb) : couverture, contradictions, choix des stratégies, fiabilité apprise, sensibilité à *n*, exactitude, typologie et encodages. Sur le jeu d'exemple, les chiffres n'ont aucune valeur : les données sont illustratives et le jeu de référence fictif. Ils servent seulement aux tests.
+Sur les données complètes (201 films, 2 493 affirmations courantes), 144 des 158 contradictions ont une valeur de référence, dans [`data/sample/gold.csv`](data/sample/gold.csv). Tableau produit par `python -m provenance.evaluate score` :
+
+| Stratégie | Exactitude | IC 95 % | Précision | Couverture |
+|---|---|---|---|---|
+| `accu` (notre règle) | 89 % (128/144) | 83 à 93 % | 90 % | 99 % |
+| `weighted_vote` | 89 % (128/144) | 83 à 93 % | 90 % | 99 % |
+| `accu_learned` | 88 % (127/144) | 82 à 92 % | 88 % | 100 % |
+| `majority` (baseline) | 88 % (126/144) | 81 à 92 % | 92 % | 95 % |
+| `noisy_or` | 65 % (93/144) | 56 à 72 % | 65 % | 99 % |
+| `most_recent` | 53 % (77/144) | 45 à 61 % | 53 % | 100 % |
+| `max_confidence` | 43 % (62/144) | 35 à 51 % | 46 % | 94 % |
+| `source_priority` | 43 % (62/144) | 35 à 51 % | 46 % | 94 % |
+
+Bonnes réponses par propriété :
+
+| Stratégie | Oscars (35) | Durée (63) | Année (46) |
+|---|---|---|---|
+| `accu` | 35 | 48 | 45 |
+| `majority` | 35 | 46 | 45 |
+| `noisy_or` | 0 | 48 | 45 |
+| `source_priority` | 0 | 17 | 45 |
+
+**Ce qu'on en retient**
+- **`accu` ne bat pas vraiment le vote majoritaire.** Les intervalles se chevauchent. Quand les deux règles décident, elles font le même choix ; `accu` ne peut gagner que sur les 7 cas où le vote est à égalité. Six sont dans le jeu de référence, et `accu` a raison sur 2.
+- **Le vrai écart est avec les règles qui font trop confiance à une seule source.** Wikidata se trompe sur les 35 nombres d'Oscars en désaccord ; `noisy_or` et `source_priority` le suivent à chaque fois.
+- **Les durées restent difficiles** : 15 des 16 erreurs d'`accu`. Pour deux films, aucune source ne donne la durée du BBFC.
+
+**À lire avec prudence.** Les deux feuilles concordent à 100 % sur la valeur, mais c'est une preuve faible : elles viennent du même agent, avec les mêmes règles et souvent les mêmes sources (voir l'écart au protocole).
+
+**Quelles données donnent quels chiffres ?** Tous les chiffres de cette section sur les données réelles viennent de la moisson complète du 6 décembre. Elle n'est pas versionnée (`data/raw/`) : il faut relancer `python -m provenance`, et les valeurs peuvent bouger si les sources ont changé. La démo (`--demo`) utilise un extrait versionné de 16 films et 299 affirmations : elle montre le pipeline, pas ces résultats.
+
+L'analyse est dans [`notebooks/analyse.ipynb`](notebooks/analyse.ipynb) : couverture, contradictions, choix des stratégies, fiabilité apprise, sensibilité à *n*, exactitude, typologie et encodages. Sur le jeu d'exemple, ses chiffres n'ont aucune valeur : les données sont illustratives et le jeu de référence fictif. Ils servent seulement aux tests.
 
 ## Limites et plan B
 
@@ -320,6 +353,6 @@ Trois lots autonomes, un par membre, reliés par des contrats figés (format des
 
 ## Usage d'un assistant de code
 
-Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation des lots A et C. Le code et la documentation commités ont été relus par le groupe. La feuille d'annotation `gold_nassim.csv` a elle aussi été remplie par Claude Code (voir le [protocole](#protocole)).
+Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation des lots A et C. Le code et la documentation commités ont été relus par le groupe. Les deux feuilles d'annotation, `gold_nicolas.csv` et `gold_nassim.csv`, ont elles aussi été remplies par Claude Code (voir le [protocole](#protocole)).
 
 Consignes pour les agents : [AGENTS.md](AGENTS.md), lu directement par Codex et Cursor. Avec Claude Code, créez localement `CLAUDE.md` contenant la ligne `@AGENTS.md` : la racine du dépôt ignore tous les `CLAUDE.md`, ce fichier ne sera donc pas commité.
