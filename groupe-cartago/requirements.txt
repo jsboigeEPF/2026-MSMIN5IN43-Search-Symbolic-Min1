@@ -4,6 +4,8 @@ numpy==2.5.5
 pandas==3.1.2
 matplotlib==3.11.2
 pytest==9.2.0
+# Démo web (app.py)
+streamlit==1.68.0
 # Exécution et export du notebook
 jupyter==1.1.1
 nbconvert==7.17.2

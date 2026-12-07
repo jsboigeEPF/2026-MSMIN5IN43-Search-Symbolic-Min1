@@ -57,6 +57,14 @@ cp .env.example .env                   # optionnel : aucun secret, aucun service
 
 ## Utilisation
 
+Démo web (graphe au choix, résolution, étapes de la preuve), depuis `groupe-cartago` :
+
+```bash
+streamlit run app.py
+```
+
+En ligne de commande :
+
 ```bash
 # Résoudre une instance et afficher les bornes prouvées
 python -c "
