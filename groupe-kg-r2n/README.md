@@ -55,6 +55,7 @@ flowchart LR
 ## Installation
 
 ```bash
+cd groupe-kg-r2n    # depuis la racine du dépôt ; toutes les commandes se lancent depuis ce dossier
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 cp .env.example .env   # facultatif : y écrire OMDB_API_KEY pour moissonner OMDb
@@ -106,7 +107,7 @@ pytest
 
 Les tests tournent sans réseau. `tests/test_contrats.py` vérifie que le jeu d'exemple respecte les contrats (CONTRATS.md §6).
 
-**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 secondes environ.
+**Résultat au 6 décembre 2026 : 248 tests réussis**, en 3 à 20 secondes selon la machine.
 
 | Cas d'échec couvert | Comportement vérifié |
 |---|---|
@@ -203,18 +204,16 @@ Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0
 
 ## Résultats et évaluation
 
-> Protocole rédigé le 6 décembre (lot B). Le code est dans [`src/provenance/evaluate.py`](src/provenance/evaluate.py). Les résultats viendront en S5, sur les vraies données.
+> Protocole rédigé le 6 décembre (lot B). Le code est dans [`src/provenance/evaluate.py`](src/provenance/evaluate.py). **Évaluation non terminée au 7 décembre :** l'exactitude n'est pas encore mesurée, car il manque une des deux feuilles d'annotation.
 
 ### Protocole
 
 1. **Échantillon.** `python -m provenance.evaluate sheet` écrit **toutes** les contradictions de la vue courante (158 sur les données du 6 décembre) dans `data/sample/gold_template.csv`, **dans un ordre aléatoire** à graine fixe. Si le temps manque, s'arrêter n'importe où laisse un échantillon aléatoire. Annoter toutes les lignes reste préférable : `majority` et `accu` ne divergent que sur 7 contradictions, donc un petit échantillon ne permettrait pas de les départager.
 2. **Annotation indépendante.** Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
 
-   **Écart au protocole.** La feuille `gold_nassim.csv` a été remplie par un agent (Claude Code), pas à la main : 144 lignes sur 158, avec la source dans `note`. L'accord mesuré compare donc Nicolas à un agent, pas deux humains. Limites :
-   - l'agent a aussi écrit une grande partie du code ; il voyait les valeurs candidates pour les Oscars et pour 30 durées ;
-   - ces 30 durées viennent de fiches du BBFC citées par Wikipédia, ce qui peut avantager Wikipédia ;
-   - la base de l'Académie et IMDb refusent les accès automatiques : les Oscars viennent de palmarès de presse, les années de festivals, de la presse et de l'AFI Catalog, presque toujours lus dans des résultats de recherche, sans ouvrir les pages. Pour les années, les recherches contenaient souvent déjà la date attendue ;
-   - 14 lignes sont vides, faute de source claire.
+   **Écart au protocole.** Les annotations sont faites avec Claude, pas à la main : `gold_nassim.csv` est remplie (144 lignes sur 158, sources en `note`), `gold_nicolas.csv` est en cours. L'accord mesuré comparera donc deux agents, pas deux humains : ils peuvent partager les mêmes erreurs. Nicolas a aussi approuvé la PR contenant `gold_nassim.csv` avant de livrer sa feuille. Pour `gold_nassim.csv` :
+   - l'agent voyait les valeurs candidates pour les Oscars et 30 durées ; ces 30 fiches du BBFC sont citées par Wikipédia, ce qui peut l'avantager ;
+   - les Oscars viennent de palmarès de presse et les années surtout de résultats de recherche, sans ouvrir les pages ; ces recherches contenaient souvent déjà la date attendue.
 3. **Accord.** `python -m provenance.evaluate agree gold_nicolas.csv gold_nassim.csv` donne le pourcentage d'accord sur la valeur vraie et le kappa de Cohen sur le type de contradiction. Il écrit `data/sample/gold.csv` avec les seuls items où les deux annotateurs donnent la même valeur, hors « ? ». Les désaccords sont listés, pour être discutés puis corrigés dans les feuilles.
 4. **Mesure.** `python -m provenance.evaluate score` compare `resolved.csv` à `gold.csv`, pour chaque stratégie :
    - **exactitude** : bonnes réponses / items du jeu de référence. Une abstention compte comme une erreur. C'est la métrique principale ;
