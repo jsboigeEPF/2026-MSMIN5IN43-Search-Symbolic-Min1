@@ -30,3 +30,16 @@ data/raw/
 *.edf
 *.dat
 *.hea
+
+
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.gguf
+*.bin
+*.safetensors
+results/*.json
+results/*.csv
