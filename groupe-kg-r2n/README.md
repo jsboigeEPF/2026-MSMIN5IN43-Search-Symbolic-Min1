@@ -64,7 +64,7 @@ Il faut Python 3.11 ou plus récent. Les versions des bibliothèques sont figée
 
 ## Utilisation
 
-Toutes les commandes sont dans [COMMANDES.md](COMMANDES.md). Le lot A est expliqué étape par étape dans [LOT-A.md](LOT-A.md).
+Toutes les commandes sont dans [COMMANDES.md](COMMANDES.md). Les lots A et C sont expliqués étape par étape dans [LOT-A.md](LOT-A.md) et [LOT-C.md](LOT-C.md).
 
 ```bash
 python -m provenance             # interroge les sources, construit, résout, vérifie, puis écrit la page
@@ -278,6 +278,8 @@ Sur les vraies données, OMDb est interrogé film par film (un `as_of` par film)
 - Les fiabilités de départ (0,9, 0,85 et 0,8) sont des hypothèses du groupe, pas des mesures.
 - Une propriété entièrement supprimée par une source reste dans la vue courante : sans nouvelle affirmation, il n'y a pas de date plus récente.
 - L'historique porte seulement sur Wikidata, avec un seul état passé (1er janvier 2024).
+- Sur Wikipédia, un film absent de la liste des films primés compte pour 0 Oscar : c'est une déduction, la page du film ne le dit pas.
+- Le vérificateur partage `claims.py` avec le reste du projet : une erreur dans le calcul de la confiance lui échapperait.
 
 **Coût et dépendances externes.** Tout est gratuit. OMDb limite la clé gratuite à 1 000 requêtes par jour, et il en faut 201. Wikimedia ralentit les moissons : compter plusieurs minutes pour une première moisson et environ 20 minutes pour un état passé.
 
@@ -310,6 +312,6 @@ Trois lots autonomes, un par membre, reliés par des contrats figés (format des
 
 ## Usage d'un assistant de code
 
-Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation du lot A. Tout ce qui est commité a été relu par le groupe.
+Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation des lots A et C. Tout ce qui est commité a été relu par le groupe.
 
 Consignes pour les agents : [AGENTS.md](AGENTS.md), lu directement par Codex et Cursor. Avec Claude Code, créez localement `CLAUDE.md` contenant la ligne `@AGENTS.md` : la racine du dépôt ignore tous les `CLAUDE.md`, ce fichier ne sera donc pas commité.
