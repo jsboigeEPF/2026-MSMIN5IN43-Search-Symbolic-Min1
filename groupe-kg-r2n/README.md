@@ -209,6 +209,12 @@ Le calcul détaillé d'`accu` pour Parasite : le candidat 132 reçoit ln(10 × 0
 
 1. **Échantillon.** `python -m provenance.evaluate sheet` écrit **toutes** les contradictions de la vue courante (158 sur les données du 6 décembre) dans `data/sample/gold_template.csv`, **dans un ordre aléatoire** à graine fixe. Si le temps manque, s'arrêter n'importe où laisse un échantillon aléatoire. Annoter toutes les lignes reste préférable : `majority` et `accu` ne divergent que sur 7 contradictions, donc un petit échantillon ne permettrait pas de les départager.
 2. **Annotation indépendante.** Nicolas et Nassim annotent chacun leur copie (`gold_nicolas.csv`, `gold_nassim.csv`) sans regarder la sortie de `resolve` ni la feuille de l'autre. Rémi, l'auteur de la règle, n'annote pas.
+
+   **Écart au protocole.** La feuille `gold_nassim.csv` a été remplie par un agent (Claude Code), pas à la main : 144 lignes sur 158, avec la source dans `note`. L'accord mesuré compare donc Nicolas à un agent, pas deux humains. Limites :
+   - l'agent a aussi écrit une grande partie du code ; il voyait les valeurs candidates pour les Oscars et pour 30 durées ;
+   - ces 30 durées viennent de fiches du BBFC citées par Wikipédia, ce qui peut avantager Wikipédia ;
+   - la base de l'Académie et IMDb refusent les accès automatiques : les Oscars viennent de palmarès de presse, les années de festivals, de la presse et de l'AFI Catalog, presque toujours lus dans des résultats de recherche, sans ouvrir les pages. Pour les années, les recherches contenaient souvent déjà la date attendue ;
+   - 14 lignes sont vides, faute de source claire.
 3. **Accord.** `python -m provenance.evaluate agree gold_nicolas.csv gold_nassim.csv` donne le pourcentage d'accord sur la valeur vraie et le kappa de Cohen sur le type de contradiction. Il écrit `data/sample/gold.csv` avec les seuls items où les deux annotateurs donnent la même valeur, hors « ? ». Les désaccords sont listés, pour être discutés puis corrigés dans les feuilles.
 4. **Mesure.** `python -m provenance.evaluate score` compare `resolved.csv` à `gold.csv`, pour chaque stratégie :
    - **exactitude** : bonnes réponses / items du jeu de référence. Une abstention compte comme une erreur. C'est la métrique principale ;
@@ -222,7 +228,7 @@ Pour chaque ligne, remplir `true_value` avec la valeur exacte au format normalis
 
 | Propriété | Valeur vraie | Référence |
 |---|---|---|
-| `oscarsWon` | Nombre d'Oscars gagnés par le film, catégories compétitives | Base officielle de l'Académie, [awards.oscars.org](https://awards.oscars.org) |
+| `oscarsWon` | Nombre d'Oscars gagnés par le film, catégories compétitives | Base officielle de l'Académie, [awardsdatabase.oscars.org](https://awardsdatabase.oscars.org) |
 | `runtime` | Durée de la version cinéma originale, arrondie à la minute | Fiche du BBFC ([bbfc.co.uk](https://www.bbfc.co.uk)), à défaut l'AFI Catalog |
 | `releaseYear` | Année de la première projection publique, festivals compris | Page *Release info* d'IMDb, recoupée avec une seconde source (programme du festival, AFI Catalog) |
 
@@ -235,6 +241,8 @@ Remplir aussi `type` avec la cause de la contradiction ; c'est la typologie de l
 | `granularite` | Une version ou une précision différente | Version longue contre version cinéma, arrondi à la minute |
 | `date` | Des événements différents pour une même date | Festival en 2004 contre sortie en salle en 2005 |
 | `modelisation` | La source ne mesure pas la même chose | Année de la cérémonie au lieu de l'année du film |
+
+**Règle pour les durées**, convenue entre Nicolas et Nassim le 7 décembre : section « Cinema » de la fiche du BBFC, sortie d'origine, arrondie à la minute la plus proche (30 s pile : au-dessus). On ignore « Home Entertainment » et « Approx. running minutes ». Le type est `granularite` si l'écart vient d'un arrondi ou d'une autre version (PAL, version longue), `erreur` si rien ne l'explique.
 
 **Biais à garder en tête.** IMDb, référence pour l'année, est aussi la source des données d'OMDb, ce qui peut avantager OMDb sur `releaseYear`. Il faut le signaler dans les résultats.
 
@@ -312,6 +320,6 @@ Trois lots autonomes, un par membre, reliés par des contrats figés (format des
 
 ## Usage d'un assistant de code
 
-Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation des lots A et C. Tout ce qui est commité a été relu par le groupe.
+Une partie du code et de la documentation de ce dossier a été produite avec l'aide d'un assistant de code (Claude Code), notamment le cadrage initial (`FEUILLE-DE-ROUTE.md`) et la plus grande partie du code et de la documentation des lots A et C. Le code et la documentation commités ont été relus par le groupe. La feuille d'annotation `gold_nassim.csv` a elle aussi été remplie par Claude Code (voir le [protocole](#protocole)).
 
 Consignes pour les agents : [AGENTS.md](AGENTS.md), lu directement par Codex et Cursor. Avec Claude Code, créez localement `CLAUDE.md` contenant la ligne `@AGENTS.md` : la racine du dépôt ignore tous les `CLAUDE.md`, ce fichier ne sera donc pas commité.
