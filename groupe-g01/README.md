@@ -453,6 +453,21 @@ python src/main.py --count-per-format 50
 
 Les rapports et les graphiques sont automatiquement mis à jour dans le dossier `results/`.
 
+### 8.7. Comparaison avec une approche simple
+
+Afin d'évaluer l'intérêt de l'approche SMT, nous pouvons la comparer à une approche classique basée sur des expressions régulières et des cas de test définis manuellement.
+
+| Critère | Approche classique | Approche SMT |
+|---|---|---|
+| Définition des règles | Expressions régulières | Contraintes formelles |
+| Génération des tests | Cas écrits manuellement | Génération automatique avec Z3 |
+| Cas invalides | Définis manuellement | Génération par mutations ciblées |
+| Détection des divergences | Exécution des tests | Tests différentiels |
+| Avantage principal | Simplicité et rapidité | Génération systématique sous contraintes |
+| Limite principale | Dépend de la qualité des cas définis | Temps de résolution et complexité des contraintes |
+
+L'approche SMT permet de formaliser les propriétés attendues et de générer des exemples de test de manière plus systématique. L'approche classique reste cependant plus simple à mettre en œuvre pour des formats peu complexes.
+
 ## 9. Limites et plan B
 
 ### 9.1. Limites
