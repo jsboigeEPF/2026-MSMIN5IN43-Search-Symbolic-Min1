@@ -276,11 +276,11 @@ Moyenne sur les 8 grilles 6×6 les plus dures (`etude_motifs.csv`) :
 
 ## Répartition du travail
 
-| Membre | Travail | À l'oral |
-|---|---|---|
-| @Marko075 | Premier prototype du jeu (remplacé ensuite par le moteur), moteur (`jeu.py`), arbitre indépendant, générateur de grilles, tests du moteur et de l'arbitre | slides 1 à 4 |
-| @nathan138 | Solveurs (BFS, A*, IDA*, LDS), estimations h1, h2 et base de motifs, contrôle d'admissibilité, tests des solveurs et des estimations | slides 5 à 7 |
-| @neyhala | Benchmark et études (taille du motif, IDA*), graphes et analyse des résultats, interface Streamlit, tests du générateur et de l'interface | slides 9 à 13 |
+| Membre | Travail |
+|---|---|
+| @Marko075 | Premier prototype du jeu (remplacé ensuite par le moteur), moteur (`jeu.py`), arbitre indépendant, générateur de grilles, tests du moteur et de l'arbitre |
+| @nathan138 | Solveurs (BFS, A*, IDA*, LDS), estimations h1, h2 et base de motifs, contrôle d'admissibilité, tests des solveurs et des estimations |
+| @neyhala | Benchmark et études (taille du motif, IDA*), graphes et analyse des résultats, interface Streamlit, tests du générateur et de l'interface |
 
 Ensemble : relecture croisée du code, démo (à trois) et préparation de la soutenance.
 
