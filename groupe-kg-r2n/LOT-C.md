@@ -85,10 +85,10 @@ Les tests portent sur de petits exemples connus. Le vérificateur contrôle le v
 Il l'est du graphe, des requêtes et de la résolution. Il partage le format des affirmations et le calcul de la confiance.
 
 **Dit-il que les valeurs sont vraies ?**
-Non. Il dit que le graphe correspond aux sources et que la règle est bien appliquée. Savoir si la règle a raison, c'est le rôle du jeu annoté à la main.
+Non. Il dit que le graphe correspond aux sources et que la règle est bien appliquée. Savoir si la règle a raison, c'est le rôle du jeu de référence, rempli par un agent (voir le [README](README.md#protocole)).
 
 **Votre règle fait-elle mieux que le vote majoritaire ?**
-Sur 158 contradictions, les deux font le même choix 150 fois. `accu` en tranche 7 de plus, là où le vote est à égalité, et la dernière est une égalité pour les deux. Le gain est donc d'au plus 7 cas sur 158 ; le jeu annoté dira combien sont justes.
+Sur 158 contradictions, les deux font le même choix 150 fois. `accu` en tranche 7 de plus, là où le vote est à égalité, et la dernière est une égalité pour les deux. Le gain est donc d'au plus 7 cas sur 158. Six sont dans le jeu de référence, et `accu` a raison sur 2 : 89 % d'exactitude contre 88 %, un écart trop petit pour conclure.
 
 **Pourquoi Wikipédia en anglais ?**
 L'encadré des films y est plus régulier, et une seule page donne le nombre d'Oscars de tous les films.
