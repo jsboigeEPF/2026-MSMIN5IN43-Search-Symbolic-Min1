@@ -24,20 +24,20 @@ Demande à ton utilisateur lequel est le sien s'il ne l'a pas dit. Ne modifie qu
 
 Tous les chemins de code sont relatifs à `src/provenance/`. Chacun écrit ses tests dans `tests/test_<module>.py`.
 
-## Où en est le code (6 décembre)
+## Où en est le code (7 décembre)
 
-Seuls les contrats existent. Tout le reste est **à créer** par son lot.
+Les trois lots sont écrits : voir la carte du package dans `src/provenance/__init__.py`, puis [LOT-A.md](LOT-A.md) et [LOT-C.md](LOT-C.md). Les fichiers communs :
 
-| Existe | Rôle |
+| Fichier | Rôle |
 |---|---|
 | `src/provenance/claims.py` | Le contrat C1 en code : `claim()`, `validate()`, `person()`, `confidence()`, `claim_iri()`, `read_jsonl()`, `write_jsonl()` |
-| `src/provenance/__init__.py` | La carte du package : quels fichiers créer, et par qui |
+| `src/provenance/__init__.py` | La carte du package : le rôle de chaque fichier, et son lot |
 | `src/provenance/harvest/__init__.py` | L'interface commune des moissonneurs |
 | `tests/test_contrats.py` | Les tests des contrats. `claim_quads()` y montre exactement les quads qu'une affirmation doit produire dans le graphe |
 | `tests/fixtures/mini.jsonl`, `mini.ttl`, `mini_expected.json` | Le jeu d'exemple et ses réponses attendues |
 | `data/sample/films.csv` | Le périmètre : 201 films, produit par `harvest/films.py` |
 
-## Par où commencer (semaine 1, avant le RDV 1 du 13 décembre)
+## Premières tâches de chaque lot (terminées, gardées pour mémoire)
 
 **Lot A (Nicolas)**
 1. `harvest/wikidata.py` : les 5 propriétés des films de `films.csv`. Pour `oscarsWon`, compter les `P166` dont le prix a `P1027 = Q212329`, et pas `P31 = Q19020`.
