@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 from pathlib import Path
@@ -41,18 +42,34 @@ def run_all(backend: str | None = None, limit_per_task: int | None = None) -> Li
 
     return records
 
+
 def main() -> None:
     load_dotenv(override=True)
-    out_dir = Path("results")
-    out_dir.mkdir(exist_ok=True)
 
-    backend = os.getenv("LLM_BACKEND", "openrouter").strip().lower()
+    parser = argparse.ArgumentParser(description="Lance le benchmark sur les 3 tâches et 4 niveaux.")
+    parser.add_argument(
+        "--backend",
+        type=str,
+        default=os.getenv("LLM_BACKEND", "openrouter"),
+        help="Backend LLM à utiliser (ex. openrouter, mock)",
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        default=None,
+        help="Chemin du fichier JSON de sortie (défaut: results/benchmark_<backend>.json)",
+    )
+    args = parser.parse_args()
+
+    backend = args.backend.strip().lower()
     records = run_all(backend=backend)
 
-    raw_path = out_dir / f"benchmark_{backend}.json"
+    raw_path = Path(args.output) if args.output else Path("results") / f"benchmark_{backend}.json"
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
     with raw_path.open("w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
 
+    summary_path = raw_path.parent / f"summary_{backend}.csv"
     df = pd.DataFrame(records)
     summary = (
         df.groupby(["task_type", "level"], as_index=False)
@@ -65,7 +82,6 @@ def main() -> None:
             avg_latency_ms=("latency_ms", "mean"),
         )
     )
-    summary_path = out_dir / f"summary_{backend}.csv"
     summary.to_csv(summary_path, index=False)
 
     print("=== RÉSUMÉ PAR TÂCHE ET NIVEAU ===")
