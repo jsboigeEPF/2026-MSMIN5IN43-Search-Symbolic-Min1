@@ -15,23 +15,6 @@ def _force_ipv4() -> None:
 
 
 class LLMClient:
-    def __init__(self, backend: Optional[str] = None, model: Optional[str] = None) -> None:
-        self.backend = (backend or os.getenv("LLM_BACKEND", "mock")).lower()
-        if self.backend == "openrouter":
-            _force_ipv4()
-            api_key = os.getenv("OPENROUTER_API_KEY", "")
-            base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-            self.model = model or os.getenv("OPENROUTER_MODEL", "qwen/qwen3-14b")
-            self.client = OpenAI(api_key=api_key, base_url=base_url, timeout=30.0)
-        elif self.backend == "groq":
-            api_key = os.getenv("GROQ_API_KEY", "")
-            base_url = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-            self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
-            self.client = OpenAI(api_key=api_key, base_url=base_url, timeout=30.0)
-        else:
-            self.backend = "mock"
-            self.model = model or "mock-model"
-            self.client = None
 
     def generate(
         self,
@@ -118,13 +101,6 @@ class LLMClient:
                 raise ValueError("OPENROUTER_API_KEY est vide ou absente dans .env")
             base_url = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
             self.model = model or os.getenv("OPENROUTER_MODEL", "qwen/qwen3-14b")
-            self.client = OpenAI(api_key=api_key, base_url=base_url, timeout=30.0)
-        elif self.backend == "groq":
-            api_key = os.getenv("GROQ_API_KEY", "").strip()
-            if not api_key:
-                raise ValueError("GROQ_API_KEY est vide ou absente dans .env")
-            base_url = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-            self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
             self.client = OpenAI(api_key=api_key, base_url=base_url, timeout=30.0)
         else:
             self.backend = "mock"

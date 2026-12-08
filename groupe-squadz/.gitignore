@@ -41,5 +41,3 @@ venv/
 *.gguf
 *.bin
 *.safetensors
-results/*.json
-results/*.csv

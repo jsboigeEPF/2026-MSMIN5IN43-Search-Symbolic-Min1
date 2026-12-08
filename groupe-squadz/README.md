@@ -18,7 +18,7 @@
 
 Le projet repose sur une séparation nette entre la génération probabiliste (LLM), le formatage contraint et la validation symbolique déterministe :
 
-```
+```text
 ┌──────────────────────┐
 │  Dataset / Prompt    │  (task1_json, task2_dsl, task3_z3)
 └──────────┬───────────┘
@@ -56,10 +56,13 @@ Le projet repose sur une séparation nette entre la génération probabiliste (L
 - `src/validators/` : validateurs symboliques indépendants reposant sur `jsonschema`, `lark` et `z3-solver`.
 - `src/benchmark.py` : exécution automatisée sur les 8 items de référence et sauvegarde des métriques au format JSON.
 - `src/ui/app.py` : interface interactive Streamlit permettant la démonstration en direct (grille comparative 2×2), l'analyse visuelle des résultats et la consultation des spécifications.
+- `slides/` : support de présentation pour la soutenance.
 
 ## Installation
+> **Note :** Toutes les commandes ci-dessous s'exécutent depuis le dossier du groupe (`groupe-squadz`).
 
 ```bash
+cd groupe-squadz
 python -m pip install -r requirements.txt
 ```
 
@@ -85,7 +88,7 @@ L'application propose trois onglets :
 ### Relancer le benchmark complet en ligne de commande
 
 ```bash
-python -m src.benchmark --backend openrouter --output results/benchmark_openrouter.json
+python -m src.benchmark.run_benchmark --backend openrouter --output results/benchmark_openrouter.json
 ```
 
 ## Tests
@@ -113,10 +116,10 @@ python -m pytest -v
 
 | Tâche | Validité syntaxique | Contraintes respectées | Score sémantique moyen | Observation principale |
 |---|---|---|---|---|
-| `task1_json` (3 items) | 100 % | 100 % | 1.00 | Le modèle respecte déjà le schéma dès le niveau 0 ; les niveaux 1–3 garantissent formellement la structure. |
+| `task1_json` (3 items) | 100 % | 100 % | 1.00 | Le modèle respecte le schéma sur l'ensemble des items et niveaux ; les niveaux 1–3 encadrent la structure. |
 | `task2_dsl` (3 items) | 100 % | 100 % | 1.00 | La grammaire mini-DSL est respectée ; le niveau 2 élimine tout bruit textuel autour de la requête. |
-| `task3_z3` (2 items) | 50 % (1/2) | 50 % (1/2) | 0.50 | `t3_01` (satisfaisable) réussit à 100 % ; `t3_02_unsat` échoue logiquement à 0 % sur tous les niveaux. |
-| **Global (32 runs)** | **87.5 %** | **87.5 %** | **0.88** | **979 tokens moyens · 7 750 ms de latence moyenne.** |
+| `task3_z3` (2 items) | 50 % (1/2) | 50 % (1/2) | 0.50 | `t3_01` (satisfaisable) réussit ; `t3_02_unsat` échoue logiquement à 0 % sur tous les niveaux. |
+| **Global (32 runs)** | **87.5 %** | **87.5 %** | **0.88** | **~788 tokens moyens · ~6 441 ms de latence moyenne.** |
 
 ### Interprétation (incluant les cas d'échec)
 
@@ -143,3 +146,4 @@ python -m pytest -v
 
 - **Licence du code :** Projet académique réalisé dans le cadre du cours `2026-MSMIN5IN43-Search-Symbolic-Min1` (EPF École d'Ingénieurs) — usage éducatif / MIT.
 - **Modèles et API :** Modèle `qwen/qwen3.8-flash` via [OpenRouter](https://openrouter.ai/) (soumis aux conditions d'utilisation du fournisseur).
+- - **Aide au codage :** Des outils d'assistance au codage (IA) ont été utilisés ponctuellement pour accélérer l'écriture de tests, la mise au point et la structuration de la documentation, avec vérification humaine de l'ensemble du code et des résultats.
