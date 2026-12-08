@@ -1,5 +1,8 @@
+import time
+
 import pandas as pd
 
+import cartago.benchmark as b
 from cartago.benchmark import Method, add_reference, build_suite, experiment_methods, run_campaign, run_one
 from cartago.generators import complete, gnp
 
@@ -15,17 +18,21 @@ def test_tiny_campaign_all_valid_and_consistent():
     assert (z.lower == z.upper).all()
 
 
+def _sleeper(g, m, timeout):  # au niveau du module : sérialisable en mode "spawn"
+    time.sleep(60)
+
+
 def test_hard_kill_on_runaway_method(monkeypatch):
-    import cartago.benchmark as b
-
-    def sleeper(g, m, timeout):
-        import time
-        time.sleep(60)
-
-    monkeypatch.setattr(b, "_run", sleeper)
+    monkeypatch.setattr(b, "_run", _sleeper)
     row = run_one(complete(3), Method("dsatur", "baseline"), timeout=0.1)
     assert row["status"] == "killed" and not row["valid"]
     assert row["wall_s"] < 15
+
+
+def test_spawn_mode_as_on_windows(monkeypatch):
+    monkeypatch.setattr(b, "START_METHOD", "spawn")
+    row = run_one(complete(4), Method.z3("dichotomy", "onehot", "clique_prec"), timeout=10)
+    assert row["status"] == "optimal" and row["valid"] and row["upper"] == 4
 
 
 def test_reference_prefers_proved_optimum():

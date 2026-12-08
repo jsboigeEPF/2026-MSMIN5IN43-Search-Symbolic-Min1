@@ -12,6 +12,7 @@ import argparse
 import multiprocessing as mp
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 import pandas as pd
 
@@ -116,17 +117,22 @@ def _run(g: Graph, m: Method, timeout: float) -> dict:
                 calls=len(r.calls))
 
 
-def _worker(q, g, m, timeout):
+# "fork" n'existe pas sous Windows : on y utilise "spawn", qui relance un interpréteur et exige
+# que tout ce qui est transmis au processus fils soit sérialisable (pickle).
+START_METHOD = "fork" if "fork" in mp.get_all_start_methods() else "spawn"
+
+
+def _worker(q, run, g, m, timeout):
     try:
-        q.put(_run(g, m, timeout))
+        q.put(run(g, m, timeout))
     except Exception as e:  # noqa: BLE001 - le harnais consigne l'erreur au lieu de planter
         q.put(dict(error=f"{type(e).__name__}: {e}"))
 
 
 def run_one(g: Graph, m: Method, timeout: float) -> dict:
-    ctx = mp.get_context("fork")
+    ctx = mp.get_context(START_METHOD)
     q = ctx.Queue()
-    p = ctx.Process(target=_worker, args=(q, g, m, timeout))
+    p = ctx.Process(target=_worker, args=(q, _run, g, m, timeout))
     t0 = time.perf_counter()
     p.start()
     hard = timeout * 1.5 + 5
@@ -192,6 +198,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     df = run_campaign(build_suite(args.suite), experiment_methods(args.experiment), args.timeout)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
     print(f"-> {args.out} ({len(df)} lignes)")
 
